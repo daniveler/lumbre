@@ -1,0 +1,102 @@
+# Lumbre — Task log
+
+Single source of truth for planned work and its history.
+
+**Conventions**
+
+- Each task has a stable ID (`T-NNN`). IDs are never reused or renumbered.
+- Open task: `- [ ] T-012 · description`
+- Done task: `- [x] T-012 · description · YYYY-MM-DD · #PR` — then move it to **History** (newest first).
+- New tasks are appended to their phase with the next free ID. Dropped tasks are marked
+  `- [~] T-012 · description · dropped: <reason>` and moved to History. Nothing is deleted.
+- Commits and PRs reference the task ID (e.g. `feat(reading): add book search (T-040)`).
+- The task list is updated in the same PR that completes the task.
+
+---
+
+## Phase 0 — Planning
+
+_All planning tasks are done — see History._
+
+## Phase 1 — Walking skeleton (days 1–2)
+
+- [ ] T-008 · Supabase CLI local stack (Docker) + Drizzle ORM + drizzle-kit migrations into `supabase/migrations`
+      — config done (`supabase/config.jsonc`, `drizzle.config.ts`); pending: first `pnpm db:start` with Docker running
+- [ ] T-011 · GitHub repository (public) + branch protection on `main`
+- [ ] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — written; pending: first green run on GitHub
+- [ ] T-013 · Supabase projects (demo + production) and Vercel projects (`lumbre-demo`, `lumbre`)
+- [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy)
+- [ ] T-015 · Walking skeleton deployed to demo
+
+## Phase 2 — Core (days 2–4)
+
+- [ ] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies)
+- [ ] T-021 · Supabase SSR auth client + middleware (session refresh, redirect to `/login`)
+- [ ] T-022 · Login with email/password
+- [ ] T-023 · Login with Google (OAuth client in Google Cloud)
+- [ ] T-024 · Forgot / reset password and change password in Settings
+- [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
+- [ ] T-026 · `core/crypto`: `Cipher` port + `AesGcmCipher` with key versioning (tests first)
+- [ ] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting
+- [ ] T-028 · Theme tokens `amber` (light + dark, AA contrast) + next-themes (system default)
+- [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
+- [ ] T-030 · Module contract (`ModuleDefinition`) + registry
+- [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
+
+## Phase 3 — Home (days 4–5)
+
+- [ ] T-035 · Home grid of enabled modules' previews (server-side `getSlides`)
+- [ ] T-036 · `PreviewCarousel`: configurable interval (8 s), pause on hover/focus, dots, reduced motion
+- [ ] T-037 · Empty states (no modules enabled, module without data)
+
+## Phase 4 — Reading app (days 5–9)
+
+- [ ] T-040 · Spec `docs/specs/reading.md`
+- [ ] T-041 · `reading` schema: books, user_books, readings, quotes, suggestion_cache
+- [ ] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider (tests first)
+- [ ] T-043 · Add book: search by title/author/ISBN, manual entry, cover copied to Storage
+- [ ] T-044 · Library: list/grid with filters (status, author, genre, year)
+- [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
+- [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted)
+- [ ] T-047 · Derived "abandoned" status (6 months without activity) + "Still reading" button (tests first)
+- [ ] T-048 · Series detection from title + confirm/correct UI (tests first, real Notion titles)
+- [ ] T-049 · Statistics: books/pages per year/month, top genres/authors, days per book (tests first)
+- [ ] T-050 · `RecommendationEngine` port + rule-based engine: rank backlog, suggest new books (tests first)
+- [ ] T-051 · Recommendations screen
+- [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list
+- [ ] T-053 · Reading `dataPort.import` (used by the Notion import)
+
+## Phase 5 — v0 wrap-up (days 9–10)
+
+- [ ] T-060 · Notion import script with `--dry-run` report
+- [ ] T-061 · Demo seed data + `DEMO_MODE` (demo user, banner, restricted actions)
+- [ ] T-062 · `demo-reset.yml` nightly job
+- [ ] T-063 · E2E for main flows (login, add book, book page, home previews, language/theme)
+- [ ] T-064 · README (English + Spanish) with architecture diagrams
+- [ ] T-065 · Preliminary version published in demo / pre-production
+- [ ] T-066 · (if time allows) Production go-live + real Notion import
+
+## Backlog — after v0
+
+- [ ] T-100 · Scheduled encrypted backups of production (destination to decide, e.g. Cloudflare R2)
+- [ ] T-101 · Data export/import UI per module
+- [ ] T-102 · TOTP MFA + conditional MFA rule at login (before finance apps)
+- [ ] T-103 · Custom domain + Resend SMTP (needed to invite other people)
+- [ ] T-104 · Expenses app (Gastos)
+- [ ] T-105 · Investments app (Inversiones)
+- [ ] T-106 · Scheduled jobs system for modules
+
+---
+
+## History
+
+- [x] T-010 · ADRs 0001–0011 recording the planning decisions · 2026-12-28 · initial commit
+- [x] T-009 · `CLAUDE.md` with project conventions (links to this file, ADRs and specs) · 2026-12-28 · initial commit
+- [x] T-007 · Playwright setup with a smoke E2E test · 2026-12-28 · initial commit
+- [x] T-006 · Vitest setup with a first passing test · 2026-12-28 · initial commit
+- [x] T-005 · ESLint (incl. `eslint-plugin-boundaries` module rules) + Prettier · 2026-12-28 · initial commit
+- [x] T-004 · Tailwind CSS v4 + shadcn/ui setup · 2026-12-28 · initial commit
+- [x] T-003 · Scaffold Next.js 16 (App Router) + TypeScript strict + pnpm · 2026-12-28 · initial commit
+- [x] T-002 · Initialise git repo, `.gitignore` (incl. `private/`), move Notion export to `private/` · 2026-12-28 ·
+      initial commit
+- [x] T-001 · Discovery (questions 1–45), architecture decisions and v0 plan approved · 2026-12-28 · —
