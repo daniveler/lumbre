@@ -21,7 +21,8 @@ _All planning tasks are done — see History._
 ## Phase 1 — Walking skeleton (days 1–2)
 
 - [ ] T-013 · Supabase projects (demo + production) and Vercel projects (`lumbre-demo`, `lumbre`)
-- [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy)
+- [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy) —
+      written; pending: secrets and Vercel env vars, first green run
 - [ ] T-015 · Walking skeleton deployed to demo
 
 ## Phase 2 — Core (days 2–4)
