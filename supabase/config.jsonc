@@ -256,6 +256,13 @@
     // },
 
     "email": {
+      // Emails link to /auth/confirm with a token hash (works on any device). Hosted projects get it with custom SMTP (T-103).
+      "template": {
+        "recovery": {
+          "subject": "Restablece tu contraseña · Reset your password",
+          "content_path": "./supabase/templates/recovery.html",
+        },
+      },
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": true,

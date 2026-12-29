@@ -43,6 +43,29 @@ and need a second factor; previews of those modules on the home page would other
 - E2E tests create and delete their own confirmed users with the local stack's admin key, read from
   `supabase status` (never committed), and refuse to run against any non-local Supabase URL.
 
+### Implementation notes (T-024)
+
+- Auth emails use our own templates (`supabase/templates`, declared in `supabase/config.jsonc`). Their links go to
+  `/auth/confirm?token_hash=…&type=…&next=…` instead of Supabase's verify endpoint: the token hash works on any
+  device, while the default PKCE link only works in the browser that asked for it.
+- `/auth/confirm` never spends the token on load. The user presses a button and a Server Action calls `verifyOtp`,
+  because mail scanners open links and would otherwise burn the one-time token first.
+- The current password is required to change it, except in sessions that come from an email link (`amr` method
+  `recovery`, `invite`, `otp`…), where the user may not know it (`needsCurrentPassword`). Supabase enforces the
+  same rule server-side (`secure_password_change`, `require_current_password`).
+- Reset requests answer the same whether the account exists or not.
+- Form state types and constants live in `form-state.ts`, apart from the Zod parsers, so Client Components do not
+  pull Zod into the browser bundle.
+- **Hosted projects cannot send these emails yet.** Since 2026-06-03, new free-tier Supabase projects on the
+  default email provider cannot customise templates (changelog 46599); a custom SMTP provider lifts that, and the
+  default provider only delivers to members of the Supabase organisation anyway. Until T-103 (custom domain +
+  Resend), the hosted configs declare no templates, and `AUTH_EMAIL_LINKS_ENABLED` (unset on Vercel, `true` locally
+  and in CI) hides the reset link, returns 404 on `/forgot-password` and makes the reset action refuse. Changing
+  the password while signed in needs no email and works everywhere.
+- To enable them with T-103: add the SMTP settings and the `template` block to `supabase/remote/*`. The CLI only
+  reads `content_path` inside `--workdir`, so the deploy workflow must copy `supabase/templates` next to the remote
+  config first (and `.gitignore` the copies). Then set `AUTH_EMAIL_LINKS_ENABLED=true` in Vercel.
+
 ## Alternatives considered
 
 - **Step-up MFA only when entering finance modules** — finance previews on the home would leak data or need blurring.

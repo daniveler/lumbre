@@ -8,6 +8,8 @@ import { createSupabaseServerClient } from "./supabase-server";
 export type CurrentUser = {
   id: string;
   email: string | null;
+  /** How this session was obtained (`amr` claim): `password`, `recovery`, `invite`, `oauth`… */
+  authMethods: string[];
 };
 
 /**
@@ -22,5 +24,12 @@ export async function getCurrentUser(): Promise<CurrentUser> {
   if (error || !claims?.sub) {
     redirect(LOGIN_PATH);
   }
-  return { id: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
+  const authMethods = (claims.amr ?? []).map((entry) =>
+    typeof entry === "string" ? entry : entry.method,
+  );
+  return {
+    id: claims.sub,
+    email: typeof claims.email === "string" ? claims.email : null,
+    authMethods,
+  };
 }

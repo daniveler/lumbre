@@ -2,7 +2,24 @@
 
 import { redirect } from "next/navigation";
 
-import { parseLoginForm, toLoginFormError, type LoginState } from "./login-form";
+import { getCurrentUser } from "./current-user";
+import { authEmailLinksEnabled } from "./email-links";
+import type {
+  ConfirmLinkError,
+  ForgotPasswordState,
+  LoginState,
+  NewPasswordState,
+} from "./form-state";
+import { parseLoginForm, toLoginFormError } from "./login-form";
+import {
+  needsCurrentPassword,
+  parseEmailLink,
+  parseForgotPasswordForm,
+  parseNewPasswordForm,
+  toConfirmLinkError,
+  toPasswordUpdateError,
+  toResetRequestError,
+} from "./password-form";
 import { LOGIN_PATH } from "./route-guard";
 import { createSupabaseServerClient } from "./supabase-server";
 
@@ -34,4 +51,77 @@ export async function signOut(): Promise<void> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut({ scope: "local" });
   redirect(LOGIN_PATH);
+}
+
+/**
+ * Sends a password reset email. The link goes to `/auth/confirm` (see `supabase/templates/recovery.html`).
+ * Always answers "sent" unless rate limited or Supabase fails, so it never reveals which accounts exist.
+ */
+export async function requestPasswordReset(
+  _previous: ForgotPasswordState,
+  formData: FormData,
+): Promise<ForgotPasswordState> {
+  const submittedEmail = String(formData.get("email") ?? "");
+  if (!authEmailLinksEnabled()) {
+    return { email: submittedEmail, fieldError: null, formError: "unexpected", sent: false };
+  }
+  const parsed = parseForgotPasswordForm(formData);
+  if (!parsed.ok) {
+    return { email: submittedEmail, fieldError: "invalidEmail", formError: null, sent: false };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.email);
+  const formError = error ? toResetRequestError(error) : null;
+  return { email: parsed.email, fieldError: null, formError, sent: formError === null };
+}
+
+/**
+ * Exchanges an email link token for a session. It runs on a button press, not on the GET of the link,
+ * because mail scanners open links and would otherwise burn the one-time token before the user does.
+ */
+export async function confirmEmailLink(
+  _previous: ConfirmLinkError | null,
+  formData: FormData,
+): Promise<ConfirmLinkError | null> {
+  const link = parseEmailLink(Object.fromEntries(formData));
+  if (!link) {
+    return "invalidLink";
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.verifyOtp({ type: link.type, token_hash: link.tokenHash });
+  if (error) {
+    return toConfirmLinkError(error);
+  }
+
+  redirect(link.next);
+}
+
+/**
+ * Sets a new password for the signed-in user. The current password is required unless the session comes
+ * from an email link (recovery or invitation), mirroring Supabase's `require_current_password` rule.
+ */
+export async function updatePassword(
+  _previous: NewPasswordState,
+  formData: FormData,
+): Promise<NewPasswordState> {
+  const user = await getCurrentUser();
+  const parsed = parseNewPasswordForm(formData, {
+    requireCurrentPassword: needsCurrentPassword(user.authMethods),
+  });
+  if (!parsed.ok) {
+    return { fieldErrors: parsed.fieldErrors, formError: null, done: false };
+  }
+
+  const { currentPassword, password } = parsed.data;
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.updateUser({
+    password,
+    ...(currentPassword === null ? {} : { current_password: currentPassword }),
+  });
+  if (error) {
+    return { fieldErrors: {}, formError: toPasswordUpdateError(error), done: false };
+  }
+  return { fieldErrors: {}, formError: null, done: true };
 }

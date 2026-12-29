@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
@@ -17,11 +18,16 @@ export async function AccountStatus() {
       <p className="text-sm text-muted-foreground">
         {t("signedInAs", { email: user.email ?? "—" })}
       </p>
-      <form action={signOut}>
-        <Button type="submit" variant="outline" size="sm">
-          {t("signOut")}
+      <div className="flex gap-2">
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/settings/password">{t("changePassword")}</Link>
         </Button>
-      </form>
+        <form action={signOut}>
+          <Button type="submit" variant="outline" size="sm">
+            {t("signOut")}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

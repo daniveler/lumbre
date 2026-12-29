@@ -1,5 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
+import { signIn, signOut } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
 
 test.use({ locale: "es-ES" });
@@ -14,12 +15,6 @@ test.afterEach(async () => {
   await deleteTestUser(user);
 });
 
-async function signIn(page: Page, email: string, password: string) {
-  await page.getByLabel("Correo electrónico").fill(email);
-  await page.getByLabel("Contraseña").fill(password);
-  await page.getByRole("button", { name: "Iniciar sesión" }).click();
-}
-
 test("signs in, shows who is signed in and signs out", async ({ page }) => {
   await page.goto("/login");
   await signIn(page, user.email, user.password);
@@ -31,8 +26,7 @@ test("signs in, shows who is signed in and signs out", async ({ page }) => {
   await page.goto("/login");
   await expect(page).toHaveURL(/\/$/);
 
-  await page.getByRole("button", { name: "Cerrar sesión" }).click();
-  await expect(page).toHaveURL(/\/login$/);
+  await signOut(page);
 
   // The session is gone: the home page is protected again.
   await page.goto("/");
@@ -43,9 +37,9 @@ test("rejects a wrong password without saying whether the account exists", async
   await page.goto("/login");
   await signIn(page, user.email, "not-the-password");
 
-  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText(
-    "El correo o la contraseña no son correctos.",
-  );
+  await expect(
+    page.getByRole("alert").filter({ hasText: "El correo o la contraseña no son correctos." }),
+  ).toBeVisible();
   await expect(page).toHaveURL(/\/login$/);
   // The email is kept so the user only retypes the password.
   await expect(page.getByLabel("Correo electrónico")).toHaveValue(user.email);
