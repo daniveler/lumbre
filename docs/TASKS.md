@@ -30,7 +30,6 @@ _All planning tasks are done — see History._
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
 - [ ] T-024 · Forgot / reset password and change password in Settings
 - [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
-- [ ] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting
 - [ ] T-028 · Theme tokens `amber` (light + dark, AA contrast) + next-themes (system default)
 - [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
 - [ ] T-030 · Module contract (`ModuleDefinition`) + registry
@@ -83,6 +82,8 @@ _All planning tasks are done — see History._
 
 ## History
 
+- [x] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting (cookie →
+      Accept-Language → es; typed keys; root layout `instant = false`, see ADR 0008) · 2026-12-29 · #6
 - [x] T-021 · Supabase SSR auth client + `proxy.ts` (session refresh, redirect to `/login` with a safe `next`),
       `getCurrentUser()` DAL guard · 2026-12-29 · #5
 - [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
