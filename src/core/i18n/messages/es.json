@@ -1,0 +1,14 @@
+{
+  "common": {
+    "appName": "Lumbre",
+    "tagline": "Tu centro de mando personal."
+  },
+  "metadata": {
+    "description": "Centro de mando personal con mini-apps para el día a día."
+  },
+  "auth": {
+    "login": {
+      "subtitle": "Inicia sesión para continuar."
+    }
+  }
+}

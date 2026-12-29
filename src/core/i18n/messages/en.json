@@ -1,0 +1,14 @@
+{
+  "common": {
+    "appName": "Lumbre",
+    "tagline": "Your personal command centre."
+  },
+  "metadata": {
+    "description": "Personal command centre with small apps for everyday tasks."
+  },
+  "auth": {
+    "login": {
+      "subtitle": "Sign in to continue."
+    }
+  }
+}

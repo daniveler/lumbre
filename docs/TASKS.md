@@ -28,7 +28,6 @@ _All phase 1 tasks are done — see History._
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
 - [ ] T-024 · Forgot / reset password and change password in Settings
 - [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
-- [ ] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting
 - [ ] T-028 · Theme tokens `amber` (light + dark, AA contrast) + next-themes (system default)
 - [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
 - [ ] T-030 · Module contract (`ModuleDefinition`) + registry
@@ -81,6 +80,8 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting (cookie →
+      Accept-Language → es; typed keys; root layout `instant = false`, see ADR 0008) · 2026-12-29 · #6
 - [x] T-015 · Walking skeleton deployed to demo (https://lumbre-demo-sandy.vercel.app) and, after approval, to
       production (https://lumbre-coral.vercel.app) · 2026-12-29 · #8
 - [x] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → encrypted backup → migrate →
