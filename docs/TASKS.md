@@ -20,10 +20,7 @@ _All planning tasks are done — see History._
 
 ## Phase 1 — Walking skeleton (days 1–2)
 
-- [ ] T-013 · Supabase projects (demo + production) and Vercel projects (`lumbre-demo`, `lumbre`)
-- [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy) —
-      written; pending: secrets and Vercel env vars, first green run
-- [ ] T-015 · Walking skeleton deployed to demo
+_All phase 1 tasks are done — see History._
 
 ## Phase 2 — Core (days 2–4)
 
@@ -84,6 +81,12 @@ _All planning tasks are done — see History._
 
 ## History
 
+- [x] T-015 · Walking skeleton deployed to demo (https://lumbre-demo-sandy.vercel.app) and, after approval, to
+      production (https://lumbre-coral.vercel.app) · 2026-12-29 · #8
+- [x] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → encrypted backup → migrate →
+      deploy) · 2026-12-29 · #4, #8
+- [x] T-013 · Supabase projects (demo + production, West EU) and Vercel projects (`lumbre-demo`, `lumbre`);
+      GitHub environments, secrets and Vercel env vars checked with a validation script · 2026-12-29 · —
 - [x] T-021 · Supabase SSR auth client + `proxy.ts` (session refresh, redirect to `/login` with a safe `next`),
       `getCurrentUser()` DAL guard · 2026-12-29 · #5
 - [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
