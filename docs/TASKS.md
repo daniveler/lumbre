@@ -84,7 +84,7 @@ _All planning tasks are done — see History._
 ## History
 
 - [x] T-021 · Supabase SSR auth client + `proxy.ts` (session refresh, redirect to `/login` with a safe `next`),
-      `getCurrentUser()` DAL guard · 2026-12-29 · branch `feat/T-021-supabase-ssr`
+      `getCurrentUser()` DAL guard · 2026-12-29 · #5
 - [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
       trigger on `auth.users`, first user becomes admin) · 2026-12-29 · #3
 - [x] T-011 · GitHub repository (public) + branch protection on `main` (PR required, both CI checks required and
