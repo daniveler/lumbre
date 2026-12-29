@@ -1,0 +1,100 @@
+name: Deploy environment
+
+# Reusable workflow: migrates one environment's database and deploys the app to its Vercel project.
+# Called by deploy.yml. Settings live in the GitHub Environment (Settings → Environments):
+#   variables: VERCEL_PROJECT_ID, SUPABASE_PROJECT_REF   ·   secrets: SUPABASE_DB_URL (+ BACKUP_PASSPHRASE)
+# Repository level: variable VERCEL_ORG_ID, secret VERCEL_TOKEN. See docs/adr/0010.
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub Environment to deploy (demo or production)
+        type: string
+        required: true
+      backup:
+        description: Take an encrypted database backup before migrating
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Migrate and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ steps.deploy.outputs.url }}
+    # One deployment per environment at a time; never cancel one halfway through a migration.
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Check configuration
+        env:
+          NEEDS_BACKUP: ${{ inputs.backup }}
+        run: |
+          required="VERCEL_ORG_ID VERCEL_PROJECT_ID VERCEL_TOKEN SUPABASE_DB_URL"
+          if [ "$NEEDS_BACKUP" = "true" ]; then required="$required BACKUP_PASSPHRASE"; fi
+          missing=0
+          for name in $required; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set for the '${{ inputs.environment }}' environment"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Back up the database (encrypted)
+        if: inputs.backup
+        run: |
+          mkdir backup
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" --role-only -f backup/roles.sql
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" -f backup/schema.sql
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" --data-only --use-copy -f backup/data.sql
+          tar -czf backup.tar.gz backup
+          # The repository is public: the artifact is only ever uploaded encrypted.
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 -o "backup-${GITHUB_SHA}.tar.gz.gpg" backup.tar.gz \
+            <<< "$BACKUP_PASSPHRASE"
+          rm -rf backup backup.tar.gz
+
+      - name: Upload the encrypted backup
+        if: inputs.backup
+        uses: actions/upload-artifact@v6
+        with:
+          name: db-backup-${{ inputs.environment }}-${{ github.sha }}
+          path: backup-*.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Apply database migrations
+        run: pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --skip-vault
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69.10.0
+
+      - name: Pull Vercel project settings and environment variables
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url="$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
