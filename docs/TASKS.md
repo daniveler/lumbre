@@ -24,7 +24,6 @@ _All phase 1 tasks are done — see History._
 
 ## Phase 2 — Core (days 2–4)
 
-- [ ] T-022 · Login with email/password
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
 - [ ] T-024 · Forgot / reset password and change password in Settings
 - [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
@@ -79,6 +78,8 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-022 · Login with email/password: Server Action, translated errors, safe `next` redirect, sign-out,
+      E2E with throwaway local users · 2026-12-29 · #10
 - [x] T-032 · Supabase Auth configuration as code (sign-up disabled, password policy, redirect URLs), pushed by
       the deploy workflow · 2026-12-29 · #9
 - [x] T-028 · Theme tokens `amber` (light + dark, AA contrast checked by tests) + next-themes (system default) ·

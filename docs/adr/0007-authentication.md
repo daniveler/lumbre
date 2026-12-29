@@ -30,6 +30,19 @@ and need a second factor; previews of those modules on the home page would other
 - Bootstrapping: the first account of an environment is invited from the Supabase dashboard and becomes admin
   through the `core.profiles` trigger; this is only safe because public sign-up is disabled.
 
+### Implementation notes (T-022)
+
+- Email/password sign-in is a Server Action (`src/core/auth/actions.ts`) used through `useActionState`. Inputs are
+  validated with Zod on the server; the form uses `noValidate` so every message comes from our catalogs.
+- Supabase errors are mapped to translatable codes (`toLoginFormError`); raw messages never reach the UI. A wrong
+  password and an unknown email give the same error, so the form does not reveal which accounts exist.
+- After sign-in the user goes to `next` only if `safeNextPath` accepts it (same-origin, not a public page).
+- Sign-out uses the `local` scope: it ends the session on this device only.
+- The Supabase server client calls `await io()` after reading cookies: the Auth client reads the clock when it is
+  created, which Cache Components only allows at request time.
+- E2E tests create and delete their own confirmed users with the local stack's admin key, read from
+  `supabase status` (never committed), and refuse to run against any non-local Supabase URL.
+
 ## Alternatives considered
 
 - **Step-up MFA only when entering finance modules** — finance previews on the home would leak data or need blurring.

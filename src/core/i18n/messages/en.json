@@ -8,7 +8,23 @@
   },
   "auth": {
     "login": {
-      "subtitle": "Sign in to continue."
+      "subtitle": "Sign in to continue.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "errors": {
+        "invalidEmail": "Enter a valid email address.",
+        "passwordRequired": "Enter your password.",
+        "invalidCredentials": "The email or password is incorrect.",
+        "emailNotConfirmed": "Confirm your email address before signing in.",
+        "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+        "unexpected": "Could not sign in. Please try again."
+      }
+    },
+    "account": {
+      "signedInAs": "Signed in as {email}",
+      "signOut": "Sign out"
     }
   }
 }

@@ -8,7 +8,23 @@
   },
   "auth": {
     "login": {
-      "subtitle": "Inicia sesión para continuar."
+      "subtitle": "Inicia sesión para continuar.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión…",
+      "errors": {
+        "invalidEmail": "Introduce un correo electrónico válido.",
+        "passwordRequired": "Introduce tu contraseña.",
+        "invalidCredentials": "El correo o la contraseña no son correctos.",
+        "emailNotConfirmed": "Confirma tu correo electrónico antes de iniciar sesión.",
+        "tooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+        "unexpected": "No se ha podido iniciar sesión. Inténtalo de nuevo."
+      }
+    },
+    "account": {
+      "signedInAs": "Sesión iniciada como {email}",
+      "signOut": "Cerrar sesión"
     }
   }
 }
