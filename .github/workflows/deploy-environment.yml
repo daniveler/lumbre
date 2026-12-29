@@ -81,7 +81,8 @@ jobs:
           if-no-files-found: error
 
       - name: Apply database migrations
-        run: pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --skip-vault
+        # --yes: CI has no terminal to answer the confirmation prompt (the approval gate is the environment).
+        run: pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --skip-vault --yes
 
       - name: Install Vercel CLI
         run: npm install --global vercel@69.10.0
