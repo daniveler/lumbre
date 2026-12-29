@@ -87,5 +87,29 @@
         "unexpected": "No se ha podido guardar la contraseña. Inténtalo de nuevo."
       }
     }
+  },
+  "shell": {
+    "nav": {
+      "label": "Navegación",
+      "home": "Inicio"
+    },
+    "sidebar": {
+      "toggle": "Mostrar u ocultar la barra lateral",
+      "mobileTitle": "Menú",
+      "mobileDescription": "Secciones de Lumbre.",
+      "close": "Cerrar menú"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Como el sistema"
+    },
+    "language": {
+      "label": "Idioma"
+    },
+    "account": {
+      "label": "Cuenta"
+    }
   }
 }

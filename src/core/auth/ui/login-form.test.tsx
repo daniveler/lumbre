@@ -55,7 +55,8 @@ test("shows field errors next to their inputs", async () => {
   const email = screen.getByLabelText("Correo electrónico");
   expect(await screen.findByText("Introduce un correo electrónico válido.")).toBeDefined();
   expect(email.getAttribute("aria-invalid")).toBe("true");
-  expect(email.getAttribute("aria-describedby")).toBe("email-error");
+  const emailError = screen.getByText("Introduce un correo electrónico válido.");
+  expect(email.getAttribute("aria-describedby")).toBe(emailError.id);
   expect(screen.getByText("Introduce tu contraseña.")).toBeDefined();
 });
 

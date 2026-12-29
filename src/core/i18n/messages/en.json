@@ -87,5 +87,29 @@
         "unexpected": "Could not save the password. Please try again."
       }
     }
+  },
+  "shell": {
+    "nav": {
+      "label": "Navigation",
+      "home": "Home"
+    },
+    "sidebar": {
+      "toggle": "Show or hide the sidebar",
+      "mobileTitle": "Menu",
+      "mobileDescription": "Sections of Lumbre.",
+      "close": "Close menu"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language"
+    },
+    "account": {
+      "label": "Account"
+    }
   }
 }

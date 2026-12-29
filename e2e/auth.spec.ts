@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { signIn, signOut } from "./support/sign-in";
+import { field } from "./support/fields";
+import { openAccountMenu, signIn, signOut } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
 
 test.use({ locale: "es-ES" });
@@ -20,7 +21,9 @@ test("signs in, shows who is signed in and signs out", async ({ page }) => {
   await signIn(page, user.email, user.password);
 
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByText(`Sesión iniciada como ${user.email}`)).toBeVisible();
+  await openAccountMenu(page);
+  await expect(page.getByRole("menu")).toContainText(`Sesión iniciada como ${user.email}`);
+  await page.keyboard.press("Escape");
 
   // A signed-in user who opens /login goes back home.
   await page.goto("/login");
@@ -42,7 +45,7 @@ test("rejects a wrong password without saying whether the account exists", async
   ).toBeVisible();
   await expect(page).toHaveURL(/\/login$/);
   // The email is kept so the user only retypes the password.
-  await expect(page.getByLabel("Correo electrónico")).toHaveValue(user.email);
+  await expect(field(page, "Correo electrónico")).toHaveValue(user.email);
 });
 
 test("validates the fields before calling Supabase", async ({ page }) => {

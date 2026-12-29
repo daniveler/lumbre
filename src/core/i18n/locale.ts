@@ -13,6 +13,12 @@ export const LOCALE_COOKIE = "lumbre-locale";
 /** Time zone used to format dates on the server and the client alike. */
 export const TIME_ZONE = "Europe/Madrid";
 
+/** A language's name in that same language ("Español", "English"), as language pickers show it. */
+export function languageName(locale: Locale): string {
+  const name = new Intl.DisplayNames([locale], { type: "language" }).of(locale) ?? locale;
+  return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+}
+
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
 }

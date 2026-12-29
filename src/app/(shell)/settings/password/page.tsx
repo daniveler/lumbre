@@ -8,15 +8,17 @@ import { AuthCard } from "@/core/auth/ui/auth-card";
 import { NewPasswordForm } from "@/core/auth/ui/new-password-form";
 
 /**
- * Change the password (from the account) or choose a new one (after a recovery link). Will sit inside
- * Settings once the shell exists (T-029, T-031).
+ * Change the password (from the account menu) or choose a new one (after a recovery link). Joins the
+ * Settings page when it exists (T-031).
  */
 export default function PasswordPage() {
   const t = useTranslations("auth.newPassword");
   return (
-    <Suspense fallback={<AuthCard title={t("title")}>{null}</AuthCard>}>
-      <PasswordForm />
-    </Suspense>
+    <div className="flex justify-center md:pt-8">
+      <Suspense fallback={<AuthCard title={t("title")}>{null}</AuthCard>}>
+        <PasswordForm />
+      </Suspense>
+    </div>
   );
 }
 

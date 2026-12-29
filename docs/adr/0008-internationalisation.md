@@ -29,6 +29,13 @@ changes.
   every page depends on the signed-in user anyway. Per-user data can still be cached with `use cache` keyed by
   user id. Revisit (e.g. a `[locale]` root param) only if a public, prerenderable section appears.
 
+### Implementation notes (T-029)
+
+- The top bar's language menu calls the `setLocale` Server Action, which validates the locale and writes the
+  cookie (one year, `httpOnly`, `SameSite=Lax`); Next.js re-renders the page in the new language in the same round
+  trip. Languages are listed by their own name (`Intl.DisplayNames`), so no catalog entry is needed per language.
+- Saving the language in the profile, so it follows the user across devices, comes with Settings (T-031).
+
 ## Alternatives considered
 
 - **Locale-prefixed routes (`/es/...`)** — useful for public, indexable sites; not needed here.

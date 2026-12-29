@@ -28,6 +28,21 @@ style must be easy to change later. Desktop first, responsive for quick checks o
 - `amber.test.ts` computes the WCAG contrast of every text/surface pair (4.5:1) and of focus rings (3:1) in both
   modes, and checks both modes define the same tokens. A new style must pass the same test.
 
+### Implementation notes (T-029)
+
+- Signed-in pages live in the `(shell)` route group: shadcn `Sidebar` (collapses to icons on desktop, `Sheet`
+  drawer below `md`) and a top bar with the sidebar toggle and the language, theme and account menus
+  (`src/core/ui/shell`). Pages reached without a session use the `(auth)` layout, a centred card.
+- The expanded/collapsed state is kept in the `lumbre-sidebar` cookie, read by the shell layout so the first paint
+  has the right width; Ctrl/Cmd+B toggles it.
+- shadcn components are owned code and were adapted: no hard-coded text (the sidebar takes translated `labels`,
+  the sheet a `closeLabel`), `aria-expanded` on the trigger, a visible close button in the mobile drawer, the rail
+  hidden from assistive technology (the trigger covers it), and `useIsMobile` on `useSyncExternalStore`. Hooks go
+  to `src/lib` (`components.json`), which the architecture boundaries know about.
+- The theme menu shows the sun or moon icon with CSS (`dark:`), so server and client markup match.
+- Next.js keeps recently visited pages in the DOM (hidden) for back/forward navigation, so two forms can coexist.
+  `FormField` ids come from `useId`, never from the field name, and E2E tests select fields that are visible.
+
 ## Alternatives considered
 
 - **Material UI / Chakra** — faster start, harder to restyle deeply.
