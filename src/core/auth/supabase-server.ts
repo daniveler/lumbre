@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 import { getSupabasePublicEnv } from "./supabase-env";
@@ -12,6 +13,9 @@ import { getSupabasePublicEnv } from "./supabase-env";
 export async function createSupabaseServerClient() {
   const { url, publishableKey } = getSupabasePublicEnv();
   const cookieStore = await cookies();
+  // The Auth client reads the clock as soon as it is created (session expiry checks), so everything that
+  // uses it must run at request time, never in a prerender (Cache Components).
+  await io();
 
   return createServerClient(url, publishableKey, {
     cookies: {

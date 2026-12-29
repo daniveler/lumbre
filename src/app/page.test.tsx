@@ -1,9 +1,12 @@
 import { screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import { renderWithIntl } from "@/test/render-with-intl";
 
 import Home from "./page";
+
+// The account status reads the session on the server; it has its own E2E coverage (e2e/auth.spec.ts).
+vi.mock("@/core/auth/ui/account-status", () => ({ AccountStatus: () => null }));
 
 test("renders the app name and the Spanish tagline by default", () => {
   renderWithIntl(<Home />);
