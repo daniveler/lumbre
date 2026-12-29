@@ -79,6 +79,8 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-032 · Supabase Auth configuration as code (sign-up disabled, password policy, redirect URLs), pushed by
+      the deploy workflow · 2026-12-29 · #9
 - [x] T-028 · Theme tokens `amber` (light + dark, AA contrast checked by tests) + next-themes (system default) ·
       2026-12-29 · #7
 - [x] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting (cookie →

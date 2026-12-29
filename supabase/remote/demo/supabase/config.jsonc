@@ -1,0 +1,26 @@
+{
+  // Auth settings for the hosted DEMO project (uifzdeihezzscqtlumzv), applied by the deploy workflow with
+  // `supabase config push --workdir supabase/remote/demo`. Only the keys declared here are pushed; everything
+  // else in the hosted project is left unchanged. Security settings must match supabase/config.jsonc and the
+  // production file (checked by src/core/auth/auth-config.test.ts).
+  "project_id": "lumbre-demo",
+  "auth": {
+    "site_url": "https://lumbre-demo-sandy.vercel.app",
+    "additional_redirect_urls": [
+      "https://lumbre-demo-sandy.vercel.app/**",
+      // Vercel preview deployments of pull requests (they use the demo database).
+      "https://lumbre-demo-*-daniels-projects-13cd9adf.vercel.app/**",
+    ],
+    // Invite-only (ADR 0007): nobody can create an account through the public Auth API.
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 12,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "double_confirm_changes": true,
+      "secure_password_change": true,
+      "require_current_password": true,
+    },
+  },
+}
