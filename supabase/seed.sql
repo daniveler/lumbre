@@ -1,0 +1,2 @@
+-- Local and demo seed data. Applied by `supabase db reset` after the migrations.
+-- Demo data for the reading module is added in T-061.

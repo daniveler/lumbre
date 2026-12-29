@@ -20,10 +20,7 @@ _All planning tasks are done — see History._
 
 ## Phase 1 — Walking skeleton (days 1–2)
 
-- [ ] T-008 · Supabase CLI local stack (Docker) + Drizzle ORM + drizzle-kit migrations into `supabase/migrations`
-      — config done (`supabase/config.jsonc`, `drizzle.config.ts`); pending: first `pnpm db:start` with Docker running
 - [ ] T-011 · GitHub repository (public) + branch protection on `main`
-- [ ] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — written; pending: first green run on GitHub
 - [ ] T-013 · Supabase projects (demo + production) and Vercel projects (`lumbre-demo`, `lumbre`)
 - [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy)
 - [ ] T-015 · Walking skeleton deployed to demo
@@ -90,6 +87,10 @@ _All planning tasks are done — see History._
 
 ## History
 
+- [x] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — first green run on GitHub ·
+      2026-12-29 · #1
+- [x] T-008 · Supabase CLI local stack (Docker) + Drizzle ORM + drizzle-kit migrations into `supabase/migrations`
+      · 2026-12-28 · #1
 - [x] T-010 · ADRs 0001–0011 recording the planning decisions · 2026-12-28 · initial commit
 - [x] T-009 · `CLAUDE.md` with project conventions (links to this file, ADRs and specs) · 2026-12-28 · initial commit
 - [x] T-007 · Playwright setup with a smoke E2E test · 2026-12-28 · initial commit
