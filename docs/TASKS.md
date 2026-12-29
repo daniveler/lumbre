@@ -30,7 +30,6 @@ _All planning tasks are done — see History._
 
 ## Phase 2 — Core (days 2–4)
 
-- [ ] T-021 · Supabase SSR auth client + middleware (session refresh, redirect to `/login`)
 - [ ] T-022 · Login with email/password
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
 - [ ] T-024 · Forgot / reset password and change password in Settings
@@ -89,6 +88,8 @@ _All planning tasks are done — see History._
 
 ## History
 
+- [x] T-021 · Supabase SSR auth client + `proxy.ts` (session refresh, redirect to `/login` with a safe `next`),
+      `getCurrentUser()` DAL guard · 2026-12-29 · branch `feat/T-021-supabase-ssr`
 - [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
       trigger on `auth.users`, first user becomes admin) · 2026-12-29 · branch `feat/T-020-core-schema`
 - [x] T-010 · ADRs 0001–0011 recording the planning decisions · 2026-12-28 · initial commit
