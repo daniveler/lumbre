@@ -1,0 +1,76 @@
+/*
+ * Style "amber": graphite + amber (ADR 0009). Selected with data-style="amber" on <html>; light by default,
+ * dark when next-themes adds the .dark class. Components only use these tokens, never raw colors.
+ * Every text/surface pair is checked for WCAG AA contrast in amber.test.ts.
+ * Green (success) and red (destructive) carry meaning only; amber is the accent.
+ */
+
+:root[data-style="amber"] {
+  --background: #f6f7f8;
+  --foreground: #15181d;
+  --card: #ffffff;
+  --card-foreground: #15181d;
+  --popover: #ffffff;
+  --popover-foreground: #15181d;
+  --primary: #a35207;
+  --primary-foreground: #ffffff;
+  --secondary: #eceef1;
+  --secondary-foreground: #15181d;
+  --muted: #eef0f2;
+  --muted-foreground: #565d68;
+  --accent: #fcefd9;
+  --accent-foreground: #15181d;
+  --destructive: #c81e1e;
+  --success: #157038;
+  --border: #dfe2e6;
+  --input: #d3d7dd;
+  --ring: #c06a0c;
+  --chart-1: #c06a0c;
+  --chart-2: #2563eb;
+  --chart-3: #7c3aed;
+  --chart-4: #0e7490;
+  --chart-5: #db2777;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #15181d;
+  --sidebar-primary: #a35207;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fcefd9;
+  --sidebar-accent-foreground: #15181d;
+  --sidebar-border: #e4e7eb;
+  --sidebar-ring: #c06a0c;
+}
+
+:root[data-style="amber"].dark {
+  --background: #0f1115;
+  --foreground: #e6e8eb;
+  --card: #181b21;
+  --card-foreground: #e6e8eb;
+  --popover: #181b21;
+  --popover-foreground: #e6e8eb;
+  --primary: #f5a524;
+  --primary-foreground: #0f1115;
+  --secondary: #22262e;
+  --secondary-foreground: #e6e8eb;
+  --muted: #1d2027;
+  --muted-foreground: #9aa1ac;
+  --accent: #2b2418;
+  --accent-foreground: #f2e6d3;
+  --destructive: #f87171;
+  --success: #4ade80;
+  --border: #2a2e36;
+  --input: #343943;
+  --ring: #f5a524;
+  --chart-1: #f5a524;
+  --chart-2: #60a5fa;
+  --chart-3: #a78bfa;
+  --chart-4: #2dd4bf;
+  --chart-5: #f472b6;
+  --sidebar: #13161b;
+  --sidebar-foreground: #e6e8eb;
+  --sidebar-primary: #f5a524;
+  --sidebar-primary-foreground: #0f1115;
+  --sidebar-accent: #232730;
+  --sidebar-accent-foreground: #e6e8eb;
+  --sidebar-border: #2a2e36;
+  --sidebar-ring: #f5a524;
+}

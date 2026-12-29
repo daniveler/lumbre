@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+
+import { ThemeProvider } from "@/core/ui/theme-provider";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,12 +32,18 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   return (
+    // suppressHydrationWarning: next-themes sets the .dark class on <html> before React hydrates.
+    // data-style selects the token set; it will come from the user's profile (T-031).
     <html
       lang={locale}
+      data-style="amber"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
