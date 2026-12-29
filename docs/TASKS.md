@@ -26,7 +26,6 @@ _All planning tasks are done — see History._
 
 ## Phase 2 — Core (days 2–4)
 
-- [ ] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies)
 - [ ] T-021 · Supabase SSR auth client + middleware (session refresh, redirect to `/login`)
 - [ ] T-022 · Login with email/password
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
@@ -85,6 +84,8 @@ _All planning tasks are done — see History._
 
 ## History
 
+- [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
+      trigger on `auth.users`, first user becomes admin) · 2026-12-29 · #3
 - [x] T-011 · GitHub repository (public) + branch protection on `main` (PR required, both CI checks required and
       up to date, conversations resolved, applies to admins, no force push or deletion) · 2026-12-29 · #2
 - [x] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — first green run on GitHub ·
