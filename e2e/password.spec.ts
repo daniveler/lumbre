@@ -2,8 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import { expect, test, type Page } from "@playwright/test";
 
+import { field } from "./support/fields";
 import { firstLinkPath, latestEmailTo } from "./support/mailbox";
-import { signIn, signOut } from "./support/sign-in";
+import { openAccountMenu, signIn, signOut } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
 
 test.use({ locale: "es-ES" });
@@ -22,7 +23,7 @@ async function requestReset(page: Page, email: string) {
   await page.goto("/login");
   await page.getByRole("link", { name: "¿Has olvidado tu contraseña?" }).click();
   await expect(page).toHaveURL(/\/forgot-password$/);
-  await page.getByLabel("Correo electrónico").fill(email);
+  await field(page, "Correo electrónico").fill(email);
   await page.getByRole("button", { name: "Enviar enlace" }).click();
   await expect(
     page.getByRole("status").filter({ hasText: `Si hay una cuenta con ${email}` }),
@@ -30,8 +31,8 @@ async function requestReset(page: Page, email: string) {
 }
 
 async function chooseNewPassword(page: Page, password: string) {
-  await page.getByLabel("Contraseña nueva", { exact: true }).fill(password);
-  await page.getByLabel("Repite la contraseña nueva").fill(password);
+  await field(page, "Contraseña nueva", { exact: true }).fill(password);
+  await field(page, "Repite la contraseña nueva").fill(password);
   await page.getByRole("button", { name: "Guardar contraseña" }).click();
 }
 
@@ -52,7 +53,7 @@ test("resets a forgotten password with the emailed link", async ({ page }) => {
 
   // The recovery session does not ask for the current password.
   await expect(page).toHaveURL(/\/settings\/password$/);
-  await expect(page.getByLabel("Contraseña actual")).toHaveCount(0);
+  await expect(field(page, "Contraseña actual")).toHaveCount(0);
   const newPassword = `nueva-${randomUUID()}`;
   await chooseNewPassword(page, newPassword);
   await expect(
@@ -93,26 +94,27 @@ test("rejects a malformed link without calling Supabase", async ({ page }) => {
 test("changes the password from the account, asking for the current one", async ({ page }) => {
   await page.goto("/login");
   await signIn(page, user.email, user.password);
-  await page.getByRole("link", { name: "Cambiar contraseña" }).click();
+  await openAccountMenu(page);
+  await page.getByRole("menuitem", { name: "Cambiar contraseña" }).click();
   await expect(page).toHaveURL(/\/settings\/password$/);
 
   const newPassword = `nueva-${randomUUID()}`;
 
   // Wrong current password.
-  await page.getByLabel("Contraseña actual").fill("not-the-password");
+  await field(page, "Contraseña actual").fill("not-the-password");
   await chooseNewPassword(page, newPassword);
   await expect(
     page.getByRole("alert").filter({ hasText: "La contraseña actual no es correcta." }),
   ).toBeVisible();
 
   // Field validation happens before Supabase is called.
-  await page.getByLabel("Contraseña actual").fill(user.password);
-  await page.getByLabel("Contraseña nueva", { exact: true }).fill("corta");
-  await page.getByLabel("Repite la contraseña nueva").fill("corta");
+  await field(page, "Contraseña actual").fill(user.password);
+  await field(page, "Contraseña nueva", { exact: true }).fill("corta");
+  await field(page, "Repite la contraseña nueva").fill("corta");
   await page.getByRole("button", { name: "Guardar contraseña" }).click();
   await expect(page.getByText("La contraseña debe tener al menos 12 caracteres.")).toBeVisible();
 
-  await page.getByLabel("Contraseña actual").fill(user.password);
+  await field(page, "Contraseña actual").fill(user.password);
   await chooseNewPassword(page, newPassword);
   await expect(
     page.getByRole("status").filter({ hasText: "Tu contraseña se ha actualizado." }),

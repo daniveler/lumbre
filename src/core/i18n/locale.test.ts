@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { defaultLocale, isLocale, resolveLocale } from "./locale";
+import { defaultLocale, isLocale, languageName, resolveLocale } from "./locale";
 
 describe("isLocale", () => {
   it.each(["es", "en"])("accepts %s", (value) => {
@@ -40,5 +40,12 @@ describe("resolveLocale", () => {
 
   it("ignores languages with zero quality and malformed entries", () => {
     expect(resolveLocale({ acceptLanguage: "en;q=0, ;q=x, *" })).toBe("es");
+  });
+});
+
+describe("languageName", () => {
+  it("names each language in that language, capitalised", () => {
+    expect(languageName("es")).toBe("Español");
+    expect(languageName("en")).toBe("English");
   });
 });

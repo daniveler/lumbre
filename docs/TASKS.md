@@ -25,7 +25,6 @@ _All phase 1 tasks are done — see History._
 ## Phase 2 — Core (days 2–4)
 
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
-- [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
 - [ ] T-030 · Module contract (`ModuleDefinition`) + registry
 - [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
 
@@ -79,6 +78,8 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-029 · Shell: sidebar that collapses to icons (remembered in a cookie, Ctrl/Cmd+B), mobile drawer, top bar
+      with language, theme and account menus; auth pages share a centred layout · 2026-12-29 · #12
 - [x] T-024 · Forgot / reset password (email link confirmed with a button, any device) and change password with
       the current one. The reset email is local-only until T-103 · 2026-12-29 · #11
 - [x] T-022 · Login with email/password: Server Action, translated errors, safe `next` redirect, sign-out,
