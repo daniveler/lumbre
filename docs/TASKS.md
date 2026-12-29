@@ -20,10 +20,6 @@ _All planning tasks are done — see History._
 
 ## Phase 1 — Walking skeleton (days 1–2)
 
-- [ ] T-008 · Supabase CLI local stack (Docker) + Drizzle ORM + drizzle-kit migrations into `supabase/migrations`
-      — config done (`supabase/config.jsonc`, `drizzle.config.ts`); pending: first `pnpm db:start` with Docker running
-- [ ] T-011 · GitHub repository (public) + branch protection on `main`
-- [ ] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — written; pending: first green run on GitHub
 - [ ] T-013 · Supabase projects (demo + production) and Vercel projects (`lumbre-demo`, `lumbre`)
 - [ ] T-014 · `deploy.yml`: migrate + deploy demo; gated production job (approval → backup → migrate → deploy)
 - [ ] T-015 · Walking skeleton deployed to demo
@@ -34,7 +30,6 @@ _All planning tasks are done — see History._
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
 - [ ] T-024 · Forgot / reset password and change password in Settings
 - [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
-- [ ] T-026 · `core/crypto`: `Cipher` port + `AesGcmCipher` with key versioning (tests first)
 - [ ] T-027 · i18n with next-intl (es default, en), module message merging, `Intl` formatting
 - [ ] T-028 · Theme tokens `amber` (light + dark, AA contrast) + next-themes (system default)
 - [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
@@ -91,7 +86,14 @@ _All planning tasks are done — see History._
 - [x] T-021 · Supabase SSR auth client + `proxy.ts` (session refresh, redirect to `/login` with a safe `next`),
       `getCurrentUser()` DAL guard · 2026-12-29 · branch `feat/T-021-supabase-ssr`
 - [x] T-020 · `core` schema: profiles, user_modules, invitations (+ RLS enabled, no anon policies; profile
-      trigger on `auth.users`, first user becomes admin) · 2026-12-29 · branch `feat/T-020-core-schema`
+      trigger on `auth.users`, first user becomes admin) · 2026-12-29 · #3
+- [x] T-011 · GitHub repository (public) + branch protection on `main` (PR required, both CI checks required and
+      up to date, conversations resolved, applies to admins, no force push or deletion) · 2026-12-29 · #2
+- [x] T-012 · `ci.yml`: typecheck, lint, unit, E2E (local Supabase), build — first green run on GitHub ·
+      2026-12-29 · #1
+- [x] T-026 · `core/crypto`: `Cipher` port + `AesGcmCipher` with key versioning (tests first) · 2026-12-28 · #2
+- [x] T-008 · Supabase CLI local stack (Docker) + Drizzle ORM + drizzle-kit migrations into `supabase/migrations`
+      · 2026-12-28 · #1
 - [x] T-010 · ADRs 0001–0011 recording the planning decisions · 2026-12-28 · initial commit
 - [x] T-009 · `CLAUDE.md` with project conventions (links to this file, ADRs and specs) · 2026-12-28 · initial commit
 - [x] T-007 · Playwright setup with a smoke E2E test · 2026-12-28 · initial commit
