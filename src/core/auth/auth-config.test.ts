@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import ts from "typescript";
@@ -15,7 +15,9 @@ type AuthConfig = {
   enable_signup: boolean;
   enable_anonymous_sign_ins: boolean;
   minimum_password_length: number;
-  email: Record<string, boolean>;
+  email: Record<string, unknown> & {
+    template?: Record<string, { subject: string; content_path: string }>;
+  };
 };
 
 function readAuthConfig(relativePath: string): AuthConfig {
@@ -44,6 +46,27 @@ const securitySettings = (auth: AuthConfig) => ({
 });
 
 describe("Supabase Auth configuration", () => {
+  it("keeps custom email templates local until the hosted projects have custom SMTP (T-103)", () => {
+    // Free-tier projects on Supabase's default email provider cannot use custom templates, and the app
+    // hides the flows that need them there (`authEmailLinksEnabled`). With T-103, push the same templates.
+    expect(configs.local.email.template).toBeDefined();
+    expect(configs.demo.email.template).toBeUndefined();
+    expect(configs.production.email.template).toBeUndefined();
+  });
+
+  it.each(Object.entries(configs.local.email.template ?? {}))(
+    "the %s template exists and links to /auth/confirm with a token hash",
+    (name, { content_path }) => {
+      // Paths are relative to the CLI workdir (the repository root for the local stack).
+      expect(content_path).toBe(`./supabase/templates/${name}.html`);
+      const path = join(process.cwd(), content_path);
+      expect(existsSync(path)).toBe(true);
+      expect(readFileSync(path, "utf8")).toContain(
+        `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=${name}`,
+      );
+    },
+  );
+
   it.each(Object.entries(configs))("%s is invite-only with a strong password policy", (_, auth) => {
     expect(securitySettings(auth)).toEqual({
       enable_signup: false,

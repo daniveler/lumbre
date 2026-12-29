@@ -25,8 +25,6 @@ _All phase 1 tasks are done — see History._
 ## Phase 2 — Core (days 2–4)
 
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
-- [ ] T-024 · Forgot / reset password and change password in Settings
-- [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled
 - [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
 - [ ] T-030 · Module contract (`ModuleDefinition`) + registry
 - [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
@@ -69,7 +67,10 @@ _All phase 1 tasks are done — see History._
 - [ ] T-100 · Scheduled encrypted backups of production (destination to decide, e.g. Cloudflare R2)
 - [ ] T-101 · Data export/import UI per module
 - [ ] T-102 · TOTP MFA + conditional MFA rule at login (before finance apps)
-- [ ] T-103 · Custom domain + Resend SMTP (needed to invite other people)
+- [ ] T-103 · Custom domain + Resend SMTP (needed to invite other people). Then push the email templates to the
+      hosted projects and set `AUTH_EMAIL_LINKS_ENABLED=true` there (see ADR 0007, T-024 notes)
+- [ ] T-025 · Invitations (admin only): invite by email, public sign-up disabled. Moved here from phase 2 on
+      2026-12-29: it needs T-103 to email anyone but the owner, and in v0 the owner is the only user
 - [ ] T-104 · Expenses app (Gastos)
 - [ ] T-105 · Investments app (Inversiones)
 - [ ] T-106 · Scheduled jobs system for modules
@@ -78,6 +79,8 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-024 · Forgot / reset password (email link confirmed with a button, any device) and change password with
+      the current one. The reset email is local-only until T-103 · 2026-12-29 · #11
 - [x] T-022 · Login with email/password: Server Action, translated errors, safe `next` redirect, sign-out,
       E2E with throwaway local users · 2026-12-29 · #10
 - [x] T-032 · Supabase Auth configuration as code (sign-up disabled, password policy, redirect URLs), pushed by

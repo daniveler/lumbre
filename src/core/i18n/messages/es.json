@@ -20,11 +20,72 @@
         "emailNotConfirmed": "Confirma tu correo electrónico antes de iniciar sesión.",
         "tooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
         "unexpected": "No se ha podido iniciar sesión. Inténtalo de nuevo."
-      }
+      },
+      "forgotPassword": "¿Has olvidado tu contraseña?"
     },
     "account": {
       "signedInAs": "Sesión iniciada como {email}",
-      "signOut": "Cerrar sesión"
+      "signOut": "Cerrar sesión",
+      "changePassword": "Cambiar contraseña"
+    },
+    "forgotPassword": {
+      "title": "Restablecer contraseña",
+      "description": "Te enviaremos un enlace para elegir una contraseña nueva.",
+      "email": "Correo electrónico",
+      "submit": "Enviar enlace",
+      "submitting": "Enviando…",
+      "sent": "Si hay una cuenta con {email}, te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo; el enlace caduca en una hora.",
+      "backToLogin": "Volver a iniciar sesión",
+      "errors": {
+        "invalidEmail": "Introduce un correo electrónico válido.",
+        "tooManyRequests": "Has pedido demasiados enlaces. Espera unos minutos y vuelve a probar.",
+        "unexpected": "No se ha podido enviar el enlace. Inténtalo de nuevo."
+      }
+    },
+    "confirm": {
+      "recovery": {
+        "title": "Restablecer contraseña",
+        "description": "Pulsa el botón para continuar y elegir una contraseña nueva.",
+        "submit": "Continuar"
+      },
+      "invite": {
+        "title": "Aceptar invitación",
+        "description": "Pulsa el botón para aceptar la invitación y elegir tu contraseña.",
+        "submit": "Aceptar invitación"
+      },
+      "submitting": "Comprobando…",
+      "invalidTitle": "Enlace no válido",
+      "requestNewLink": "Pedir un enlace nuevo",
+      "errors": {
+        "invalidLink": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
+        "tooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+        "unexpected": "No se ha podido comprobar el enlace. Inténtalo de nuevo."
+      }
+    },
+    "newPassword": {
+      "title": "Cambiar contraseña",
+      "description": "Por seguridad, confirma tu contraseña actual.",
+      "descriptionAfterLink": "Elige una contraseña nueva para tu cuenta.",
+      "currentPassword": "Contraseña actual",
+      "password": "Contraseña nueva",
+      "passwordHint": "Al menos {min} caracteres. Una frase larga es más fácil de recordar y más segura.",
+      "confirmPassword": "Repite la contraseña nueva",
+      "submit": "Guardar contraseña",
+      "submitting": "Guardando…",
+      "done": "Tu contraseña se ha actualizado.",
+      "goHome": "Ir al inicio",
+      "errors": {
+        "currentPasswordRequired": "Introduce tu contraseña actual.",
+        "passwordTooShort": "La contraseña debe tener al menos {min} caracteres.",
+        "passwordTooLong": "La contraseña es demasiado larga.",
+        "passwordsDoNotMatch": "Las contraseñas no coinciden.",
+        "currentPasswordIncorrect": "La contraseña actual no es correcta.",
+        "samePassword": "La contraseña nueva debe ser distinta de la actual.",
+        "weakPassword": "Esa contraseña es demasiado débil. Prueba con una más larga.",
+        "reauthenticationNeeded": "Por seguridad, cierra sesión, vuelve a entrar y repite el cambio.",
+        "tooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+        "unexpected": "No se ha podido guardar la contraseña. Inténtalo de nuevo."
+      }
     }
   }
 }

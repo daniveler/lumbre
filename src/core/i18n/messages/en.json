@@ -20,11 +20,72 @@
         "emailNotConfirmed": "Confirm your email address before signing in.",
         "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
         "unexpected": "Could not sign in. Please try again."
-      }
+      },
+      "forgotPassword": "Forgot your password?"
     },
     "account": {
       "signedInAs": "Signed in as {email}",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "changePassword": "Change password"
+    },
+    "forgotPassword": {
+      "title": "Reset password",
+      "description": "We will send you a link to choose a new password.",
+      "email": "Email",
+      "submit": "Send link",
+      "submitting": "Sending…",
+      "sent": "If there is an account for {email}, we have sent it a link to reset the password. Check your email; the link expires in one hour.",
+      "backToLogin": "Back to sign in",
+      "errors": {
+        "invalidEmail": "Enter a valid email address.",
+        "tooManyRequests": "You have asked for too many links. Wait a few minutes and try again.",
+        "unexpected": "Could not send the link. Please try again."
+      }
+    },
+    "confirm": {
+      "recovery": {
+        "title": "Reset password",
+        "description": "Press the button to continue and choose a new password.",
+        "submit": "Continue"
+      },
+      "invite": {
+        "title": "Accept invitation",
+        "description": "Press the button to accept the invitation and choose your password.",
+        "submit": "Accept invitation"
+      },
+      "submitting": "Checking…",
+      "invalidTitle": "Invalid link",
+      "requestNewLink": "Request a new link",
+      "errors": {
+        "invalidLink": "This link has expired or has already been used. Request a new one.",
+        "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+        "unexpected": "Could not check the link. Please try again."
+      }
+    },
+    "newPassword": {
+      "title": "Change password",
+      "description": "For your security, confirm your current password.",
+      "descriptionAfterLink": "Choose a new password for your account.",
+      "currentPassword": "Current password",
+      "password": "New password",
+      "passwordHint": "At least {min} characters. A long phrase is easier to remember and safer.",
+      "confirmPassword": "Repeat the new password",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "done": "Your password has been updated.",
+      "goHome": "Go to home",
+      "errors": {
+        "currentPasswordRequired": "Enter your current password.",
+        "passwordTooShort": "The password must have at least {min} characters.",
+        "passwordTooLong": "The password is too long.",
+        "passwordsDoNotMatch": "The passwords do not match.",
+        "currentPasswordIncorrect": "The current password is incorrect.",
+        "samePassword": "The new password must be different from the current one.",
+        "weakPassword": "That password is too weak. Try a longer one.",
+        "reauthenticationNeeded": "For your security, sign out, sign in again and repeat the change.",
+        "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+        "unexpected": "Could not save the password. Please try again."
+      }
     }
   }
 }

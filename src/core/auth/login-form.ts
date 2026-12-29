@@ -1,9 +1,7 @@
 import { z } from "zod";
 
+import type { LoginFieldError, LoginFormError } from "./form-state";
 import { safeNextPath } from "./route-guard";
-
-/** Error codes are translated in the UI (`auth.login.errors.*`); never raw Supabase messages. */
-export type LoginFieldError = "invalidEmail" | "passwordRequired";
 
 const loginSchema = z.object({
   email: z
@@ -49,19 +47,6 @@ export function parseLoginForm(formData: FormData): ParsedLoginForm {
   const { email, password, next } = result.data;
   return { ok: true, data: { email, password, next: safeNextPath(next) } };
 }
-
-/** Errors about the whole form, shown above the submit button (`auth.login.errors.*`). */
-export type LoginFormError =
-  "invalidCredentials" | "emailNotConfirmed" | "tooManyRequests" | "unexpected";
-
-/** What the sign-in action returns to the form when it does not redirect. */
-export type LoginState = {
-  email: string;
-  fieldErrors: Partial<Record<"email" | "password", LoginFieldError>>;
-  formError: LoginFormError | null;
-};
-
-export const initialLoginState: LoginState = { email: "", fieldErrors: {}, formError: null };
 
 /**
  * Maps a Supabase Auth error to a translatable code. Unknown errors become `unexpected` so raw messages
