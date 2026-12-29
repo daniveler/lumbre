@@ -31,6 +31,10 @@ jobs:
     timeout-minutes: 25
     env:
       CI: "true"
+      # Default keys of the local Supabase stack started below (the same on every machine; not secrets).
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
