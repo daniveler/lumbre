@@ -19,6 +19,15 @@ style must be easy to change later. Desktop first, responsive for quick checks o
 - Green and red are reserved for meaning (gain/loss, success/error), never as the accent.
 - `next-themes` for light/dark with the system as default. Collapsible sidebar; drawer on mobile.
 
+### Implementation notes (T-028)
+
+- `src/styles/themes/amber.css` defines `:root[data-style="amber"]` (light) and `:root[data-style="amber"].dark`
+  with hex values; `globals.css` maps them to Tailwind colors (plus a semantic `success` color).
+- Light mode uses a darker amber (`#a35207`) for `primary` so that both white-on-amber and amber-on-background
+  reach 4.5:1; the brighter `#c06a0c` is used for the focus ring and charts (3:1 non-text).
+- `amber.test.ts` computes the WCAG contrast of every text/surface pair (4.5:1) and of focus rings (3:1) in both
+  modes, and checks both modes define the same tokens. A new style must pass the same test.
+
 ## Alternatives considered
 
 - **Material UI / Chakra** — faster start, harder to restyle deeply.
