@@ -1,0 +1,17 @@
+name: Setup
+description: Node.js 24, pnpm (version pinned in package.json) and project dependencies.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+        # pnpm is enabled with corepack in the next step, so setup-node must not try to cache it.
+        package-manager-cache: false
+    - name: Enable pnpm (version from package.json)
+      shell: bash
+      run: corepack enable
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
