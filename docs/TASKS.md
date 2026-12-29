@@ -31,6 +31,8 @@ _All phase 1 tasks are done — see History._
 - [ ] T-029 · Shell: collapsible sidebar, topbar, theme and language switchers, mobile drawer
 - [ ] T-030 · Module contract (`ModuleDefinition`) + registry
 - [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
+- [ ] T-032 · Supabase Auth configuration as code (sign-up disabled, password policy, redirect URLs), pushed by
+      the deploy workflow
 
 ## Phase 3 — Home (days 4–5)
 

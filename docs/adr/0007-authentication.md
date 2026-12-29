@@ -19,6 +19,17 @@ and need a second factor; previews of those modules on the home page would other
   full data.
 - Session handling in `proxy.ts` (`@supabase/ssr`): refresh the session and redirect to `/login` when missing.
 
+### Implementation notes (T-032)
+
+- Auth settings are code: `supabase/config.jsonc` (local) and `supabase/remote/{demo,production}/supabase/config.jsonc`
+  (hosted, pushed by the deploy workflow with `supabase config push`; only declared keys are pushed).
+- Shared policy, enforced by `src/core/auth/auth-config.test.ts`: sign-up and anonymous sign-ins disabled,
+  passwords of at least 12 characters (length over composition rules), email confirmation, secure password change
+  requiring the current password. Each hosted project only redirects to its own deployment (demo also to its
+  Vercel preview URLs).
+- Bootstrapping: the first account of an environment is invited from the Supabase dashboard and becomes admin
+  through the `core.profiles` trigger; this is only safe because public sign-up is disabled.
+
 ## Alternatives considered
 
 - **Step-up MFA only when entering finance modules** — finance previews on the home would leak data or need blurring.

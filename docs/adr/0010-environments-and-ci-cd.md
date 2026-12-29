@@ -41,6 +41,8 @@ Secrets live only in GitHub Secrets and Vercel environment variables.
 - The pre-migration production backup (`supabase db dump`: roles, schema, data) is encrypted with GPG (AES-256,
   `BACKUP_PASSPHRASE`) before being uploaded as a 30-day artifact, because artifacts of a public repository are
   readable by anyone signed in to GitHub.
+- Before migrating, each deploy applies the environment's Supabase Auth settings with
+  `supabase config push --workdir supabase/remote/<environment>` (repository secret `SUPABASE_ACCESS_TOKEN`).
 - `main` protection: pull request required, both CI checks required and up to date, conversations resolved,
   enforced for admins, no force pushes or deletion.
 
