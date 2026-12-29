@@ -30,6 +30,20 @@ One developer, a public repository, real personal data in production and a publi
 
 Secrets live only in GitHub Secrets and Vercel environment variables.
 
+**Implementation notes (T-014)**
+
+- `deploy.yml` calls the reusable `deploy-environment.yml` once per GitHub Environment (`demo`, then
+  `production`). Each environment holds its own `VERCEL_PROJECT_ID` / `SUPABASE_PROJECT_REF` variables and its
+  `SUPABASE_DB_URL` secret (session pooler URL: GitHub runners have no IPv6 for the direct connection).
+- Migrations are applied with `supabase db push --remote=<db url>`; the app is built and deployed with the Vercel
+  CLI (`vercel pull` → `vercel build` → `vercel deploy --prebuilt --prod`). `vercel.json` disables Vercel's Git
+  deployments of `main`; the production Vercel project is not connected to Git at all.
+- The pre-migration production backup (`supabase db dump`: roles, schema, data) is encrypted with GPG (AES-256,
+  `BACKUP_PASSPHRASE`) before being uploaded as a 30-day artifact, because artifacts of a public repository are
+  readable by anyone signed in to GitHub.
+- `main` protection: pull request required, both CI checks required and up to date, conversations resolved,
+  enforced for admins, no force pushes or deletion.
+
 ## Alternatives considered
 
 - **Informational CI only** — faster merges, but broken code can reach production.

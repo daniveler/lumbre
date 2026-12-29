@@ -1,0 +1,30 @@
+name: Deploy
+
+# Every merge to main: migrate + deploy the demo, then wait for the owner's approval (required reviewer on
+# the `production` GitHub Environment) before backing up, migrating and deploying production.
+# Vercel's own Git deployments of main are disabled in vercel.json so the database is always migrated first.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Demo
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: demo
+    secrets: inherit
+
+  production:
+    name: Production
+    needs: demo
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: production
+      backup: true
+    secrets: inherit
