@@ -26,6 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("common.appName"),
     description: t("metadata.description"),
+    // Proves to Google Search Console that we own https://lumbre-coral.vercel.app, which the Google sign-in
+    // consent screen needs (T-023). A public token, not a secret; harmless on the other deployments.
+    verification: { google: "gE1JOHpnJ1fPap_omG6fpwrSf5q3HndmiBvFzrnGtY8" },
   };
 }
 

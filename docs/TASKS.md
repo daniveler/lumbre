@@ -78,7 +78,8 @@ _All phase 2 tasks are done — see History (T-025 moved to the backlog)._
 
 - [x] T-023 · Login with Google: "Continuar con Google" on the sign-in page, `/auth/callback`, invite-only
       (only existing accounts, matched by verified email), one OAuth client for local + demo and one for
-      production, credentials only in env/secrets · 2026-12-30 · #17
+      production, credentials only in env/secrets; public `/privacy` policy and Search Console tag for
+      publishing the consent screen · 2026-12-30 · #17
 - [x] T-031 · Settings: theme and language saved in the profile (follow the user across devices), preview
       interval (3–60 s), enable/disable and order apps; "Ajustes" in the sidebar and account menu · 2026-12-30 ·
       #15

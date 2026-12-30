@@ -94,6 +94,10 @@
         "tooManyRequests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
         "unexpected": "No se ha podido guardar la contraseña. Inténtalo de nuevo."
       }
+    },
+    "footer": {
+      "about": "Lumbre es un panel personal con pequeñas apps para el día a día. Solo se accede por invitación.",
+      "privacy": "Privacidad"
     }
   },
   "shell": {
@@ -165,5 +169,53 @@
       "description": "Seguridad de tu cuenta."
     },
     "saveError": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: {date}",
+    "intro": "Lumbre es un panel personal con pequeñas aplicaciones para el día a día, como un registro de lecturas. Es un proyecto personal y no comercial de {controller}, que es el responsable de tus datos, y solo se accede por invitación. Esta página explica qué datos guarda, para qué y cómo puedes pedir que se borren.",
+    "data": {
+      "title": "Qué datos guardamos",
+      "body": "Solo los necesarios para que puedas usar Lumbre:",
+      "items": {
+        "account": "Tu cuenta: tu correo electrónico y, si usas contraseña, una versión cifrada de ella (nunca la contraseña en claro).",
+        "google": "Si entras con Google: tu nombre, tu correo y la dirección de tu foto de perfil, que Google comparte al iniciar sesión.",
+        "preferences": "Tus preferencias: idioma, tema, las apps que tienes activas y su orden.",
+        "content": "Lo que escribes en las apps, como tus libros, lecturas y valoraciones. Las notas, reseñas y citas se guardan cifradas."
+      }
+    },
+    "google": {
+      "title": "Datos de Google",
+      "body": "Lumbre solo pide a Google los permisos básicos para identificarte (openid, email y profile). No accede a tu Gmail, Drive, contactos ni a ningún otro servicio de Google. El uso de la información recibida de las API de Google se ajusta a la Política de datos de usuario de los servicios de API de Google, incluidos los requisitos de uso limitado."
+    },
+    "use": {
+      "title": "Para qué los usamos",
+      "body": "Para identificarte, mostrarte tus datos y recordar tus preferencias. No los vendemos, no los compartimos con terceros para publicidad y no los usamos para crear perfiles ni para entrenar modelos de inteligencia artificial. Lumbre no tiene anuncios ni herramientas de analítica."
+    },
+    "storage": {
+      "title": "Dónde se guardan",
+      "body": "En los servicios que hacen funcionar Lumbre, que los tratan por nuestra cuenta: Supabase (base de datos y autenticación) y Vercel (alojamiento de la web). Las conexiones siempre van cifradas (HTTPS)."
+    },
+    "cookies": {
+      "title": "Cookies y almacenamiento local",
+      "body": "Lumbre solo usa cookies técnicas: la de la sesión, para mantenerte conectado; la del idioma, y la que recuerda si la barra lateral está abierta. El tema elegido se guarda en el almacenamiento local del navegador. No hay cookies de terceros ni de seguimiento."
+    },
+    "retention": {
+      "title": "Cuánto tiempo los guardamos",
+      "body": "Mientras tengas cuenta. Si pides que la borremos, eliminamos tu cuenta y todos tus datos en un plazo de 30 días. Las copias de seguridad, que están cifradas, se borran solas en ese mismo plazo."
+    },
+    "rights": {
+      "title": "Tus derechos",
+      "body": "Puedes pedir en cualquier momento una copia de tus datos, corregirlos, borrarlos u oponerte a su uso escribiendo a <email>{address}</email>. También puedes reclamar ante la autoridad de protección de datos de tu país; en España, la Agencia Española de Protección de Datos."
+    },
+    "changes": {
+      "title": "Cambios en esta política",
+      "body": "Si Lumbre empieza a guardar otros datos o a usarlos de otra forma, actualizaremos esta página y su fecha antes de hacerlo."
+    },
+    "contact": {
+      "title": "Contacto",
+      "body": "Para cualquier pregunta sobre esta política, escribe a <email>{address}</email>."
+    },
+    "back": "Volver a Lumbre"
   }
 }
