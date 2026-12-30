@@ -1,7 +1,6 @@
 {
   "common": {
-    "appName": "Lumbre",
-    "tagline": "Your personal command centre."
+    "appName": "Lumbre"
   },
   "metadata": {
     "description": "Personal command centre with small apps for everyday tasks."
@@ -261,5 +260,18 @@
       "body": "For any question about these terms, write to <email>{address}</email>."
     },
     "back": "Back to Lumbre"
+  },
+  "home": {
+    "title": "Home",
+    "otherApps": "Other apps",
+    "open": "Open",
+    "openApp": "Open {app}",
+    "empty": "Nothing to show here yet.",
+    "error": "This preview could not be loaded.",
+    "noApps": {
+      "title": "You have no apps enabled",
+      "description": "Enable them in Settings to see a summary of each one here.",
+      "action": "Choose apps"
+    }
   }
 }

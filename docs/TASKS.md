@@ -28,9 +28,12 @@ _All phase 2 tasks are done — see History (T-025 moved to the backlog)._
 
 ## Phase 3 — Home (days 4–5)
 
-- [ ] T-035 · Home grid of enabled modules' previews (server-side `getSlides`)
-- [ ] T-036 · `PreviewCarousel`: configurable interval (8 s), pause on hover/focus, dots, reduced motion
-- [ ] T-037 · Empty states (no modules enabled, module without data)
+Spec: `docs/specs/home-previews.md` (layout B with a featured app; mobile: featured + sideways row).
+
+- [ ] T-036 · `PreviewCarousel`: interval from the profile, pause on hover/focus, dots, sideways slide
+      animation, reduced motion
+- [ ] T-038 · Featured app setting: "Destacar la última app que has abierto" (on by default) + "App
+      destacada" select; last opened app saved in the profile
 
 ## Phase 4 — Reading app (days 5–9)
 
@@ -76,6 +79,10 @@ _All phase 2 tasks are done — see History (T-025 moved to the backlog)._
 
 ## History
 
+- [x] T-037 · Empty state when no apps are enabled (link to Settings → Apps) · 2026-12-30 · #20
+- [x] T-035 · Home grid: featured app large + the others (desktop bento grid, sideways row on phones),
+      server-side `getSlides` per card behind its own Suspense, "nothing to show" and error states per card ·
+      2026-12-30 · #20
 - [x] T-023 · Login with Google: "Continuar con Google" on the sign-in page, `/auth/callback`, invite-only
       (only existing accounts, matched by verified email), one OAuth client for local + demo and one for
       production, credentials only in env/secrets; public `/privacy` policy and Search Console tag for
