@@ -24,7 +24,7 @@ _All phase 1 tasks are done — see History._
 
 ## Phase 2 — Core (days 2–4)
 
-- [ ] T-023 · Login with Google (OAuth client in Google Cloud)
+_All phase 2 tasks are done — see History (T-025 moved to the backlog)._
 
 ## Phase 3 — Home (days 4–5)
 
@@ -76,6 +76,9 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-023 · Login with Google: "Continuar con Google" on the sign-in page, `/auth/callback`, invite-only
+      (only existing accounts, matched by verified email), one OAuth client for local + demo and one for
+      production, credentials only in env/secrets · 2026-12-30 · #17
 - [x] T-031 · Settings: theme and language saved in the profile (follow the user across devices), preview
       interval (3–60 s), enable/disable and order apps; "Ajustes" in the sidebar and account menu · 2026-12-30 ·
       #15

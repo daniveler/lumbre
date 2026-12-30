@@ -2,9 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { writeLocaleCookie } from "@/core/i18n/locale-cookie";
-import { getProfileSettings } from "@/core/settings/profile";
-
+import { afterSignIn } from "./after-sign-in";
 import { getCurrentUser } from "./current-user";
 import { authEmailLinksEnabled } from "./email-links";
 import type {
@@ -14,6 +12,7 @@ import type {
   NewPasswordState,
 } from "./form-state";
 import { parseLoginForm, toLoginFormError } from "./login-form";
+import { loginUrlWithError, oauthCallbackUrl } from "./oauth";
 import {
   needsCurrentPassword,
   parseEmailLink,
@@ -23,6 +22,7 @@ import {
   toPasswordUpdateError,
   toResetRequestError,
 } from "./password-form";
+import { requestOrigin } from "./request-origin";
 import { LOGIN_PATH } from "./route-guard";
 import { createSupabaseServerClient } from "./supabase-server";
 
@@ -46,21 +46,32 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
     return { email, fieldErrors: {}, formError: toLoginFormError(error) };
   }
 
-  await applyProfileLanguage(data.user.id);
+  await afterSignIn(data.user.id);
   redirect(next);
 }
 
 /**
- * The language saved in the profile wins over this browser's, so a user who chose English on one device gets
- * English on the next. Signing in still works if the profile cannot be read.
+ * Starts "Sign in with Google": Supabase keeps the PKCE verifier in a cookie and returns Google's consent URL.
+ * Google sends the user back through Supabase to `/auth/callback`, which finishes the sign-in. With sign-up
+ * disabled, only Google accounts whose email matches an existing user get in (ADR 0007).
  */
-async function applyProfileLanguage(userId: string): Promise<void> {
-  try {
-    const { locale } = await getProfileSettings(userId);
-    await writeLocaleCookie(locale);
-  } catch (cause) {
-    console.error("Could not apply the profile language at sign-in", cause);
+export async function signInWithGoogle(formData: FormData): Promise<void> {
+  const nextValue = formData.get("next");
+  const next = typeof nextValue === "string" ? nextValue : null;
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: oauthCallbackUrl(await requestOrigin(), next),
+      // Let people with several Google accounts pick the one they were invited with.
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) {
+    console.error("Could not start the Google sign-in", error);
+    redirect(loginUrlWithError("oauthFailed", next));
   }
+  redirect(data.url);
 }
 
 /** Ends the session on this device (local scope) and goes back to the login page. */

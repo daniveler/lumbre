@@ -194,6 +194,7 @@
       "http://127.0.0.1:3000/**",
       "http://localhost:3000/**",
       "http://127.0.0.1:3100/**",
+      "http://localhost:3100/**",
     ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
@@ -412,6 +413,14 @@
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
         "email_optional": false,
+      },
+      // Sign in with Google (T-023, ADR 0007). Credentials of the "Lumbre demo" OAuth client, read from
+      // supabase/.env (git-ignored) or the environment; CI uses placeholders and never reaches Google.
+      // With sign-up disabled, only existing accounts can use it (matched by verified email).
+      "google": {
+        "enabled": true,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
       },
     },
 

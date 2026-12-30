@@ -21,7 +21,15 @@
         "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
         "unexpected": "Could not sign in. Please try again."
       },
-      "forgotPassword": "Forgot your password?"
+      "forgotPassword": "Forgot your password?",
+      "google": "Continue with Google",
+      "googlePending": "Opening Google…",
+      "orEmail": "or with your email",
+      "oauthErrors": {
+        "signupDisabled": "Lumbre is invite-only and there is no account with that Google email. If you were invited, sign in with the email the invitation was sent to.",
+        "cancelled": "You cancelled signing in with Google.",
+        "oauthFailed": "Could not sign in with Google. Please try again."
+      }
     },
     "account": {
       "signedInAs": "Signed in as {email}",

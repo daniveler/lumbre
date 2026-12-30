@@ -18,6 +18,7 @@ type AuthConfig = {
   email: Record<string, unknown> & {
     template?: Record<string, { subject: string; content_path: string }>;
   };
+  external?: Record<string, { enabled: boolean; client_id: string; secret: string }>;
 };
 
 function readAuthConfig(relativePath: string): AuthConfig {
@@ -95,4 +96,14 @@ describe("Supabase Auth configuration", () => {
       "https://lumbre-coral.vercel.app/**",
     ]);
   });
+
+  it.each(Object.entries(configs))(
+    "%s offers Google sign-in with credentials from the environment, never committed (T-023)",
+    (_, auth) => {
+      const google = auth.external?.google;
+      expect(google?.enabled).toBe(true);
+      expect(google?.client_id).toMatch(/^env\([A-Z_]+\)$/);
+      expect(google?.secret).toMatch(/^env\([A-Z_]+\)$/);
+    },
+  );
 });
