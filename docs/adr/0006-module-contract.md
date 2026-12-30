@@ -34,6 +34,29 @@ interface ModuleDefinition {
   `prefers-reduced-motion`.
 - Export/import uses a versioned JSON format per module (plus files in a ZIP where needed).
 
+### Implementation notes (T-030)
+
+The contract in `src/core/modules/types.ts` refines the sketch above:
+
+- **No `nameKey`.** The module `id` is also its folder, its URL segment (`basePath` must be `/apps/<id>`) and its
+  message namespace, and every module catalog has a `name` key (`t("<id>.name")`). `assertValidModules` checks
+  ids and paths when the registry loads; `src/registry/modules.test.ts` checks each module's catalogs (same keys
+  in every locale, `name` present, no empty strings, no clash with core namespaces).
+- **Catalogs travel with the definition** (`messages: { es, en }` loaders), so the registry list is the only
+  place to touch when adding a module: messages, sidebar and page guards all derive from `installedModules`.
+- **Previews return rendered slides** (`getSlides(context) → { key, label, content: ReactNode }[]`) instead of
+  data plus a `Slide` component. Each module keeps its slide types private, and a heterogeneous list of
+  definitions type-checks without generics.
+- `jobs` is left out until the jobs system exists (T-106).
+- **Enabled modules:** `resolveUserModules` (pure, tested) applies `core.user_modules`: disabled modules are
+  hidden; configured ones follow the user's `position`; modules with no row are enabled and come after them in
+  registry order, so a new app appears without a data migration. `getEnabledModules` (registry, cached per
+  request) feeds the sidebar's "Apps" group, which streams in behind `<Suspense>`.
+- **Page guard:** a module's route calls `requireEnabledModule(id)`, which answers "not found" for a disabled
+  app. The shell has its own translated `not-found.tsx`, so the sidebar stays.
+- `getCurrentUser` is cached per request with React `cache`, since the shell, the sidebar and the page all need
+  the user.
+
 ## Alternatives considered
 
 - **Home page knows each app's data** — couples the shell to every module.

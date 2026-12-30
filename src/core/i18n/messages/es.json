@@ -91,7 +91,8 @@
   "shell": {
     "nav": {
       "label": "Navegación",
-      "home": "Inicio"
+      "home": "Inicio",
+      "apps": "Apps"
     },
     "sidebar": {
       "toggle": "Mostrar u ocultar la barra lateral",
@@ -111,5 +112,10 @@
     "account": {
       "label": "Cuenta"
     }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Esta página no existe o no está disponible.",
+    "goHome": "Ir al inicio"
   }
 }
