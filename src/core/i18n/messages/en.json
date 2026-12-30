@@ -21,7 +21,15 @@
         "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
         "unexpected": "Could not sign in. Please try again."
       },
-      "forgotPassword": "Forgot your password?"
+      "forgotPassword": "Forgot your password?",
+      "google": "Continue with Google",
+      "googlePending": "Opening Google…",
+      "orEmail": "or with your email",
+      "oauthErrors": {
+        "signupDisabled": "Lumbre is invite-only and there is no account with that Google email. If you were invited, sign in with the email the invitation was sent to.",
+        "cancelled": "You cancelled signing in with Google.",
+        "oauthFailed": "Could not sign in with Google. Please try again."
+      }
     },
     "account": {
       "signedInAs": "Signed in as {email}",
@@ -86,6 +94,10 @@
         "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
         "unexpected": "Could not save the password. Please try again."
       }
+    },
+    "footer": {
+      "about": "Lumbre is a personal dashboard with small everyday apps. Access is by invitation only.",
+      "privacy": "Privacy"
     }
   },
   "shell": {
@@ -157,5 +169,53 @@
       "description": "Your account's security."
     },
     "saveError": "Could not save. Please try again."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {date}",
+    "intro": "Lumbre is a personal dashboard with small everyday apps, such as a reading log. It is a personal, non-commercial project by {controller}, who is responsible for your data (the data controller), and access is by invitation only. This page explains what data it keeps, why, and how you can ask for it to be deleted.",
+    "data": {
+      "title": "What we keep",
+      "body": "Only what you need to use Lumbre:",
+      "items": {
+        "account": "Your account: your email address and, if you use a password, a hashed version of it (never the password itself).",
+        "google": "If you sign in with Google: your name, your email address and the address of your profile picture, which Google shares at sign-in.",
+        "preferences": "Your preferences: language, theme, the apps you have enabled and their order.",
+        "content": "What you write in the apps, such as your books, readings and ratings. Notes, reviews and quotes are stored encrypted."
+      }
+    },
+    "google": {
+      "title": "Google data",
+      "body": "Lumbre only asks Google for the basic permissions needed to identify you (openid, email and profile). It does not access your Gmail, Drive, contacts or any other Google service. Lumbre's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
+    },
+    "use": {
+      "title": "What we use it for",
+      "body": "To identify you, show you your data and remember your preferences. We do not sell it, share it with third parties for advertising, or use it to build profiles or to train artificial intelligence models. Lumbre has no ads and no analytics."
+    },
+    "storage": {
+      "title": "Where it is stored",
+      "body": "With the services that run Lumbre, which process it on our behalf: Supabase (database and authentication) and Vercel (web hosting). Connections are always encrypted (HTTPS)."
+    },
+    "cookies": {
+      "title": "Cookies and local storage",
+      "body": "Lumbre only uses technical cookies: the session cookie, to keep you signed in; the language cookie; and one that remembers whether the sidebar is open. Your chosen theme is kept in the browser's local storage. There are no third-party or tracking cookies."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "body": "For as long as you have an account. If you ask us to delete it, we remove your account and all your data within 30 days. Backups, which are encrypted, expire on their own within the same period."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "You can ask at any time for a copy of your data, or to correct it, delete it or object to its use, by writing to <email>{address}</email>. You can also complain to the data protection authority of your country; in Spain, the Agencia Española de Protección de Datos."
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "body": "If Lumbre starts keeping other data or using it in another way, we will update this page and its date before doing so."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "For any question about this policy, write to <email>{address}</email>."
+    },
+    "back": "Back to Lumbre"
   }
 }

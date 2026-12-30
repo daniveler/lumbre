@@ -1,8 +1,24 @@
+import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-/** Pages reached without a session (sign-in, password reset, email links): one centred card. */
+import { PRIVACY_PATH } from "@/core/auth/route-guard";
+
+/**
+ * Pages reached without a session (sign-in, password reset, email links): one centred card, with what Lumbre is
+ * and a link to the privacy policy underneath (the public home page Google's consent screen points to).
+ */
 export default function AuthLayout({ children }: { children: ReactNode }) {
+  const t = useTranslations("auth.footer");
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center p-6">{children}</main>
+    <main className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
+      {children}
+      <footer className="flex max-w-sm flex-col items-center gap-1 text-center text-xs text-muted-foreground">
+        <p>{t("about")}</p>
+        <Link href={PRIVACY_PATH} className="underline underline-offset-4 hover:text-foreground">
+          {t("privacy")}
+        </Link>
+      </footer>
+    </main>
   );
 }
