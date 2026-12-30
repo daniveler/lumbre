@@ -97,7 +97,9 @@
     },
     "footer": {
       "about": "Lumbre is a personal dashboard with small everyday apps. Access is by invitation only.",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "legal": "Legal"
     }
   },
   "shell": {
@@ -173,7 +175,7 @@
   "privacy": {
     "title": "Privacy policy",
     "updated": "Last updated: {date}",
-    "intro": "Lumbre is a personal dashboard with small everyday apps, such as a reading log. It is a personal, non-commercial project by {controller}, who is responsible for your data (the data controller), and access is by invitation only. This page explains what data it keeps, why, and how you can ask for it to be deleted.",
+    "intro": "Lumbre is a personal dashboard with small everyday apps, such as a reading log. It is a personal, non-commercial project by {controller}, who is responsible for your data (the data controller), and access is by invitation only. This page explains what data it keeps, why, and how you can ask for it to be deleted. The use of Lumbre is also governed by its <terms>terms of service</terms>.",
     "data": {
       "title": "What we keep",
       "body": "Only what you need to use Lumbre:",
@@ -215,6 +217,48 @@
     "contact": {
       "title": "Contact",
       "body": "For any question about this policy, write to <email>{address}</email>."
+    },
+    "back": "Back to Lumbre"
+  },
+  "terms": {
+    "title": "Terms of service",
+    "updated": "Last updated: {date}",
+    "intro": "These terms govern the use of Lumbre, a personal, non-commercial project by {controller}. By using Lumbre, you accept them. How your data is handled is explained in the <privacy>privacy policy</privacy>.",
+    "access": {
+      "title": "Access",
+      "body": "Lumbre can only be used by invitation. Your account is personal: do not share your credentials, and tell us if you think someone else has signed in to it."
+    },
+    "service": {
+      "title": "The service",
+      "body": "Lumbre is free and provided as is, with no guarantee that it will always be available or free of errors. Its features may change or be withdrawn. Although we keep backups, do not use Lumbre as the only place for information you cannot afford to lose."
+    },
+    "content": {
+      "title": "Your content",
+      "body": "What you keep in Lumbre is yours. We only use it to provide the service, as the <privacy>privacy policy</privacy> explains, and you can ask for a copy at any time."
+    },
+    "use": {
+      "title": "Acceptable use",
+      "body": "Do not use Lumbre for anything illegal, or try to access other people's data, get around its security or overload the service."
+    },
+    "termination": {
+      "title": "Closing your account",
+      "body": "You can leave at any time by writing to <email>{address}</email>; your data is deleted as the privacy policy describes. We may deactivate an account that breaks these terms. If Lumbre shuts down, we will give you enough notice to ask for a copy of your data."
+    },
+    "liability": {
+      "title": "Liability",
+      "body": "To the extent the law allows, we are not liable for damage arising from the use of Lumbre or from it being unavailable, except in cases of intent or gross negligence."
+    },
+    "law": {
+      "title": "Governing law",
+      "body": "These terms are governed by Spanish law. If you are a consumer, you keep the rights the law of your country of residence gives you."
+    },
+    "changes": {
+      "title": "Changes to these terms",
+      "body": "If we change them, we will update this page and its date, and tell you in advance if the change is significant."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "For any question about these terms, write to <email>{address}</email>."
     },
     "back": "Back to Lumbre"
   }

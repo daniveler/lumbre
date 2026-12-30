@@ -75,11 +75,9 @@ describe("decideRoute", () => {
     });
   });
 
-  it("shows the privacy policy to everyone, signed in or not", () => {
+  it.each(["/privacy", "/terms"])("shows %s to everyone, signed in or not", (pathname) => {
     for (const isAuthenticated of [false, true]) {
-      expect(decideRoute({ pathname: "/privacy", search: "", isAuthenticated })).toEqual({
-        action: "next",
-      });
+      expect(decideRoute({ pathname, search: "", isAuthenticated })).toEqual({ action: "next" });
     }
   });
 });

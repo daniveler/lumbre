@@ -84,8 +84,8 @@ and need a second factor; previews of those modules on the home page would other
   Environment secrets `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` (the workflow fails early without
   them).
 - Publishing the consent screen needs a public home page and privacy policy on a domain we own: the sign-in
-  page (what Lumbre is + a "Privacidad" link) and `/privacy` (public for everyone, es/en; facts in
-  `core/legal/privacy.ts`, to be updated whenever Lumbre keeps new kinds of data). Ownership of
+  page (what Lumbre is + links to the legal pages), `/privacy` and `/terms` (public for everyone, es/en; facts
+  in `core/legal/legal.ts`; update the policy whenever Lumbre keeps new kinds of data). Ownership of
   `lumbre-coral.vercel.app` is proven to Search Console with the `google-site-verification` meta tag.
 - E2E never reaches Google: it checks what Supabase is asked and where it would redirect, and replays the
   callback's error answers. The full round trip is checked by hand on each environment.

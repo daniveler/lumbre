@@ -2,11 +2,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { PRIVACY_PATH } from "@/core/auth/route-guard";
+import { PRIVACY_PATH, TERMS_PATH } from "@/core/auth/route-guard";
 
 /**
  * Pages reached without a session (sign-in, password reset, email links): one centred card, with what Lumbre is
- * and a link to the privacy policy underneath (the public home page Google's consent screen points to).
+ * and links to the privacy policy and the terms underneath (the public home page Google's consent screen points to).
  */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("auth.footer");
@@ -15,9 +15,14 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       {children}
       <footer className="flex max-w-sm flex-col items-center gap-1 text-center text-xs text-muted-foreground">
         <p>{t("about")}</p>
-        <Link href={PRIVACY_PATH} className="underline underline-offset-4 hover:text-foreground">
-          {t("privacy")}
-        </Link>
+        <nav aria-label={t("legal")} className="flex gap-3">
+          <Link href={PRIVACY_PATH} className="underline underline-offset-4 hover:text-foreground">
+            {t("privacy")}
+          </Link>
+          <Link href={TERMS_PATH} className="underline underline-offset-4 hover:text-foreground">
+            {t("terms")}
+          </Link>
+        </nav>
       </footer>
     </main>
   );

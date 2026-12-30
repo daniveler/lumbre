@@ -8,16 +8,17 @@ export const LOGIN_PATH = "/login";
 export const HOME_PATH = "/";
 
 export const PRIVACY_PATH = "/privacy";
+export const TERMS_PATH = "/terms";
 
 /** Pages reachable without a session. `/auth/*` holds the OAuth callback and email-link confirmation. */
-const PUBLIC_EXACT = new Set([LOGIN_PATH, "/forgot-password", PRIVACY_PATH]);
+const PUBLIC_EXACT = new Set([LOGIN_PATH, "/forgot-password", PRIVACY_PATH, TERMS_PATH]);
 const PUBLIC_PREFIXES = ["/auth/"];
 
 /**
- * Public pages a signed-in user still needs: `/auth/*` finishes a sign-in or an email-link flow, and the privacy
- * policy is for everyone.
+ * Public pages a signed-in user still needs: `/auth/*` finishes a sign-in or an email-link flow, and the legal
+ * pages are for everyone.
  */
-const PUBLIC_FOR_SIGNED_IN_EXACT = new Set([PRIVACY_PATH]);
+const PUBLIC_FOR_SIGNED_IN_EXACT = new Set([PRIVACY_PATH, TERMS_PATH]);
 const PUBLIC_FOR_SIGNED_IN_PREFIXES = ["/auth/"];
 
 export function isPublicPath(pathname: string): boolean {
