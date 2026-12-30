@@ -17,8 +17,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// The locale comes from a cookie, so `<html lang>` depends on the request and the app has no useful
-// static shell: every page is private and rendered per request anyway (ADR 0008).
+// The locale comes from the signed-in user's profile (or a cookie), so `<html lang>` depends on the request
+// and the app has no useful static shell: every page is rendered per request anyway (ADR 0008). Instant
+// navigation is only validated where a segment opts in (`instantInsights` in next.config.ts).
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {

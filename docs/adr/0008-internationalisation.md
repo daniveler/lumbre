@@ -47,6 +47,10 @@ changes.
   without signing in again. The cookie is the fallback for pages without a session (e.g. the sign-in page after
   signing out) and for when the profile cannot be read. (A first version only synced the cookie at sign-in, so
   an already signed-in device kept the old language.)
+- Reading the session in the request config makes every page wait for request data outside `<Suspense>`, and
+  Next.js's default dev-only instant-navigation validation then warned on every page. `next.config.ts` sets
+  `experimental.instantInsights.validationLevel = "manual-warning"`: only segments that export `instant = true`
+  are validated. A page that must navigate instantly can opt in later.
 
 ## Alternatives considered
 
