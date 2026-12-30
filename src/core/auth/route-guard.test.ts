@@ -74,4 +74,12 @@ describe("decideRoute", () => {
       action: "next",
     });
   });
+
+  it("shows the privacy policy to everyone, signed in or not", () => {
+    for (const isAuthenticated of [false, true]) {
+      expect(decideRoute({ pathname: "/privacy", search: "", isAuthenticated })).toEqual({
+        action: "next",
+      });
+    }
+  });
 });

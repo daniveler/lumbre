@@ -66,6 +66,30 @@ and need a second factor; previews of those modules on the home page would other
   reads `content_path` inside `--workdir`, so the deploy workflow must copy `supabase/templates` next to the remote
   config first (and `.gitignore` the copies). Then set `AUTH_EMAIL_LINKS_ENABLED=true` in Vercel.
 
+### Implementation notes (T-023)
+
+- "Continue with Google" is a form posting to the `signInWithGoogle` Server Action, which asks Supabase for the
+  consent URL (`signInWithOAuth`, PKCE: the verifier stays in a cookie of the browser that started) and
+  redirects there. `prompt=select_account` lets people with several Google accounts pick the invited one.
+- Google returns through Supabase to `/auth/callback?code=…&next=…`. The Route Handler exchanges the code for a
+  session, runs the same post-sign-in step as the password form (`afterSignIn`: profile language → cookie) and
+  goes to `next`, validated again with `safeNextPath`.
+- **Invite-only still holds:** with `enable_signup = false`, Supabase only lets a Google account in when its
+  verified email matches an existing user (automatic identity linking). Otherwise it returns
+  `error_code=signup_disabled`, shown as "invite-only" on the sign-in page; cancelling at Google and any other
+  failure have their own messages (`toOAuthError`, unit tested).
+- One OAuth client per trust level: "Lumbre demo" (local stack + demo project) and "Lumbre" (production only),
+  so a leaked demo secret cannot be used against production. Credentials are never committed: the configs
+  reference `env(…)` (checked by `auth-config.test.ts`); locally from `supabase/.env`, on deploy from the GitHub
+  Environment secrets `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` (the workflow fails early without
+  them).
+- Publishing the consent screen needs a public home page and privacy policy on a domain we own: the sign-in
+  page (what Lumbre is + a "Privacidad" link) and `/privacy` (public for everyone, es/en; facts in
+  `core/legal/privacy.ts`, to be updated whenever Lumbre keeps new kinds of data). Ownership of
+  `lumbre-coral.vercel.app` is proven to Search Console with the `google-site-verification` meta tag.
+- E2E never reaches Google: it checks what Supabase is asked and where it would redirect, and replays the
+  callback's error answers. The full round trip is checked by hand on each environment.
+
 ## Alternatives considered
 
 - **Step-up MFA only when entering finance modules** — finance previews on the home would leak data or need blurring.

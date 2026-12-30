@@ -18,5 +18,14 @@
       "secure_password_change": true,
       "require_current_password": true,
     },
+    // Sign in with Google (T-023). The deploy workflow passes this environment's OAuth client from GitHub
+    // secrets (GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET); nothing secret is committed.
+    "external": {
+      "google": {
+        "enabled": true,
+        "client_id": "env(GOOGLE_OAUTH_CLIENT_ID)",
+        "secret": "env(GOOGLE_OAUTH_CLIENT_SECRET)",
+      },
+    },
   },
 }

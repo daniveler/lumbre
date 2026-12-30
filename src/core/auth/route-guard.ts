@@ -7,11 +7,17 @@
 export const LOGIN_PATH = "/login";
 export const HOME_PATH = "/";
 
+export const PRIVACY_PATH = "/privacy";
+
 /** Pages reachable without a session. `/auth/*` holds the OAuth callback and email-link confirmation. */
-const PUBLIC_EXACT = new Set([LOGIN_PATH, "/forgot-password"]);
+const PUBLIC_EXACT = new Set([LOGIN_PATH, "/forgot-password", PRIVACY_PATH]);
 const PUBLIC_PREFIXES = ["/auth/"];
 
-/** Public pages a signed-in user still needs (they finish a sign-in or an email-link flow). */
+/**
+ * Public pages a signed-in user still needs: `/auth/*` finishes a sign-in or an email-link flow, and the privacy
+ * policy is for everyone.
+ */
+const PUBLIC_FOR_SIGNED_IN_EXACT = new Set([PRIVACY_PATH]);
 const PUBLIC_FOR_SIGNED_IN_PREFIXES = ["/auth/"];
 
 export function isPublicPath(pathname: string): boolean {
@@ -45,9 +51,9 @@ export function decideRoute(input: {
   const { pathname, search, isAuthenticated } = input;
 
   if (isPublicPath(pathname)) {
-    const signedInMayStay = PUBLIC_FOR_SIGNED_IN_PREFIXES.some((prefix) =>
-      pathname.startsWith(prefix),
-    );
+    const signedInMayStay =
+      PUBLIC_FOR_SIGNED_IN_EXACT.has(pathname) ||
+      PUBLIC_FOR_SIGNED_IN_PREFIXES.some((prefix) => pathname.startsWith(prefix));
     if (isAuthenticated && !signedInMayStay) {
       const next = new URLSearchParams(search).get("next");
       return { action: "redirect", to: safeNextPath(next) };
