@@ -1,7 +1,12 @@
 import { BookOpenIcon } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
-import { assertValidModules, resolveUserModules } from "./registry-rules";
+import {
+  assertValidModules,
+  orderUserModules,
+  resolveUserModules,
+  toUserModuleSettings,
+} from "./registry-rules";
 import type { ModuleDefinition } from "./types";
 
 function definition(id: string, overrides: Partial<ModuleDefinition> = {}): ModuleDefinition {
@@ -84,5 +89,68 @@ describe("resolveUserModules", () => {
   it("ignores settings of modules that are no longer installed", () => {
     const settings = [{ moduleId: "old-app", enabled: true, position: 0 }];
     expect(ids(resolveUserModules([reading], settings))).toEqual(["reading"]);
+  });
+});
+
+describe("orderUserModules", () => {
+  it("keeps disabled modules, in the user's order, for the Settings list", () => {
+    const [reading, expenses] = [definition("reading"), definition("expenses")];
+    expect(
+      orderUserModules(
+        [reading, expenses],
+        [
+          { moduleId: "reading", enabled: false, position: 1 },
+          { moduleId: "expenses", enabled: true, position: 0 },
+        ],
+      ),
+    ).toEqual([
+      { definition: expenses, enabled: true },
+      { definition: reading, enabled: false },
+    ]);
+  });
+});
+
+describe("toUserModuleSettings", () => {
+  const installed = ["reading", "expenses"];
+
+  it("numbers the user's order and keeps each choice", () => {
+    expect(
+      toUserModuleSettings(installed, [
+        { moduleId: "expenses", enabled: true },
+        { moduleId: "reading", enabled: false },
+      ]),
+    ).toEqual([
+      { moduleId: "expenses", enabled: true, position: 0 },
+      { moduleId: "reading", enabled: false, position: 1 },
+    ]);
+  });
+
+  it.each([
+    ["not a list", { moduleId: "reading", enabled: true }],
+    ["a missing module", [{ moduleId: "reading", enabled: true }]],
+    [
+      "a repeated module",
+      [
+        { moduleId: "reading", enabled: true },
+        { moduleId: "reading", enabled: false },
+      ],
+    ],
+    [
+      "an unknown module",
+      [
+        { moduleId: "reading", enabled: true },
+        { moduleId: "admin", enabled: true },
+      ],
+    ],
+    [
+      "a non-boolean flag",
+      [
+        { moduleId: "reading", enabled: "yes" },
+        { moduleId: "expenses", enabled: true },
+      ],
+    ],
+    ["null entries", [null, null]],
+  ])("rejects %s", (_, choices) => {
+    expect(toUserModuleSettings(installed, choices)).toBeNull();
   });
 });

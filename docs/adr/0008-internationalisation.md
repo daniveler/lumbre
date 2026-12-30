@@ -36,6 +36,15 @@ changes.
   trip. Languages are listed by their own name (`Intl.DisplayNames`), so no catalog entry is needed per language.
 - Saving the language in the profile, so it follows the user across devices, comes with Settings (T-031).
 
+### Implementation notes (T-031)
+
+- The profile (`core.profiles.locale`) is the source of truth; the cookie mirrors it. `setLocale` (top bar and
+  Settings) saves both. At sign-in the profile language is written to the cookie, so a user who chose English on
+  one device gets English on the next even with a Spanish browser. If the profile cannot be read, sign-in goes on
+  with the browser's language.
+- A change made on another device reaches an already signed-in browser at its next sign-in (the cookie is only
+  written by Server Actions, never during rendering).
+
 ## Alternatives considered
 
 - **Locale-prefixed routes (`/es/...`)** — useful for public, indexable sites; not needed here.

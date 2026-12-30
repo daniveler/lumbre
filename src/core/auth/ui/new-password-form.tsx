@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/core/ui/form-field";
 
 import { updatePassword } from "../actions";
 import { initialNewPasswordState, MIN_PASSWORD_LENGTH } from "../form-state";
-import { FormField } from "./form-field";
 
 /**
  * Sets a new password. `requireCurrentPassword` only decides whether the field is shown; the action

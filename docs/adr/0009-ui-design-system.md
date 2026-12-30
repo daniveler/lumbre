@@ -43,6 +43,18 @@ style must be easy to change later. Desktop first, responsive for quick checks o
 - Next.js keeps recently visited pages in the DOM (hidden) for back/forward navigation, so two forms can coexist.
   `FormField` ids come from `useId`, never from the field name, and E2E tests select fields that are visible.
 
+### Implementation notes (T-031)
+
+- The theme is saved in the profile (`core.profiles.theme`) from the top bar and from Settings, while next-themes
+  applies it in the browser at once. `ProfileSync` (in the shell, behind `<Suspense>`) renders `ThemeSync`, which
+  applies the saved theme when it differs from this browser's: a choice made on another device shows up on the
+  next page load. It acts only when the saved value changes, and never after the user picked a theme on that
+  page (`chooseTheme`): the profile value streams in late and must not undo a choice that is being saved.
+- The theme radio group shows the saved value until hydration (`useIsClient`), then next-themes' value, so the
+  server and client markup match.
+- Constants used by both the schema and Client Components (themes, preview interval limits) live in
+  `core/db/constants.ts`, so Drizzle stays out of the browser bundle.
+
 ## Alternatives considered
 
 - **Material UI / Chakra** — faster start, harder to restyle deeply.

@@ -29,14 +29,14 @@ export function assertValidModules<T extends ModuleDefinition>(
 export type UserModuleSetting = { moduleId: string; enabled: boolean; position: number };
 
 /**
- * The modules a user sees, in their order. Modules the user has never configured are enabled and go after the
- * configured ones, in registry order, so a newly installed app shows up without a migration. Settings for
- * modules that are no longer installed are ignored.
+ * Every installed module with the user's choice, in the user's order: configured modules by `position`, then
+ * the ones the user never configured (enabled), in registry order, so a newly installed app shows up without a
+ * migration. Settings for modules that are no longer installed are ignored.
  */
-export function resolveUserModules<T extends ModuleDefinition>(
+export function orderUserModules<T extends ModuleDefinition>(
   installed: readonly T[],
   settings: readonly UserModuleSetting[],
-): T[] {
+): { definition: T; enabled: boolean }[] {
   const byId = new Map(settings.map((setting) => [setting.moduleId, setting]));
   return installed
     .map((definition, registryIndex) => ({
@@ -44,12 +44,56 @@ export function resolveUserModules<T extends ModuleDefinition>(
       registryIndex,
       setting: byId.get(definition.id),
     }))
-    .filter(({ setting }) => setting?.enabled ?? true)
     .sort(
       (a, b) =>
         (a.setting ? 0 : 1) - (b.setting ? 0 : 1) ||
         (a.setting?.position ?? 0) - (b.setting?.position ?? 0) ||
         a.registryIndex - b.registryIndex,
     )
+    .map(({ definition, setting }) => ({ definition, enabled: setting?.enabled ?? true }));
+}
+
+/** The modules a user sees (sidebar, home): the enabled ones, in their order. */
+export function resolveUserModules<T extends ModuleDefinition>(
+  installed: readonly T[],
+  settings: readonly UserModuleSetting[],
+): T[] {
+  return orderUserModules(installed, settings)
+    .filter(({ enabled }) => enabled)
     .map(({ definition }) => definition);
+}
+
+/** One row of the Settings "Apps" list, as the client sends it (in the order the user wants). */
+export type ModuleChoice = { moduleId: string; enabled: boolean };
+
+/**
+ * Turns the Settings list into rows for `core.user_modules`. The list must contain every installed module
+ * exactly once (anything else is a tampered or stale request); its order becomes `position`.
+ */
+export function toUserModuleSettings(
+  installedIds: readonly string[],
+  choices: unknown,
+): UserModuleSetting[] | null {
+  if (!Array.isArray(choices) || choices.length !== installedIds.length) {
+    return null;
+  }
+  const seen = new Set<string>();
+  const settings: UserModuleSetting[] = [];
+  for (const [position, choice] of choices.entries()) {
+    if (
+      typeof choice !== "object" ||
+      choice === null ||
+      typeof (choice as ModuleChoice).moduleId !== "string" ||
+      typeof (choice as ModuleChoice).enabled !== "boolean"
+    ) {
+      return null;
+    }
+    const { moduleId, enabled } = choice as ModuleChoice;
+    if (!installedIds.includes(moduleId) || seen.has(moduleId)) {
+      return null;
+    }
+    seen.add(moduleId);
+    settings.push({ moduleId, enabled, position });
+  }
+  return settings;
 }

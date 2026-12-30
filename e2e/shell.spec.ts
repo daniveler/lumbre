@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { signIn } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
-import { setUserModule } from "./support/user-modules";
+import { savedTheme, setUserModule } from "./support/local-db";
 
 test.use({ locale: "es-ES" });
 
@@ -98,7 +98,8 @@ test("switches the theme and keeps it", async ({ page }) => {
   await expect(page.getByRole("menuitemradio", { name: "Oscuro" })).toBeChecked();
   await page.keyboard.press("Escape");
 
-  // next-themes applies the stored choice before the first paint.
+  // The choice is also saved in the profile, which the shell applies on load.
+  await expect.poll(() => savedTheme(user.id)).toBe("dark");
   await page.reload();
   await expect(html).toHaveClass(/\bdark\b/);
 });
@@ -115,9 +116,13 @@ test.describe("on a phone", () => {
     await drawer.getByRole("button", { name: "Cerrar menú" }).click();
     await expect(drawer).toBeHidden();
 
-    // Following a link closes the drawer too.
+    // Following a link closes the drawer too, the logo included.
     await sidebarToggle(page).click();
     await drawer.getByRole("link", { name: "Inicio" }).click();
+    await expect(drawer).toBeHidden();
+
+    await sidebarToggle(page).click();
+    await drawer.getByRole("link", { name: "Lumbre" }).click();
     await expect(drawer).toBeHidden();
   });
 });

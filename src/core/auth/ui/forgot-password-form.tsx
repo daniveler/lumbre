@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/core/ui/form-field";
 
 import { requestPasswordReset } from "../actions";
 import { initialForgotPasswordState } from "../form-state";
-import { FormField } from "./form-field";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth.forgotPassword");

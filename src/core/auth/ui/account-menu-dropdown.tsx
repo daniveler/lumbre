@@ -1,6 +1,6 @@
 "use client";
 
-import { KeyRoundIcon, LogOutIcon } from "lucide-react";
+import { KeyRoundIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ComponentProps, useTransition } from "react";
@@ -19,6 +19,7 @@ import { signOut } from "../actions";
 
 export function AccountMenuDropdown({ email }: { email: string | null }) {
   const t = useTranslations("auth.account");
+  const tNav = useTranslations("shell.nav");
   const [pending, startTransition] = useTransition();
 
   return (
@@ -31,6 +32,12 @@ export function AccountMenuDropdown({ email }: { email: string | null }) {
           {t("signedInAs", { email: email ?? "—" })}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/settings">
+            <SettingsIcon />
+            {tNav("settings")}
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/settings/password">
             <KeyRoundIcon />

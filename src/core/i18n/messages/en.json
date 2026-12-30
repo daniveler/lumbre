@@ -92,7 +92,8 @@
     "nav": {
       "label": "Navigation",
       "home": "Home",
-      "apps": "Apps"
+      "apps": "Apps",
+      "settings": "Settings"
     },
     "sidebar": {
       "toggle": "Show or hide the sidebar",
@@ -117,5 +118,44 @@
     "title": "Page not found",
     "description": "This page does not exist or is not available.",
     "goHome": "Go to home"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Your preferences are saved in your account and follow you on every device.",
+    "appearance": {
+      "title": "Appearance",
+      "description": "Light, dark or like your system."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Language of the interface."
+    },
+    "home": {
+      "title": "Home",
+      "description": "Your apps' previews rotate on their own on the home page.",
+      "interval": "Seconds between slides",
+      "intervalHint": "Between {min} and {max} seconds.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "errors": {
+        "outOfRange": "Enter a whole number between {min} and {max}.",
+        "unexpected": "Could not save. Please try again."
+      }
+    },
+    "apps": {
+      "title": "Apps",
+      "description": "Choose which apps you use and their order in the sidebar and on the home page.",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "errors": {
+        "unexpected": "Could not save your changes. Please try again."
+      }
+    },
+    "account": {
+      "title": "Account",
+      "description": "Your account's security."
+    },
+    "saveError": "Could not save. Please try again."
   }
 }

@@ -25,7 +25,6 @@ _All phase 1 tasks are done — see History._
 ## Phase 2 — Core (days 2–4)
 
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
-- [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
 
 ## Phase 3 — Home (days 4–5)
 
@@ -77,6 +76,9 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-031 · Settings: theme and language saved in the profile (follow the user across devices), preview
+      interval (3–60 s), enable/disable and order apps; "Ajustes" in the sidebar and account menu · 2026-12-30 ·
+      #15
 - [x] T-030 · Module contract (`ModuleDefinition`) + registry: enabled modules and order from `core.user_modules`,
       "Apps" group in the sidebar, page guard, translated 404 pages, `reading` module skeleton · 2026-12-30 ·
       #14

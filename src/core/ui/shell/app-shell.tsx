@@ -1,15 +1,14 @@
-import { FlameIcon, HouseIcon } from "lucide-react";
-import Link from "next/link";
+import { HouseIcon, SettingsIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
@@ -20,6 +19,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageMenu } from "./language-menu";
 import type { NavItem } from "./nav";
 import { NavGroup } from "./nav-group";
+import { SidebarBrandLink } from "./sidebar-brand-link";
 import { ThemeMenu } from "./theme-menu";
 
 /**
@@ -34,11 +34,14 @@ export function AppShell({
   defaultOpen,
   moduleNav,
   accountMenu,
+  profileSync,
   children,
 }: {
   defaultOpen: boolean;
   moduleNav: ReactNode;
   accountMenu: ReactNode;
+  /** Applies the profile's preferences in this browser (renders nothing). */
+  profileSync: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("shell");
@@ -60,23 +63,21 @@ export function AppShell({
           <SidebarHeader>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild size="lg" tooltip={appName}>
-                  <Link href="/">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                      <FlameIcon className="size-4" />
-                    </span>
-                    <span className="truncate text-base font-semibold">{appName}</span>
-                  </Link>
-                </SidebarMenuButton>
+                <SidebarBrandLink appName={appName} />
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarContent>
-            <nav aria-label={t("nav.label")}>
+          <nav aria-label={t("nav.label")} className="flex min-h-0 flex-1 flex-col">
+            <SidebarContent>
               <NavGroup items={items} />
               {moduleNav}
-            </nav>
-          </SidebarContent>
+            </SidebarContent>
+            <SidebarFooter>
+              <NavGroup
+                items={[{ href: "/settings", label: t("nav.settings"), icon: <SettingsIcon /> }]}
+              />
+            </SidebarFooter>
+          </nav>
           <SidebarRail />
         </Sidebar>
 
@@ -90,6 +91,7 @@ export function AppShell({
             </div>
           </header>
           <div className="flex flex-1 flex-col p-4 md:p-6">{children}</div>
+          {profileSync}
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

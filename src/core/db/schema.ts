@@ -13,6 +13,16 @@ import {
 } from "drizzle-orm/pg-core";
 import { authUsers } from "drizzle-orm/supabase";
 
+import {
+  DEFAULT_PREVIEW_INTERVAL_S,
+  PREVIEW_INTERVAL_MAX_S,
+  PREVIEW_INTERVAL_MIN_S,
+  type Role,
+  roles,
+  type Theme,
+  themes,
+} from "./constants";
+
 /**
  * `core` schema: data shared by the whole dashboard (users' profiles, which apps they use, invitations).
  * Modules never import these tables directly; they receive the user id from the session (ADR 0006).
@@ -22,14 +32,15 @@ import { authUsers } from "drizzle-orm/supabase";
  */
 export const core = pgSchema("core");
 
-export const roles = ["admin", "user"] as const;
-export type Role = (typeof roles)[number];
-
-export const themes = ["system", "light", "dark"] as const;
-export type Theme = (typeof themes)[number];
-
-export const PREVIEW_INTERVAL_MIN_S = 3;
-export const PREVIEW_INTERVAL_MAX_S = 60;
+export {
+  DEFAULT_PREVIEW_INTERVAL_S,
+  PREVIEW_INTERVAL_MAX_S,
+  PREVIEW_INTERVAL_MIN_S,
+  type Role,
+  roles,
+  type Theme,
+  themes,
+};
 
 export const roleEnum = core.enum("role", roles);
 export const themeEnum = core.enum("theme", themes);
@@ -55,7 +66,7 @@ export const profiles = core
       theme: themeEnum().notNull().default("system"),
       /** Visual style (design-token set), e.g. "amber". See ADR 0009. */
       style: text().notNull().default("amber"),
-      previewIntervalS: integer().notNull().default(8),
+      previewIntervalS: integer().notNull().default(DEFAULT_PREVIEW_INTERVAL_S),
       ...timestamps,
     },
     (t) => [
