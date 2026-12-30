@@ -66,6 +66,30 @@ test("the language switches the page and follows the user to another device", as
   await other.context().close();
 });
 
+test("language and theme changed on one device show on another already signed in", async ({
+  page,
+  browser,
+}) => {
+  // The phone was signed in before the change, so nothing is re-applied at sign-in.
+  const phone = await signInElsewhere(browser);
+  await expect(
+    phone.getByRole("navigation", { name: "Navegación" }).getByRole("link", { name: "Inicio" }),
+  ).toBeVisible();
+
+  await page.getByRole("radio", { name: "Oscuro" }).click();
+  await expect.poll(() => savedTheme(user.id)).toBe("dark");
+  await page.getByRole("radio", { name: "English" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+
+  await phone.reload();
+  await expect(
+    phone.getByRole("navigation", { name: "Navigation" }).getByRole("link", { name: "Home" }),
+  ).toBeVisible();
+  await expect(phone.locator("html")).toHaveAttribute("lang", "en");
+  await expect(phone.locator("html")).toHaveClass(/\bdark\b/);
+  await phone.context().close();
+});
+
 test("saves the seconds between home slides, within the limits", async ({ page }) => {
   const seconds = field(page, "Segundos entre diapositivas");
   await expect(seconds).toHaveValue("8");

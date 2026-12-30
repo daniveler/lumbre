@@ -14,17 +14,17 @@ export type CurrentUser = {
 };
 
 /**
- * Data Access Layer entry point: the only way pages, Server Actions and repositories get the user id.
- * Verifies the JWT (getClaims) instead of trusting the proxy, and redirects to /login without a session.
- * Reads cookies, so callers must render behind a <Suspense> boundary (Cache Components). Cached per request,
- * so the shell and the page can both ask for the user without verifying the token twice.
+ * The signed-in user, or `null` without a session. Verifies the JWT (getClaims) instead of trusting the proxy.
+ * For code that also runs on public pages (e.g. picking the request's language); pages, Server Actions and
+ * repositories use `getCurrentUser`. Reads cookies, so callers must render behind a <Suspense> boundary
+ * (Cache Components). Cached per request, so the token is verified once however many callers ask.
  */
-export const getCurrentUser = cache(async (): Promise<CurrentUser> => {
+export const getSessionUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (error || !claims?.sub) {
-    redirect(LOGIN_PATH);
+    return null;
   }
   const authMethods = (claims.amr ?? []).map((entry) =>
     typeof entry === "string" ? entry : entry.method,
@@ -35,3 +35,15 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser> => {
     authMethods,
   };
 });
+
+/**
+ * Data Access Layer entry point: the only way pages, Server Actions and repositories get the user id.
+ * Redirects to /login without a session.
+ */
+export async function getCurrentUser(): Promise<CurrentUser> {
+  const user = await getSessionUser();
+  if (!user) {
+    redirect(LOGIN_PATH);
+  }
+  return user;
+}

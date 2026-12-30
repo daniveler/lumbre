@@ -42,8 +42,11 @@ changes.
   Settings) saves both. At sign-in the profile language is written to the cookie, so a user who chose English on
   one device gets English on the next even with a Spanish browser. If the profile cannot be read, sign-in goes on
   with the browser's language.
-- A change made on another device reaches an already signed-in browser at its next sign-in (the cookie is only
-  written by Server Actions, never during rendering).
+- With a session, the request config reads the language straight from the profile (`getSessionUser` +
+  `getProfileSettings`, both cached per request), so a change made on another device shows at the next page load
+  without signing in again. The cookie is the fallback for pages without a session (e.g. the sign-in page after
+  signing out) and for when the profile cannot be read. (A first version only synced the cookie at sign-in, so
+  an already signed-in device kept the old language.)
 
 ## Alternatives considered
 
