@@ -97,7 +97,9 @@
     },
     "footer": {
       "about": "Lumbre es un panel personal con pequeñas apps para el día a día. Solo se accede por invitación.",
-      "privacy": "Privacidad"
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
+      "legal": "Información legal"
     }
   },
   "shell": {
@@ -173,7 +175,7 @@
   "privacy": {
     "title": "Política de privacidad",
     "updated": "Última actualización: {date}",
-    "intro": "Lumbre es un panel personal con pequeñas aplicaciones para el día a día, como un registro de lecturas. Es un proyecto personal y no comercial de {controller}, que es el responsable de tus datos, y solo se accede por invitación. Esta página explica qué datos guarda, para qué y cómo puedes pedir que se borren.",
+    "intro": "Lumbre es un panel personal con pequeñas aplicaciones para el día a día, como un registro de lecturas. Es un proyecto personal y no comercial de {controller}, que es el responsable de tus datos, y solo se accede por invitación. Esta página explica qué datos guarda, para qué y cómo puedes pedir que se borren. El uso de Lumbre se rige además por sus <terms>condiciones del servicio</terms>.",
     "data": {
       "title": "Qué datos guardamos",
       "body": "Solo los necesarios para que puedas usar Lumbre:",
@@ -215,6 +217,48 @@
     "contact": {
       "title": "Contacto",
       "body": "Para cualquier pregunta sobre esta política, escribe a <email>{address}</email>."
+    },
+    "back": "Volver a Lumbre"
+  },
+  "terms": {
+    "title": "Condiciones del servicio",
+    "updated": "Última actualización: {date}",
+    "intro": "Estas condiciones regulan el uso de Lumbre, un proyecto personal y no comercial de {controller}. Al usar Lumbre, las aceptas. Cómo se tratan tus datos se explica en la <privacy>política de privacidad</privacy>.",
+    "access": {
+      "title": "Acceso",
+      "body": "Solo se puede usar Lumbre por invitación. Tu cuenta es personal: no compartas tus credenciales y avísanos si crees que otra persona ha entrado en ella."
+    },
+    "service": {
+      "title": "El servicio",
+      "body": "Lumbre es gratuito y se ofrece tal cual, sin garantía de que esté siempre disponible ni libre de errores. Sus funciones pueden cambiar o retirarse. Aunque hacemos copias de seguridad, no uses Lumbre como único sitio para información que no puedas permitirte perder."
+    },
+    "content": {
+      "title": "Tu contenido",
+      "body": "Lo que guardas en Lumbre es tuyo. Solo lo usamos para darte el servicio, como explica la <privacy>política de privacidad</privacy>, y puedes pedir una copia cuando quieras."
+    },
+    "use": {
+      "title": "Uso aceptable",
+      "body": "No uses Lumbre para nada ilegal, ni intentes acceder a datos de otras personas, saltarte sus medidas de seguridad o sobrecargar el servicio."
+    },
+    "termination": {
+      "title": "Baja y cierre de cuentas",
+      "body": "Puedes darte de baja cuando quieras escribiendo a <email>{address}</email>; tus datos se borran como indica la política de privacidad. Podemos desactivar una cuenta que incumpla estas condiciones. Si Lumbre deja de funcionar, te avisaremos con antelación suficiente para que puedas pedir una copia de tus datos."
+    },
+    "liability": {
+      "title": "Responsabilidad",
+      "body": "En la medida en que la ley lo permita, no respondemos de los daños que puedan derivarse del uso de Lumbre o de que no esté disponible, salvo en caso de dolo o negligencia grave."
+    },
+    "law": {
+      "title": "Ley aplicable",
+      "body": "Estas condiciones se rigen por la ley española. Si eres consumidor, conservas los derechos que te reconozca la ley de tu país de residencia."
+    },
+    "changes": {
+      "title": "Cambios en estas condiciones",
+      "body": "Si las cambiamos, actualizaremos esta página y su fecha, y te avisaremos antes si el cambio es importante."
+    },
+    "contact": {
+      "title": "Contacto",
+      "body": "Para cualquier pregunta sobre estas condiciones, escribe a <email>{address}</email>."
     },
     "back": "Volver a Lumbre"
   }

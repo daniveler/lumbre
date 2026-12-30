@@ -5,14 +5,17 @@ import { createTestUser, deleteTestUser } from "./support/test-users";
 
 test.use({ locale: "es-ES" });
 
-// Google's OAuth consent screen links to the home page and to /privacy: both must work without a session.
+// Google's OAuth consent screen links to the home page, /privacy and /terms: all must work without a session.
 
 test("the sign-in page says what Lumbre is and links to the privacy policy", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByText("Lumbre es un panel personal")).toBeVisible();
 
-  await page.getByRole("link", { name: "Privacidad" }).click();
+  await page
+    .getByRole("navigation", { name: "Información legal" })
+    .getByRole("link", { name: "Privacidad" })
+    .click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(
     page.getByRole("heading", { level: 1, name: "Política de privacidad" }),
@@ -58,4 +61,35 @@ test("every page carries the Search Console verification tag", async ({ page }) 
     "content",
     "gE1JOHpnJ1fPap_omG6fpwrSf5q3HndmiBvFzrnGtY8",
   );
+});
+
+test("the terms of service are public and linked from the sign-in page and the privacy policy", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await page
+    .getByRole("navigation", { name: "Información legal" })
+    .getByRole("link", { name: "Condiciones" })
+    .click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Condiciones del servicio" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Ley aplicable" })).toBeVisible();
+  await expect(page).toHaveTitle("Condiciones del servicio · Lumbre");
+
+  // The terms point to the privacy policy, and the policy back to the terms.
+  await page.getByRole("link", { name: "política de privacidad" }).first().click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await page.getByRole("link", { name: "condiciones del servicio" }).click();
+  await expect(page).toHaveURL(/\/terms$/);
+});
+
+test("the terms of service are in English for English browsers", async ({ browser }) => {
+  const context = await browser.newContext({ locale: "en-GB" });
+  const page = await context.newPage();
+  await page.goto("/terms");
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of service" })).toBeVisible();
+  await expect(page.getByText("governed by Spanish law")).toBeVisible();
+  await context.close();
 });
