@@ -4,6 +4,7 @@ import { type ReactNode, Suspense } from "react";
 
 import { isSidebarOpen, SIDEBAR_COOKIE_NAME } from "@/components/ui/sidebar-state";
 import { AccountMenu, AccountMenuPlaceholder } from "@/core/auth/ui/account-menu";
+import { ProfileSync } from "@/core/settings/ui/profile-sync";
 import { AppShell } from "@/core/ui/shell/app-shell";
 import { NavGroupSkeleton } from "@/core/ui/shell/nav-group";
 import { ModuleNav } from "@/registry/module-nav";
@@ -22,6 +23,11 @@ export default async function ShellLayout({ children }: { children: ReactNode })
       accountMenu={
         <Suspense fallback={<AccountMenuPlaceholder />}>
           <AccountMenu />
+        </Suspense>
+      }
+      profileSync={
+        <Suspense>
+          <ProfileSync />
         </Suspense>
       }
     >

@@ -92,7 +92,8 @@
     "nav": {
       "label": "Navegación",
       "home": "Inicio",
-      "apps": "Apps"
+      "apps": "Apps",
+      "settings": "Ajustes"
     },
     "sidebar": {
       "toggle": "Mostrar u ocultar la barra lateral",
@@ -117,5 +118,44 @@
     "title": "Página no encontrada",
     "description": "Esta página no existe o no está disponible.",
     "goHome": "Ir al inicio"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "description": "Tus preferencias se guardan en tu cuenta y te siguen en todos tus dispositivos.",
+    "appearance": {
+      "title": "Apariencia",
+      "description": "Claro, oscuro o como tu sistema."
+    },
+    "language": {
+      "title": "Idioma",
+      "description": "Idioma de la interfaz."
+    },
+    "home": {
+      "title": "Inicio",
+      "description": "Las previsualizaciones de tus apps van pasando solas en la página de inicio.",
+      "interval": "Segundos entre diapositivas",
+      "intervalHint": "Entre {min} y {max} segundos.",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "errors": {
+        "outOfRange": "Escribe un número entero entre {min} y {max}.",
+        "unexpected": "No se ha podido guardar. Inténtalo de nuevo."
+      }
+    },
+    "apps": {
+      "title": "Apps",
+      "description": "Elige qué apps usas y en qué orden aparecen en la barra lateral y en el inicio.",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "errors": {
+        "unexpected": "No se han podido guardar los cambios. Inténtalo de nuevo."
+      }
+    },
+    "account": {
+      "title": "Cuenta",
+      "description": "Seguridad de tu cuenta."
+    },
+    "saveError": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }

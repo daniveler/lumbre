@@ -40,7 +40,11 @@ export function LanguageMenu() {
         <DropdownMenuLabel>{t("label")}</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={locale}
-          onValueChange={(value) => startTransition(() => setLocale(value))}
+          onValueChange={(value) =>
+            startTransition(async () => {
+              await setLocale(value);
+            })
+          }
         >
           {locales.map((option) => (
             <DropdownMenuRadioItem key={option} value={option} lang={option}>

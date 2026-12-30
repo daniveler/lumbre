@@ -2,6 +2,9 @@
 
 import { redirect } from "next/navigation";
 
+import { writeLocaleCookie } from "@/core/i18n/locale-cookie";
+import { getProfileSettings } from "@/core/settings/profile";
+
 import { getCurrentUser } from "./current-user";
 import { authEmailLinksEnabled } from "./email-links";
 import type {
@@ -37,13 +40,27 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
 
   const { email, password, next } = parsed.data;
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     return { email, fieldErrors: {}, formError: toLoginFormError(error) };
   }
 
+  await applyProfileLanguage(data.user.id);
   redirect(next);
+}
+
+/**
+ * The language saved in the profile wins over this browser's, so a user who chose English on one device gets
+ * English on the next. Signing in still works if the profile cannot be read.
+ */
+async function applyProfileLanguage(userId: string): Promise<void> {
+  try {
+    const { locale } = await getProfileSettings(userId);
+    await writeLocaleCookie(locale);
+  } catch (cause) {
+    console.error("Could not apply the profile language at sign-in", cause);
+  }
 }
 
 /** Ends the session on this device (local scope) and goes back to the login page. */

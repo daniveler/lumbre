@@ -1,25 +1,22 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { getCurrentUser } from "@/core/auth/current-user";
+import { updateProfileSettings } from "@/core/settings/profile";
 
-import { isLocale, LOCALE_COOKIE } from "./locale";
-
-const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
+import { isLocale } from "./locale";
+import { writeLocaleCookie } from "./locale-cookie";
 
 /**
- * Switches the interface language by writing the locale cookie (ADR 0008). Called as a Server Action, so
- * Next.js re-renders the page in the new language in the same round trip. Unknown locales are ignored.
- * Saving the choice in the user's profile, so it follows them across devices, comes with Settings (T-031).
+ * Switches the interface language: saves it in the profile, so it follows the user to other devices at their
+ * next sign-in, and writes the locale cookie. As a Server Action, Next.js re-renders the page in the new
+ * language in the same round trip. Unknown locales are ignored.
  */
-export async function setLocale(locale: string): Promise<void> {
+export async function setLocale(locale: string): Promise<{ ok: boolean }> {
   if (!isLocale(locale)) {
-    return;
+    return { ok: false };
   }
-  const cookieStore = await cookies();
-  cookieStore.set(LOCALE_COOKIE, locale, {
-    path: "/",
-    maxAge: ONE_YEAR_IN_SECONDS,
-    sameSite: "lax",
-    httpOnly: true,
-  });
+  const user = await getCurrentUser();
+  await updateProfileSettings(user.id, { locale });
+  await writeLocaleCookie(locale);
+  return { ok: true };
 }

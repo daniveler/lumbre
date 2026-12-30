@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/core/ui/form-field";
 
 import { signIn } from "../actions";
 import { initialLoginState } from "../form-state";
-import { FormField } from "./form-field";
 
 /**
  * Email/password sign-in form. Validation runs on the server (`noValidate`), so every message comes

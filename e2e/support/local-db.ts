@@ -1,0 +1,36 @@
+import postgres from "postgres";
+
+import { localSupabase } from "./local-supabase";
+
+/** Runs queries against the local database only (`localSupabase` refuses anything else). */
+async function withLocalDb<T>(run: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+  const sql = postgres(localSupabase.dbUrl, { max: 1 });
+  try {
+    return await run(sql);
+  } finally {
+    await sql.end();
+  }
+}
+
+/** Saves a user's choice for one app straight in `core.user_modules`, as Settings does. */
+export async function setUserModule(
+  userId: string,
+  moduleId: string,
+  { enabled, position = 0 }: { enabled: boolean; position?: number },
+) {
+  await withLocalDb(
+    (sql) => sql`
+      insert into core.user_modules (user_id, module_id, enabled, position)
+      values (${userId}, ${moduleId}, ${enabled}, ${position})
+      on conflict (user_id, module_id) do update set enabled = excluded.enabled, position = excluded.position
+    `,
+  );
+}
+
+/** The theme saved in the user's profile (saving from the UI runs in the background). */
+export async function savedTheme(userId: string): Promise<string | undefined> {
+  const rows = await withLocalDb(
+    (sql) => sql<{ theme: string }[]>`select theme from core.profiles where user_id = ${userId}`,
+  );
+  return rows[0]?.theme;
+}
