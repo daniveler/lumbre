@@ -1,7 +1,6 @@
 {
   "common": {
-    "appName": "Lumbre",
-    "tagline": "Tu centro de mando personal."
+    "appName": "Lumbre"
   },
   "metadata": {
     "description": "Centro de mando personal con mini-apps para el día a día."
@@ -261,5 +260,18 @@
       "body": "Para cualquier pregunta sobre estas condiciones, escribe a <email>{address}</email>."
     },
     "back": "Volver a Lumbre"
+  },
+  "home": {
+    "title": "Inicio",
+    "otherApps": "Otras apps",
+    "open": "Abrir",
+    "openApp": "Abrir {app}",
+    "empty": "Todavía no hay nada que mostrar aquí.",
+    "error": "No se ha podido cargar esta vista previa.",
+    "noApps": {
+      "title": "No tienes ninguna app activada",
+      "description": "Actívalas en Ajustes para ver aquí un resumen de cada una.",
+      "action": "Elegir apps"
+    }
   }
 }

@@ -57,6 +57,15 @@ The contract in `src/core/modules/types.ts` refines the sketch above:
 - `getCurrentUser` is cached per request with React `cache`, since the shell, the sidebar and the page all need
   the user.
 
+### Implementation notes (T-035)
+
+- The home calls each enabled module's `preview.getSlides` on the server, one card per module, each behind its
+  own `<Suspense>`. `loadSlides` turns a failure into that card's error state (logged), so one broken module
+  never takes the home page down; slides repeating a `key` are dropped.
+- A module's slides do not know whether they sit in the featured or in a compact card: the slide area is a CSS
+  container, and modules adapt with container queries (`@md:` …). The contract stays `{ key, label, content }`.
+- Layout, featured app and states: `docs/specs/home-previews.md`.
+
 ## Alternatives considered
 
 - **Home page knows each app's data** — couples the shell to every module.
