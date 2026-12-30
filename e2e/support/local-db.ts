@@ -34,3 +34,10 @@ export async function savedTheme(userId: string): Promise<string | undefined> {
   );
   return rows[0]?.theme;
 }
+
+/** Sets the language saved in the user's profile, which wins once they are signed in. */
+export async function setProfileLocale(userId: string, locale: "es" | "en") {
+  await withLocalDb(
+    (sql) => sql`update core.profiles set locale = ${locale} where user_id = ${userId}`,
+  );
+}
