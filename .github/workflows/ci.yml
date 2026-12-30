@@ -38,6 +38,12 @@ jobs:
       # The local stack applies our email templates and delivers to Mailpit (see .env.example).
       AUTH_EMAIL_LINKS_ENABLED: "true"
     steps:
+      - name: Keep outgoing connections off the Supabase ports
+        # The local stack listens on 54320-54329, inside Linux's default ephemeral range (32768-60999), so an
+        # outgoing connection (an image pull, `pnpm install`) can hold one of them when a container starts:
+        # "failed to bind host port 0.0.0.0:54324/tcp: address already in use". Runs first, so no connection
+        # opened earlier in the job can still be using those ports.
+        run: sudo sysctl -w net.ipv4.ip_local_port_range="55000 65000"
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - name: Start local Supabase (applies migrations)
