@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 
 /**
- * URLs and admin key of the local Supabase stack (`pnpm db:start`), read from `supabase status` instead of
+ * URLs (API, Mailpit, Postgres) and admin key of the local Supabase stack (`pnpm db:start`), read from `supabase status` instead of
  * being written in the repo: the values are the same on every machine, but secret scanners rightly flag
  * admin keys. Refuses anything that is not local, so tests can never touch a hosted project.
  */
@@ -21,8 +21,9 @@ function readLocalSupabase() {
     url: read("API_URL"),
     secretKey: read("SECRET_KEY"),
     mailpitUrl: read("MAILPIT_URL"),
+    dbUrl: read("DB_URL"),
   };
-  for (const url of [local.url, local.mailpitUrl]) {
+  for (const url of [local.url, local.mailpitUrl, local.dbUrl]) {
     const { hostname } = new URL(url);
     if (hostname !== "127.0.0.1" && hostname !== "localhost") {
       throw new Error(`E2E tests only run against the local Supabase stack, not ${url}`);

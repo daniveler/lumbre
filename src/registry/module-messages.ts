@@ -1,22 +1,17 @@
 import type { Locale } from "@/core/i18n/locale";
-import type { Messages, ModuleMessages } from "@/core/i18n/merge-messages";
+import type { ModuleMessages } from "@/core/i18n/merge-messages";
 
-type ModuleMessagesLoader = {
-  moduleId: string;
-  load: (locale: Locale) => Promise<Messages>;
-};
+import { installedModules } from "./modules";
 
 /**
- * Message catalogs of every installed module (`src/modules/<id>/i18n/{es,en}.json`). The registry is the only
- * place that knows the modules; core never imports them (ADR 0006). Modules are added here in T-030+.
+ * Message catalogs of every installed module, namespaced by module id when merged with core's (ADR 0008).
+ * The registry is the only place that knows the modules; core never imports them (ADR 0006).
  */
-const moduleMessageLoaders: readonly ModuleMessagesLoader[] = [];
-
 export async function loadModuleMessages(locale: Locale): Promise<ModuleMessages[]> {
   return Promise.all(
-    moduleMessageLoaders.map(async ({ moduleId, load }) => ({
-      moduleId,
-      messages: await load(locale),
+    installedModules.map(async ({ id, messages }) => ({
+      moduleId: id,
+      messages: (await messages[locale]()).default,
     })),
   );
 }

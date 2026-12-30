@@ -25,7 +25,6 @@ _All phase 1 tasks are done — see History._
 ## Phase 2 — Core (days 2–4)
 
 - [ ] T-023 · Login with Google (OAuth client in Google Cloud)
-- [ ] T-030 · Module contract (`ModuleDefinition`) + registry
 - [ ] T-031 · Settings: theme, language, preview interval, enable/disable and order apps
 
 ## Phase 3 — Home (days 4–5)
@@ -78,6 +77,9 @@ _All phase 1 tasks are done — see History._
 
 ## History
 
+- [x] T-030 · Module contract (`ModuleDefinition`) + registry: enabled modules and order from `core.user_modules`,
+      "Apps" group in the sidebar, page guard, translated 404 pages, `reading` module skeleton · 2026-12-30 ·
+      #14
 - [x] T-029 · Shell: sidebar that collapses to icons (remembered in a cookie, Ctrl/Cmd+B), mobile drawer, top bar
       with language, theme and account menus; auth pages share a centred layout · 2026-12-29 · #12
 - [x] T-024 · Forgot / reset password (email link confirmed with a button, any device) and change password with

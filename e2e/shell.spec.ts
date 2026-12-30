@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { signIn } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
+import { setUserModule } from "./support/user-modules";
 
 test.use({ locale: "es-ES" });
 
@@ -39,6 +40,37 @@ test("collapses the sidebar to icons and remembers it", async ({ page }) => {
   // The cookie makes the server render it collapsed on the next visit.
   await page.reload();
   await expect(page.locator('[data-slot="sidebar"]')).toHaveAttribute("data-state", "collapsed");
+});
+
+test("lists the user's apps in the sidebar and opens them", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "Navegación" });
+  await nav.getByRole("link", { name: "Lecturas" }).click();
+
+  await expect(page).toHaveURL(/\/apps\/reading$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Lecturas" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Lecturas" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Inicio" })).not.toHaveAttribute("aria-current");
+});
+
+test("hides an app the user disabled, and its pages are not found", async ({ page }) => {
+  await setUserModule(user.id, "reading", { enabled: false });
+
+  await page.reload();
+  const nav = page.getByRole("navigation", { name: "Navegación" });
+  await expect(nav.getByRole("link", { name: "Inicio" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Lecturas" })).toHaveCount(0);
+
+  await page.goto("/apps/reading");
+  await expect(page.getByRole("heading", { level: 1, name: "Página no encontrada" })).toBeVisible();
+  // Still inside the shell.
+  await expect(nav.getByRole("link", { name: "Inicio" })).toBeVisible();
+});
+
+test("shows a translated page for unknown URLs", async ({ page }) => {
+  await page.goto("/no-such-page");
+  await expect(page.getByRole("heading", { level: 1, name: "Página no encontrada" })).toBeVisible();
+  await page.getByRole("link", { name: "Ir al inicio" }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("switches the language and keeps it", async ({ page }) => {

@@ -19,28 +19,30 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { LanguageMenu } from "./language-menu";
 import type { NavItem } from "./nav";
-import { NavMain } from "./nav-main";
+import { NavGroup } from "./nav-group";
 import { ThemeMenu } from "./theme-menu";
 
 /**
  * Signed-in layout (ADR 0009): a sidebar that collapses to icons on desktop and becomes a drawer on mobile,
  * and a top bar with the sidebar toggle, language, theme and account menus.
  *
- * `defaultOpen` comes from the sidebar cookie so the first paint has the right width. `accountMenu` is passed
- * in because it reads the session and streams in behind its own <Suspense>.
+ * `defaultOpen` comes from the sidebar cookie so the first paint has the right width. `moduleNav` (the user's
+ * apps, from the registry) and `accountMenu` are passed in: core does not know the modules, and both read the
+ * session, so they stream in behind their own <Suspense>.
  */
 export function AppShell({
   defaultOpen,
+  moduleNav,
   accountMenu,
   children,
 }: {
   defaultOpen: boolean;
+  moduleNav: ReactNode;
   accountMenu: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("shell");
   const appName = useTranslations("common")("appName");
-  // Module entries join here with the registry (T-030).
   const items: NavItem[] = [{ href: "/", label: t("nav.home"), icon: <HouseIcon /> }];
 
   return (
@@ -70,7 +72,10 @@ export function AppShell({
             </SidebarMenu>
           </SidebarHeader>
           <SidebarContent>
-            <NavMain label={t("nav.label")} items={items} />
+            <nav aria-label={t("nav.label")}>
+              <NavGroup items={items} />
+              {moduleNav}
+            </nav>
           </SidebarContent>
           <SidebarRail />
         </Sidebar>

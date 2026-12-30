@@ -91,7 +91,8 @@
   "shell": {
     "nav": {
       "label": "Navigation",
-      "home": "Home"
+      "home": "Home",
+      "apps": "Apps"
     },
     "sidebar": {
       "toggle": "Show or hide the sidebar",
@@ -111,5 +112,10 @@
     "account": {
       "label": "Account"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or is not available.",
+    "goHome": "Go to home"
   }
 }
