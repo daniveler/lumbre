@@ -272,6 +272,14 @@
       "title": "You have no apps enabled",
       "description": "Enable them in Settings to see a summary of each one here.",
       "action": "Choose apps"
+    },
+    "carousel": {
+      "carousel": "carousel",
+      "slide": "slide",
+      "slideLabel": "{n} of {total}: {label}",
+      "goTo": "Go to slide {n}: {label}",
+      "pause": "Pause the slides",
+      "play": "Resume the slides"
     }
   }
 }

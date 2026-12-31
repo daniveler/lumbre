@@ -39,6 +39,9 @@ with a carousel of slides the app renders on the server.
   the slide label is announced politely when the user changes it, not on automatic rotation.
 - **Each change slides sideways** (the new slide comes in from the side of the direction it moves to). With
   `prefers-reduced-motion: reduce` there is no automatic rotation and no slide animation: changes are instant.
+- A pause/resume button next to the dots stops the rotation for good (WCAG 2.2.2: content that moves by itself
+  needs a way to stop it; hover and focus only pause it for a while). Hidden with reduced motion, where nothing
+  rotates.
 - One slide: no dots, no rotation.
 
 ## States (T-035, T-037)
