@@ -34,7 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-041 · `reading` schema: books (per user), readings, quotes, search_cache, settings
 - [ ] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider (tests first)
 - [ ] T-043 · Add book: search by title/author/ISBN, manual entry, cover copied to Storage
 - [ ] T-044 · Library: list/grid with filters (status, author, genre, year)
@@ -79,6 +78,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-041 · `reading` schema: books (per user), readings, quotes, search_cache, settings; ownership enforced
+      by composite foreign keys; database invariants tested in E2E · 2026-12-31 · #25
 - [x] T-040 · Spec `docs/specs/reading.md` (decisions 1–7; mockups next) · 2026-12-31 · #24
 - [x] T-038 · Featured app setting: "Destacar la última app que has abierto" (on by default) + "App
       destacada" select; last opened app saved in the profile · 2026-12-31 · #23

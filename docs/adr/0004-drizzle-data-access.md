@@ -30,3 +30,11 @@ Data API that we do not need, because all data access happens on our server.
 - Typed queries and schema changes reviewed as SQL in PRs.
 - Authorization lives in our repositories; it must be covered by tests.
 - Migrations are generated, never hand-edited, except for RLS/extension statements added on purpose.
+
+## Notes
+
+- **T-041 (2026-12-31): ownership is also enforced by foreign keys.** A child row (a reading, a quote) repeats
+  `user_id` and references its parent by `(parent_id, user_id)`, against a unique `(id, user_id)` on the parent.
+  The database then refuses a row attached to another user's parent, even if a repository forgot a filter. New
+  modules follow the same pattern. `e2e/database.spec.ts` checks that every table in the app schemas has RLS on
+  and no policies (add each new module's schema to its list), and that the `reading` constraints hold.
