@@ -31,3 +31,5 @@ Sensitive fields and files are encrypted **in our server before they reach the d
   acceptable for the data volume of a personal app.
 - Losing the key means losing the data: keys are stored in the hosting secrets and in the owner's password manager.
 - Exports (ADR 0006) decrypt data for the requesting user only.
+- CI's E2E job uses a fixed, test-only key (in `ci.yml`); demo and production each have their own key in the
+  hosting secrets (first used by the Reading notes and quotes, T-045).

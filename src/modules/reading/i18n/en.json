@@ -82,10 +82,89 @@
   "book": {
     "added": "Book added to your library.",
     "duplicate": "This book was already in your library.",
-    "by": "by {authors}",
-    "comingSoon": "The full book page is coming soon.",
-    "backToLibrary": "Back to the library",
-    "addAnother": "Add another book"
+    "backToLibrary": "Library",
+    "series": "{name} · {number}",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "status": {
+      "reading": "Reading",
+      "readingSince": "Reading · since {date}",
+      "finished": "Finished",
+      "finishedOn": "Finished on {date}",
+      "abandoned": "Abandoned"
+    },
+    "moreActions": "More actions",
+    "sections": "Book sections",
+    "synopsis": "Synopsis",
+    "synopsisHidden": "· hidden to avoid spoilers",
+    "readings": {
+      "title": "Readings",
+      "ordinal": "{n, select, 1 {First reading} 2 {Second reading} 3 {Third reading} 4 {Fourth reading} 5 {Fifth reading} other {Reading {n}}}",
+      "ongoing": "in progress",
+      "stale": "no activity since {date}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "abandoned": "abandoned",
+      "since": "Since {date}",
+      "on": "On {date}",
+      "empty": "You have not started it yet."
+    },
+    "notes": {
+      "title": "Notes",
+      "edit": "Edit",
+      "add": "Add notes",
+      "write": "Write",
+      "preview": "Preview",
+      "label": "Notes in Markdown",
+      "hint": "Markdown: # headings, **bold**, - lists, > quotes.",
+      "previewEmpty": "Nothing to show yet.",
+      "empty": "No notes yet.",
+      "image": "Image: {alt}",
+      "mode": "Editing mode"
+    },
+    "quotes": {
+      "title": "Quotes",
+      "nav": "{count, plural, =0 {Quotes} other {Quotes · #}}",
+      "add": "Add quote",
+      "text": "Quote",
+      "page": "Page",
+      "pageOf": "Page {page}",
+      "edit": "Edit the quote",
+      "delete": "Delete the quote",
+      "deleteTitle": "Delete this quote?",
+      "deleteDescription": "This cannot be undone.",
+      "empty": "You have not saved any quotes yet."
+    },
+    "details": {
+      "title": "Details",
+      "edit": "Edit details",
+      "editTitle": "Edit the book's details",
+      "close": "Close",
+      "subtitle": "Subtitle",
+      "publisher": "Publisher",
+      "isbn": "ISBN",
+      "genres": "Genres",
+      "genresHint": "Separated by commas.",
+      "synopsis": "Synopsis",
+      "none": "—",
+      "noSeries": "None"
+    },
+    "delete": {
+      "action": "Delete book",
+      "title": "Delete “{title}”?",
+      "description": "Its readings, notes, quotes and cover will be deleted too. This cannot be undone.",
+      "confirm": "Delete",
+      "deleting": "Deleting…"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "failed": "Could not save. Reload the page and try again.",
+    "errors": {
+      "required": "This field is required.",
+      "invalid": "Check this value.",
+      "tooLong": "It is too long.",
+      "future": "The date cannot be in the future.",
+      "beforeStart": "It cannot be before the start date."
+    }
   },
   "library": {
     "title": "Reading",

@@ -1,5 +1,6 @@
 import type { BookCandidate } from "../integrations/book-provider";
 import type { AddBookErrors } from "./add-book-form";
+import type { FieldErrorCode } from "./form-fields";
 
 /** What `searchBooks` answers ("Añadir libro", step 1). */
 export type SearchBooksResult =
@@ -19,3 +20,10 @@ export type AddBookState = {
 };
 
 export const initialAddBookState: AddBookState = { errors: {}, similar: null, failed: false };
+
+/** What the book page's forms (T-045) get back: saved, or the code to show under each field. */
+export type BookFormResult<Field extends string> =
+  | { ok: true }
+  | { ok: false; errors: Partial<Record<Field, FieldErrorCode>> }
+  /** The book (or quote) is gone, e.g. deleted in another tab, or saving failed: reload and try again. */
+  | { ok: false; failed: true };

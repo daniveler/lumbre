@@ -186,7 +186,7 @@ test("adds a book in a dialog over the library and shows it there", async ({ pag
   await expect(page.getByText("Libro añadido a tu biblioteca.")).toBeVisible();
   await expect(dialog).toBeHidden();
 
-  await page.getByRole("link", { name: "Volver a la biblioteca" }).click();
+  await page.getByRole("link", { name: "Biblioteca", exact: true }).click();
   await expect(books(page).first()).toContainText("Blackwater II. El dique");
 });
 

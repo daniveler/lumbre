@@ -1,54 +1,122 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/core/auth/current-user";
 
-import { getBookSummary } from "../data/books";
-import { coverSrc } from "../domain/covers";
-import { BookCover } from "./book-cover";
+import { getBookPageData } from "../data/book-page";
+import { toLibraryBook } from "../domain/library";
+import { BookHeader } from "./book/book-header";
+import { DetailsSection } from "./book/details-section";
+import { NotesSection } from "./book/notes-section";
+import { QuotesSection } from "./book/quotes-section";
+import { ReadingsSection } from "./book/readings-section";
 
-/** The book page (F2, T-045). For now: what was saved, and the notice after adding it (T-043). */
+const SECTIONS = {
+  readings: "lecturas",
+  notes: "notas",
+  quotes: "citas",
+  details: "datos",
+} as const;
+
+/** The book page (F2, T-045): header, section links, synopsis, readings, notes, quotes and details. */
 export async function BookPage({ bookId, notice }: { bookId: string; notice: string | undefined }) {
   const user = await getCurrentUser();
-  const book = await getBookSummary(user.id, bookId);
+  const book = await getBookPageData(user.id, bookId);
   if (!book) {
     notFound();
   }
   const t = await getTranslations("reading.book");
+  const overview = toLibraryBook(book, book.readings, {
+    now: new Date(),
+    abandonedAfterMonths: book.abandonedAfterMonths,
+  });
+  const nav = [
+    [SECTIONS.readings, t("readings.title")],
+    [SECTIONS.notes, t("notes.title")],
+    [SECTIONS.quotes, t("quotes.nav", { count: book.quotes.length })],
+    [SECTIONS.details, t("details.title")],
+  ] as const;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       {(notice === "added" || notice === "duplicate") && (
         <p role="status" className="rounded-lg border bg-card px-4 py-3 text-sm">
           {t(notice)}
         </p>
       )}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
-        <BookCover
-          src={book.coverPath && coverSrc(book.coverPath)}
-          title={book.title}
-          sizes="160px"
-          className="w-32 shrink-0 sm:w-40"
-        />
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight">{book.title}</h1>
-          <p className="text-muted-foreground">
-            {t("by", { authors: book.authors.join(", ") })}
-            {book.publishedYear && ` · ${book.publishedYear}`}
-          </p>
+      <BookHeader book={book} overview={overview} />
+      <nav
+        aria-label={t("sections")}
+        className="sticky top-14 z-[5] -mx-4 flex gap-6 overflow-x-auto border-b bg-background px-4 text-sm md:-mx-6 md:px-6"
+      >
+        {nav.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className="shrink-0 border-b-2 border-transparent py-3 text-muted-foreground hover:border-border hover:text-foreground"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="grid items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex min-w-0 flex-col gap-8">
+          {book.synopsis && (
+            <details className="group rounded-xl border bg-card px-5 py-3.5">
+              <summary className="cursor-pointer font-semibold">
+                {t("synopsis")}{" "}
+                <span className="font-normal text-muted-foreground">{t("synopsisHidden")}</span>
+              </summary>
+              <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed whitespace-pre-line">
+                {book.synopsis}
+              </p>
+            </details>
+          )}
+          <ReadingsSection
+            id={SECTIONS.readings}
+            readings={book.readings}
+            status={overview.status}
+            lastActivityAt={book.lastActivityAt}
+          />
+          <NotesSection id={SECTIONS.notes} bookId={book.id} notes={book.notes} />
+          <QuotesSection id={SECTIONS.quotes} bookId={book.id} quotes={book.quotes} />
         </div>
-      </div>
-      <p className="text-sm text-muted-foreground">{t("comingSoon")}</p>
-      <div className="flex flex-wrap gap-3">
-        <Button asChild variant="outline">
-          <Link href="/apps/reading">{t("backToLibrary")}</Link>
-        </Button>
-        <Button asChild>
-          <Link href="/apps/reading/add">{t("addAnother")}</Link>
-        </Button>
+        <DetailsSection id={SECTIONS.details} bookId={book.id} details={pickDetails(book)} />
       </div>
     </div>
   );
+}
+
+/** Only the editable details go to the browser (not the notes, readings or quotes again). */
+function pickDetails(book: NonNullable<Awaited<ReturnType<typeof getBookPageData>>>) {
+  const {
+    title,
+    subtitle,
+    authors,
+    seriesName,
+    seriesNumber,
+    pageCount,
+    publishedYear,
+    publisher,
+    isbn13,
+    genres,
+    acquisition,
+    priority,
+    synopsis,
+  } = book;
+  return {
+    title,
+    subtitle,
+    authors,
+    seriesName,
+    seriesNumber,
+    pageCount,
+    publishedYear,
+    publisher,
+    isbn13,
+    genres,
+    acquisition,
+    priority,
+    synopsis,
+  };
 }

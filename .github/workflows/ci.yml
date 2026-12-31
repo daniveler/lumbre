@@ -37,6 +37,8 @@ jobs:
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
       # The local stack applies our email templates and delivers to Mailpit (see .env.example).
       AUTH_EMAIL_LINKS_ENABLED: "true"
+      # A test-only key (base64 of "lumbre-ci-test-key-not-a-secret!"), never used by demo or production.
+      APP_ENCRYPTION_KEY: bHVtYnJlLWNpLXRlc3Qta2V5LW5vdC1hLXNlY3JldCE=
     steps:
       - name: Keep outgoing connections off the Supabase ports
         # The local stack listens on 54320-54329, inside Linux's default ephemeral range (32768-60999), so an
