@@ -1,10 +1,5 @@
 {
   "name": "Reading",
-  "home": {
-    "description": "Your library: what you are reading, what you have read and what comes next.",
-    "comingSoon": "The library is coming soon. In the meantime, you can start adding books.",
-    "addBook": "Add book"
-  },
   "acquisition": {
     "bought": "Bought",
     "borrowed": "Borrowed",
@@ -91,5 +86,65 @@
     "comingSoon": "The full book page is coming soon.",
     "backToLibrary": "Back to the library",
     "addAnother": "Add another book"
+  },
+  "library": {
+    "title": "Reading",
+    "addBook": "Add book",
+    "readingNow": "Reading now",
+    "since": "Since {date}",
+    "yourLibrary": "Your library",
+    "count": "{count, plural, one {# book} other {# books}}",
+    "readingAbove": "The books you are reading are above.",
+    "search": "Search",
+    "searchPlaceholder": "Title or author",
+    "status": "Status",
+    "statusOption": "{label} · {count}",
+    "facets": {
+      "all": "All",
+      "reading": "Reading",
+      "pending": "Not started",
+      "finished": "Finished",
+      "abandoned": "Abandoned"
+    },
+    "acquisition": "Acquisition",
+    "genre": "Genre",
+    "author": "Author",
+    "year": "Year read",
+    "any": "All",
+    "filters": "Filters",
+    "filtersActive": "Filters ({count})",
+    "showResults": "Show {count, plural, one {# book} other {# books}}",
+    "clearFilters": "Clear filters",
+    "sort": "Sort by",
+    "sorts": {
+      "activity": "Recent activity",
+      "title": "Title",
+      "author": "Author",
+      "rating": "Rating",
+      "finished": "Date read"
+    },
+    "view": "View",
+    "list": "List",
+    "grid": "Grid",
+    "series": "{name} {number}",
+    "label": {
+      "reading": "Reading",
+      "finished": "Finished",
+      "abandoned": "Abandoned",
+      "wanted": "Want it",
+      "priority": {
+        "high": "High priority",
+        "medium": "Medium priority",
+        "low": "Low priority"
+      }
+    },
+    "rating": "{rating} out of 5 stars",
+    "noMatches": "No books match these filters.",
+    "empty": {
+      "title": "Your library is empty",
+      "description": "Find a book by title, author or ISBN, or add it by hand.",
+      "action": "Add your first book"
+    },
+    "closeFilters": "Close the filters"
   }
 }

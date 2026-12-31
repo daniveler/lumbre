@@ -3,8 +3,9 @@
 import { cn } from "cn";
 import { ChevronLeftIcon, XIcon } from "lucide-react";
 import Link from "next/link";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -25,9 +26,12 @@ type Step = { kind: "search" } | { kind: "review"; candidate: BookCandidate | nu
 export function AddBook({
   searchBooks,
   addBook,
+  inDialog = false,
 }: {
   searchBooks: (input: string) => Promise<SearchBooksResult>;
   addBook: (state: AddBookState, data: FormData) => Promise<AddBookState>;
+  /** Inside `AddBookDialog`: the title names the dialog and closing goes back instead of to the library. */
+  inDialog?: boolean;
 }) {
   const t = useTranslations("reading.add");
   const [step, setStep] = useState<Step>({ kind: "search" });
@@ -47,10 +51,20 @@ export function AddBook({
   }, [step.kind]);
 
   const back = () => setStep({ kind: "search" });
+  const title = (
+    <h1
+      // In the dialog, Radix gives the title its own id (an explicit id, even undefined, would replace it).
+      {...(inDialog ? {} : { id: titleId })}
+      className="text-lg font-semibold tracking-tight sm:text-2xl"
+    >
+      {t("title")}
+    </h1>
+  );
 
   return (
     <section
-      aria-labelledby={titleId}
+      // In the dialog, the dialog itself is named by the title (Radix links them).
+      aria-labelledby={inDialog ? undefined : titleId}
       className="mx-auto flex w-full max-w-3xl flex-col gap-5 sm:rounded-2xl sm:border sm:bg-card sm:p-6 sm:shadow-xl"
     >
       <header className="flex items-center justify-between gap-2">
@@ -66,25 +80,19 @@ export function AddBook({
             <ChevronLeftIcon />
           </Button>
         ) : (
-          <Button asChild variant="ghost" size="icon-lg" className="sm:hidden">
-            <Link href={LIBRARY_PATH} aria-label={t("backToLibrary")}>
-              <ChevronLeftIcon />
-            </Link>
-          </Button>
+          <CloseControl inDialog={inDialog} label={t("backToLibrary")} className="sm:hidden">
+            <ChevronLeftIcon />
+          </CloseControl>
         )}
         <div className="flex flex-1 flex-col items-center gap-1 sm:items-start">
-          <h1 id={titleId} className="text-lg font-semibold tracking-tight sm:text-2xl">
-            {t("title")}
-          </h1>
+          {inDialog ? <DialogPrimitive.Title asChild>{title}</DialogPrimitive.Title> : title}
           <p ref={stepLabel} tabIndex={-1} className="text-sm text-muted-foreground outline-none">
             {reviewing ? t("step2") : t("step1")}
           </p>
         </div>
-        <Button asChild variant="ghost" size="icon-lg">
-          <Link href={LIBRARY_PATH} aria-label={t("close")}>
-            <XIcon />
-          </Link>
-        </Button>
+        <CloseControl inDialog={inDialog} label={t("close")}>
+          <XIcon />
+        </CloseControl>
       </header>
 
       <div aria-hidden="true" className="flex gap-1.5">
@@ -110,5 +118,34 @@ export function AddBook({
         />
       )}
     </section>
+  );
+}
+
+/** Leaves "Añadir libro": back to the library on the page, closes the dialog over it. */
+function CloseControl({
+  inDialog,
+  label,
+  className,
+  children,
+}: {
+  inDialog: boolean;
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const button = (
+    <Button type="button" variant="ghost" size="icon-lg" aria-label={label} className={className}>
+      {children}
+    </Button>
+  );
+  if (inDialog) {
+    return <DialogPrimitive.Close asChild>{button}</DialogPrimitive.Close>;
+  }
+  return (
+    <Button asChild variant="ghost" size="icon-lg" className={className}>
+      <Link href={LIBRARY_PATH} aria-label={label}>
+        {children}
+      </Link>
+    </Button>
   );
 }

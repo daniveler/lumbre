@@ -81,7 +81,8 @@ export function AppShell({
           <SidebarRail />
         </Sidebar>
 
-        <SidebarInset>
+        {/* min-w-0: a page's content (a long unbreakable title) must never widen the shell past the screen. */}
+        <SidebarInset className="min-w-0">
           <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
             <SidebarTrigger className="-ml-1" />
             <div className="ml-auto flex items-center gap-1">
