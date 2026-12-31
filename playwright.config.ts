@@ -17,6 +17,8 @@ export default defineConfig({
     command: isCI ? `pnpm start --port ${port}` : `pnpm dev --port ${port}`,
     url: baseURL,
     reuseExistingServer: !isCI,
+    // Book search answers from a fixed catalogue: no network, no quota, the same results every run.
+    env: { READING_BOOK_PROVIDER: "fake" },
     timeout: 120_000,
   },
 });

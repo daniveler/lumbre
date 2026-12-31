@@ -132,6 +132,29 @@ Built in T-042 (`src/modules/reading/integrations/`):
   ISBN, so it picks one from the user's language market (84 for Spain; 0 and 1 for English). It sometimes
   gives the original title or the author's name in its own script; step 2 lets the user correct them.
 
+Built in T-043:
+
+- `/apps/reading/add` is a page for now (a card on desktop, full width on mobile); T-044 also opens it as a
+  dialog over the library. The library placeholder links to it.
+- Step 1 searches as the user types, after a 400 ms pause, with at least 2 characters; only the latest answer is
+  shown. Up to 12 results, with cover, title, authors, year, pages and the language when it is not the user's.
+  Search unavailable → message and "Reintentar"; "Añadir a mano" is always there.
+- Step 2: cover (change or remove), title, authors (comma-separated), series and number, pages, year,
+  acquisition, priority, and **Estado**: Pendiente / Lo estoy leyendo (start date, today by default) / Ya lo he
+  leído (start date optional, end date today by default, 1–5 stars optional). Dates cannot be in the future and
+  the end cannot be before the start. The other provider data (subtitle, ISBN, language, publisher, genres,
+  synopsis) is kept as found; the book page edits it (T-045).
+- Saving opens the book page with a notice. A book with the same Google Books id or ISBN opens instead ("ya
+  estaba en tu biblioteca"); a manual book with the same title and first author (ignoring case) asks first. Two
+  saves of the same book at once (double click) keep one.
+- Covers: Google's results use a 300×450 image and the saved copy asks for up to 600×900 (`fife`; Google sends
+  the biggest it has within that). The server only fetches covers over HTTPS from Google Books, Open Library and
+  archive.org (its mirrors), following at most 3 redirects to those same hosts, up to 2 MB. Uploads are checked by
+  their bytes (JPEG, PNG, WebP), never by the declared type. If the cover cannot be copied, the book is saved
+  without it. Stored in the private bucket `reading-covers` and served by `/apps/reading/covers/...` to its owner
+  only (ADR 0004, note T-043).
+- The book page is a stub until T-045: cover, title, authors, year and the notice.
+
 ## Library (T-044)
 
 - Filters: status, author, genre, year read (from `ended_on`), acquisition. Text search on title and author.

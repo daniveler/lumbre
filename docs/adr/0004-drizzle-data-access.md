@@ -38,3 +38,10 @@ Data API that we do not need, because all data access happens on our server.
   The database then refuses a row attached to another user's parent, even if a repository forgot a filter. New
   modules follow the same pattern. `e2e/database.spec.ts` checks that every table in the app schemas has RLS on
   and no policies (add each new module's schema to its list), and that the `reading` constraints hold.
+- **T-043 (2026-12-31): files go to Supabase Storage with the user's session.** Book covers live in the private
+  bucket `reading-covers` (created by a migration), under `<user_id>/<book_id>/<random>.<ext>`. The server uploads
+  and reads them with the signed-in user's Supabase client, not an admin key, so Storage's own policies (on
+  `storage.objects`, for `authenticated`, each user's folder only) back up the app's checks; no new secret is
+  needed. The browser never talks to Storage: covers are served by an app route that checks the owner, with
+  `Cache-Control: private, immutable` (a changed cover gets a new name). These are the only RLS policies in the
+  project, and they are outside the app schemas that `e2e/database.spec.ts` checks.

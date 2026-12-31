@@ -55,7 +55,11 @@ function isbnOf(volume: Volume): string | null {
   return isbn ? toIsbn13(isbn.identifier) : null;
 }
 
-/** HTTPS, without the page-curl effect Google adds to thumbnails. */
+/**
+ * HTTPS, without the page-curl effect, and larger than the 128 px thumbnail: `fife` asks for the biggest image
+ * Google has within the bounds (sharp in the results grid on high-density screens). Saving asks for more
+ * (`coverDownloadUrl`).
+ */
 function coverOf(volume: Volume): string | null {
   const link =
     volume.volumeInfo.imageLinks?.thumbnail ?? volume.volumeInfo.imageLinks?.smallThumbnail;
@@ -64,6 +68,7 @@ function coverOf(volume: Volume): string | null {
   }
   const url = new URL(link.replace(/^http:\/\//, "https://"));
   url.searchParams.delete("edge");
+  url.searchParams.set("fife", "w300-h450");
   return url.protocol === "https:" ? url.toString() : null;
 }
 

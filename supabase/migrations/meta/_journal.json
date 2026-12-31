@@ -29,6 +29,13 @@
       "when": 1798715881493,
       "tag": "20261231111801_reading_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798718191867,
+      "tag": "20261231115631_reading_covers_bucket",
+      "breakpoints": true
     }
   ]
 }

@@ -8,7 +8,8 @@ import { getSupabasePublicEnv } from "./supabase-env";
 
 /**
  * Supabase client for Server Components, Server Actions and Route Handlers. Create one per request;
- * never share it. Used for Auth only: application data goes through Drizzle (ADR 0004).
+ * never share it. Used for Auth and Storage (files, with the user's session so bucket policies apply);
+ * application data goes through Drizzle (ADR 0004).
  */
 export async function createSupabaseServerClient() {
   const { url, publishableKey } = getSupabasePublicEnv();

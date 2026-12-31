@@ -2,6 +2,94 @@
   "name": "Lecturas",
   "home": {
     "description": "Tu biblioteca: lo que lees, lo que has leído y lo siguiente.",
-    "comingSoon": "Pronto podrás añadir libros aquí."
+    "comingSoon": "La biblioteca llegará pronto. Mientras tanto, ya puedes ir añadiendo libros.",
+    "addBook": "Añadir libro"
+  },
+  "acquisition": {
+    "bought": "Comprado",
+    "borrowed": "Prestado",
+    "library": "Biblioteca",
+    "wanted": "Lo quiero"
+  },
+  "priority": {
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "cover": {
+    "placeholder": "Sin portada"
+  },
+  "add": {
+    "title": "Añadir libro",
+    "close": "Cerrar",
+    "backToLibrary": "Volver a la biblioteca",
+    "backToResults": "Volver a los resultados",
+    "step1": "Paso 1 de 2 · Busca el libro",
+    "step2": "Paso 2 de 2 · Revisa y completa",
+    "search": {
+      "label": "Título, autor o ISBN",
+      "hint": "Busca por título, autor o ISBN, o añádelo a mano.",
+      "searching": "Buscando…",
+      "results": "{count, plural, one {# resultado} other {# resultados}}",
+      "empty": "No hemos encontrado ningún libro. Prueba con otras palabras o añádelo a mano.",
+      "unavailable": "La búsqueda no está disponible ahora mismo. Inténtalo de nuevo o añade el libro a mano.",
+      "retry": "Reintentar",
+      "pages": "{count, plural, one {# pág.} other {# págs.}}",
+      "source": {
+        "google_books": "Resultados de Google Books",
+        "open_library": "Resultados de Open Library"
+      },
+      "manual": "Añadir a mano"
+    },
+    "form": {
+      "changeCover": "Cambiar portada",
+      "addCover": "Añadir portada",
+      "removeCover": "Quitar portada",
+      "coverHint": "JPEG, PNG o WebP, hasta 2 MB.",
+      "title": "Título",
+      "authors": "Autor",
+      "authorsHint": "Si son varios, sepáralos con comas.",
+      "series": "Saga",
+      "seriesNumber": "Nº",
+      "pageCount": "Páginas",
+      "publishedYear": "Año",
+      "acquisition": "Procedencia",
+      "priority": "Prioridad",
+      "status": "Estado",
+      "statuses": {
+        "pending": "Pendiente",
+        "reading": "Lo estoy leyendo",
+        "read": "Ya lo he leído"
+      },
+      "startedOn": "Empezado el",
+      "endedOn": "Terminado el",
+      "rating": "Valoración",
+      "stars": "{count, plural, one {# estrella} other {# estrellas}}",
+      "clearRating": "Sin valorar",
+      "back": "Atrás",
+      "submit": "Añadir a mi biblioteca",
+      "submitting": "Añadiendo…",
+      "similar": "Ya tienes «{title}» de {authors} en tu biblioteca. ¿Quieres añadirlo igualmente?",
+      "addAnyway": "Añadir igualmente",
+      "failed": "No se ha podido guardar el libro. Inténtalo de nuevo.",
+      "errors": {
+        "required": "Este campo es obligatorio.",
+        "invalid": "Revisa este valor.",
+        "tooLong": "Es demasiado largo.",
+        "future": "La fecha no puede ser futura.",
+        "beforeStart": "No puede ser anterior a la fecha de inicio.",
+        "coverType": "La portada debe ser una imagen JPEG, PNG o WebP.",
+        "coverSize": "La portada no puede pasar de 2 MB.",
+        "form": "Algo no ha ido bien con los datos del libro. Vuelve a buscarlo e inténtalo otra vez."
+      }
+    }
+  },
+  "book": {
+    "added": "Libro añadido a tu biblioteca.",
+    "duplicate": "Este libro ya estaba en tu biblioteca.",
+    "by": "de {authors}",
+    "comingSoon": "La ficha completa del libro llegará pronto.",
+    "backToLibrary": "Volver a la biblioteca",
+    "addAnother": "Añadir otro libro"
   }
 }

@@ -2,6 +2,94 @@
   "name": "Reading",
   "home": {
     "description": "Your library: what you are reading, what you have read and what comes next.",
-    "comingSoon": "Soon you will be able to add books here."
+    "comingSoon": "The library is coming soon. In the meantime, you can start adding books.",
+    "addBook": "Add book"
+  },
+  "acquisition": {
+    "bought": "Bought",
+    "borrowed": "Borrowed",
+    "library": "Library",
+    "wanted": "Want it"
+  },
+  "priority": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "cover": {
+    "placeholder": "No cover"
+  },
+  "add": {
+    "title": "Add book",
+    "close": "Close",
+    "backToLibrary": "Back to the library",
+    "backToResults": "Back to the results",
+    "step1": "Step 1 of 2 · Find the book",
+    "step2": "Step 2 of 2 · Review and complete",
+    "search": {
+      "label": "Title, author or ISBN",
+      "hint": "Search by title, author or ISBN, or add it by hand.",
+      "searching": "Searching…",
+      "results": "{count, plural, one {# result} other {# results}}",
+      "empty": "We found no books. Try other words or add it by hand.",
+      "unavailable": "Search is not available right now. Try again or add the book by hand.",
+      "retry": "Try again",
+      "pages": "{count, plural, one {# page} other {# pages}}",
+      "source": {
+        "google_books": "Results from Google Books",
+        "open_library": "Results from Open Library"
+      },
+      "manual": "Add by hand"
+    },
+    "form": {
+      "changeCover": "Change cover",
+      "addCover": "Add cover",
+      "removeCover": "Remove cover",
+      "coverHint": "JPEG, PNG or WebP, up to 2 MB.",
+      "title": "Title",
+      "authors": "Author",
+      "authorsHint": "Separate several authors with commas.",
+      "series": "Series",
+      "seriesNumber": "No.",
+      "pageCount": "Pages",
+      "publishedYear": "Year",
+      "acquisition": "Acquisition",
+      "priority": "Priority",
+      "status": "Status",
+      "statuses": {
+        "pending": "Not started",
+        "reading": "I'm reading it",
+        "read": "I've read it"
+      },
+      "startedOn": "Started on",
+      "endedOn": "Finished on",
+      "rating": "Rating",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "clearRating": "No rating",
+      "back": "Back",
+      "submit": "Add to my library",
+      "submitting": "Adding…",
+      "similar": "You already have “{title}” by {authors} in your library. Add it anyway?",
+      "addAnyway": "Add anyway",
+      "failed": "The book could not be saved. Please try again.",
+      "errors": {
+        "required": "This field is required.",
+        "invalid": "Check this value.",
+        "tooLong": "This is too long.",
+        "future": "The date cannot be in the future.",
+        "beforeStart": "It cannot be before the start date.",
+        "coverType": "The cover must be a JPEG, PNG or WebP image.",
+        "coverSize": "The cover cannot be larger than 2 MB.",
+        "form": "Something was wrong with the book's data. Search for it again and retry."
+      }
+    }
+  },
+  "book": {
+    "added": "Book added to your library.",
+    "duplicate": "This book was already in your library.",
+    "by": "by {authors}",
+    "comingSoon": "The full book page is coming soon.",
+    "backToLibrary": "Back to the library",
+    "addAnother": "Add another book"
   }
 }
