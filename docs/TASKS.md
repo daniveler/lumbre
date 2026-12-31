@@ -34,8 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
-      the home shows real books early)
 - [ ] T-047 · "Abandonar" and "Sigo leyéndolo" actions on the book page (the derived "abandoned" status and its
       threshold were built in T-044)
 - [ ] T-054 · Per-app settings: `settingsPath` in the module contract, gear in the app header, link from
@@ -73,6 +71,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
+      the home shows real books early) · 2026-12-31 · #31
 - [x] T-046 · Readings and re-reads: start, finish, read again, add an earlier reading, edit and delete readings,
       stars and review (encrypted); change or remove the cover from "Editar datos" · 2026-12-31 · #30
 - [x] T-045 · Book page (F2): header with status and rating, section links, synopsis hidden by default, readings

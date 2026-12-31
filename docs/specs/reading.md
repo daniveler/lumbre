@@ -278,6 +278,16 @@ Slides, each only when it has content:
 2. **Último terminado**: cover, title and rating.
 3. **Siguiente en la lista**: the first book from `rankBacklog` (until T-050: highest priority, oldest first).
 
+Built in T-052:
+
+- `pickPreviewBooks` (`domain/preview.ts`, tests first) picks from the library: the books being read (not
+  abandoned) with the most recent activity first; the book with the latest finished reading, even if it is being
+  re-read now; and the pending book with the highest priority, added first (`LibraryBook.addedAt`).
+- Slides (`preview/slides.tsx`, loaded on demand by `module.ts`): one book shows cover, title, authors and a line
+  ("Empezado hace 12 días", the stars and "Terminado el 10 de diciembre", "Prioridad alta"); two or three books
+  being read show side by side. Titles link to the book page. Sizes follow the card with container queries.
+- A cover placeholder now hyphenates long words instead of cutting them.
+
 ## Notion import (T-053 + phase 5)
 
 `dataPort.import` takes the versioned format; the Notion script (T-060) converts the export into it:

@@ -26,13 +26,16 @@ export type LibraryBook = {
   startedOn: string | null;
   /** Years with a finished reading, newest first ("Año leído"). */
   yearsRead: number[];
+  /** When the book was added to the library (ISO timestamp). */
+  addedAt: string;
   lastActivityAt: string;
 };
 
 type BookRow = Omit<
   LibraryBook,
-  "status" | "rating" | "finishedOn" | "startedOn" | "yearsRead" | "lastActivityAt"
+  "status" | "rating" | "finishedOn" | "startedOn" | "yearsRead" | "addedAt" | "lastActivityAt"
 > & {
+  createdAt: Date;
   lastActivityAt: Date;
 };
 
@@ -44,7 +47,7 @@ type ReadingRow = {
 };
 
 export function toLibraryBook(
-  book: BookRow,
+  { createdAt, ...book }: BookRow,
   readings: readonly ReadingRow[],
   options: { now: Date; abandonedAfterMonths: number },
 ): LibraryBook {
@@ -60,6 +63,7 @@ export function toLibraryBook(
     finishedOn: last?.endedOn ?? null,
     startedOn: readings.find((reading) => reading.endedOn === null)?.startedOn ?? null,
     yearsRead: [...new Set(finished.map(({ endedOn }) => Number(endedOn!.slice(0, 4))))],
+    addedAt: createdAt.toISOString(),
     lastActivityAt: book.lastActivityAt.toISOString(),
   };
 }

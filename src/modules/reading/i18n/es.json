@@ -249,5 +249,13 @@
       "action": "Añadir tu primer libro"
     },
     "closeFilters": "Cerrar los filtros"
+  },
+  "preview": {
+    "readingNow": "Leyendo ahora",
+    "lastFinished": "Último terminado",
+    "next": "Siguiente en la lista",
+    "started": "{days, plural, =0 {Empezado hoy} =1 {Empezado ayer} other {Empezado hace # días}}",
+    "finishedOn": "Terminado el {date}",
+    "priority": "{priority, select, high {Prioridad alta} medium {Prioridad media} other {Prioridad baja}}"
   }
 }

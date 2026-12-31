@@ -30,7 +30,7 @@ export function BookCover({
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full items-center justify-center p-3 text-center font-serif text-sm leading-snug text-muted-foreground"
+          className="flex h-full items-center justify-center p-2 text-center font-serif text-sm leading-snug [overflow-wrap:anywhere] hyphens-auto text-muted-foreground"
         >
           {title}
         </div>

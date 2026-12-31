@@ -36,6 +36,7 @@ export async function listLibraryBooks(userId: string, now: Date): Promise<Libra
         acquisition: books.acquisition,
         priority: books.priority,
         genres: books.genres,
+        createdAt: books.createdAt,
         lastActivityAt: books.lastActivityAt,
       })
       .from(books)

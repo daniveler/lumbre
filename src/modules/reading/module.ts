@@ -12,4 +12,8 @@ export const readingModule = {
     es: () => import("./i18n/es.json"),
     en: () => import("./i18n/en.json"),
   },
+  preview: {
+    // Loaded on demand: the slides read the database, and this definition is also imported by the shell.
+    getSlides: async (context) => (await import("./preview/slides")).getReadingSlides(context),
+  },
 } as const satisfies ModuleDefinition;
