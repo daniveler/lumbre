@@ -223,7 +223,7 @@ Built in T-045:
 - Every change (details, notes, quotes) moves `last_activity_at` to now.
 - Deleting the book removes its readings and quotes (foreign keys cascade) and its cover from Storage, then
   goes back to the library.
-- Cover changes are not in this slice.
+- Changing or removing the cover from "Editar datos" comes with T-046.
 
 ## Series (T-048)
 
