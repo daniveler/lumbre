@@ -67,6 +67,12 @@ export const profiles = core
       /** Visual style (design-token set), e.g. "amber". See ADR 0009. */
       style: text().notNull().default("amber"),
       previewIntervalS: integer().notNull().default(DEFAULT_PREVIEW_INTERVAL_S),
+      /** Home (T-038): feature the last app opened ("Destacar la última app que has abierto"). */
+      featureLastOpened: boolean().notNull().default(true),
+      /** Home (T-038): the app to feature when the switch is off or the last app cannot be used. */
+      featuredModuleId: text(),
+      /** The last app whose pages the user opened, on any device. */
+      lastOpenedModuleId: text(),
       ...timestamps,
     },
     (t) => [

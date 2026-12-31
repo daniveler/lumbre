@@ -1,7 +1,7 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
 import { field } from "./support/fields";
-import { savedTheme } from "./support/local-db";
+import { featuredAppSettings, savedTheme } from "./support/local-db";
 import { signIn } from "./support/sign-in";
 import { createTestUser, deleteTestUser, type TestUser } from "./support/test-users";
 
@@ -131,4 +131,36 @@ test("links to the password change and marks Settings in the sidebar", async ({ 
   ).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Cambiar contraseña" }).click();
   await expect(page).toHaveURL(/\/settings\/password$/);
+});
+
+test("chooses which app the home features", async ({ page }) => {
+  const home = page.getByRole("region", { name: "Inicio" });
+  const toggle = home.getByRole("switch", { name: "Destacar la última app que has abierto" });
+  const select = home.getByRole("combobox", { name: "App destacada" });
+  await expect(toggle).toBeChecked();
+  await expect(select).toBeDisabled();
+
+  await toggle.click();
+  await expect(select).toBeEnabled();
+  await expect(select).toHaveValue("reading");
+  await expect
+    .poll(() => featuredAppSettings(user.id))
+    .toMatchObject({
+      featureLastOpened: false,
+      featuredModuleId: "reading",
+    });
+
+  await page.reload();
+  await expect(
+    home.getByRole("switch", { name: "Destacar la última app que has abierto" }),
+  ).not.toBeChecked();
+});
+
+test("remembers the last app opened, on the profile", async ({ page }) => {
+  await expect.poll(() => featuredAppSettings(user.id)).toMatchObject({ lastOpenedModuleId: null });
+  await page.goto("/apps/reading");
+  await expect(page.getByRole("heading", { level: 1, name: "Lecturas" })).toBeVisible();
+  await expect
+    .poll(() => featuredAppSettings(user.id))
+    .toMatchObject({ lastOpenedModuleId: "reading" });
 });

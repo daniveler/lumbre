@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parsePreviewInterval, themeSchema } from "./settings-form";
+import { parseFeaturedApp, parsePreviewInterval, themeSchema } from "./settings-form";
 
 function form(value: string) {
   const data = new FormData();
@@ -31,5 +31,33 @@ describe("themeSchema", () => {
       expect(themeSchema.safeParse(theme).success).toBe(true);
     }
     expect(themeSchema.safeParse("amber").success).toBe(false);
+  });
+});
+
+describe("parseFeaturedApp", () => {
+  const installed = ["reading", "expenses"];
+
+  it("accepts the switch and an installed app, or no app", () => {
+    expect(
+      parseFeaturedApp(installed, { featureLastOpened: false, featuredModuleId: "expenses" }),
+    ).toEqual({
+      featureLastOpened: false,
+      featuredModuleId: "expenses",
+    });
+    expect(
+      parseFeaturedApp(installed, { featureLastOpened: true, featuredModuleId: null }),
+    ).toEqual({
+      featureLastOpened: true,
+      featuredModuleId: null,
+    });
+  });
+
+  it.each([
+    ["an app that is not installed", { featureLastOpened: true, featuredModuleId: "chess" }],
+    ["a switch that is not a boolean", { featureLastOpened: "yes", featuredModuleId: null }],
+    ["missing fields", { featuredModuleId: "reading" }],
+    ["not an object", "reading"],
+  ])("refuses %s", (_, input) => {
+    expect(parseFeaturedApp(installed, input)).toBeNull();
   });
 });

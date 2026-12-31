@@ -25,3 +25,29 @@ export function parsePreviewInterval(
   }
   return { ok: true, value: result.data };
 }
+
+const featuredAppSchema = z.object({
+  featureLastOpened: z.boolean(),
+  featuredModuleId: z.string().nullable(),
+});
+
+export type FeaturedAppChoice = z.infer<typeof featuredAppSchema>;
+
+/**
+ * Validates Settings → Inicio → app destacada (T-038). The selected app must be installed (`installedIds`, from
+ * the registry) or none. Returns `null` for anything else.
+ */
+export function parseFeaturedApp(
+  installedIds: readonly string[],
+  input: unknown,
+): FeaturedAppChoice | null {
+  const parsed = featuredAppSchema.safeParse(input);
+  if (!parsed.success) {
+    return null;
+  }
+  const { featuredModuleId } = parsed.data;
+  if (featuredModuleId !== null && !installedIds.includes(featuredModuleId)) {
+    return null;
+  }
+  return parsed.data;
+}

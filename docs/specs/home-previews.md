@@ -28,7 +28,15 @@ with a carousel of slides the app renders on the server.
   used.
 - Switch off, or no last app: the selected app. If none is selected or it is disabled, the first enabled app
   in the user's order (Settings → Apps).
-- Until T-038, the featured app is the first enabled app.
+- Built in T-038:
+  - `pickFeaturedId` (`core/home/featured.ts`) holds the rule above; `splitFeatured` falls back to the user's
+    order.
+  - The profile has `feature_last_opened` (default `true`), `featured_module_id` and `last_opened_module_id`.
+  - `requireEnabledModule`, the guard every module page already calls, records the app with `after()`: after
+    the response and only when it changed, so opening an app is never slower. A failure is only logged.
+  - The select shows the first enabled app while nothing is chosen, which is the app the home falls back to.
+    Each change is saved at once (no "Guardar") and undone with a message if saving fails.
+  - The save action lives in the registry, which knows the installed modules the choice is checked against.
 
 ## Slides and carousel (T-036)
 

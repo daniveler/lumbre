@@ -41,3 +41,21 @@ export async function setProfileLocale(userId: string, locale: "es" | "en") {
     (sql) => sql`update core.profiles set locale = ${locale} where user_id = ${userId}`,
   );
 }
+
+/** The home's featured-app columns of the user's profile (saving from the UI and `after` run in the background). */
+export async function featuredAppSettings(userId: string) {
+  const [row] = await withLocalDb(
+    (sql) => sql<
+      {
+        featureLastOpened: boolean;
+        featuredModuleId: string | null;
+        lastOpenedModuleId: string | null;
+      }[]
+    >`
+      select feature_last_opened as "featureLastOpened", featured_module_id as "featuredModuleId",
+             last_opened_module_id as "lastOpenedModuleId"
+      from core.profiles where user_id = ${userId}
+    `,
+  );
+  return row;
+}

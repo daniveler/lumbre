@@ -145,7 +145,7 @@
     },
     "home": {
       "title": "Inicio",
-      "description": "Las previsualizaciones de tus apps van pasando solas en la página de inicio.",
+      "description": "Qué app se muestra en grande y cada cuánto cambian sus diapositivas.",
       "interval": "Segundos entre diapositivas",
       "intervalHint": "Entre {min} y {max} segundos.",
       "save": "Guardar",
@@ -154,6 +154,14 @@
       "errors": {
         "outOfRange": "Escribe un número entero entre {min} y {max}.",
         "unexpected": "No se ha podido guardar. Inténtalo de nuevo."
+      },
+      "featured": {
+        "lastOpened": "Destacar la última app que has abierto",
+        "lastOpenedHint": "La app que abras se mostrará en grande al volver al inicio.",
+        "app": "App destacada",
+        "appHint": "Esta app se mostrará siempre en grande en el inicio.",
+        "appHintFallback": "Se usa cuando la opción anterior está desactivada, o si aún no has abierto ninguna app.",
+        "noApps": "Activa alguna app en la sección Apps para elegir cuál destacar."
       }
     },
     "apps": {

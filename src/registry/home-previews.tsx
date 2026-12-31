@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { getCurrentUser } from "@/core/auth/current-user";
-import { splitFeatured } from "@/core/home/featured";
+import { pickFeaturedId, splitFeatured } from "@/core/home/featured";
 import { loadSlides } from "@/core/home/load-slides";
 import { HomeGrid } from "@/core/home/ui/home-grid";
 import { NoApps } from "@/core/home/ui/no-apps";
@@ -20,9 +20,17 @@ import type { InstalledModule } from "./modules";
  * and the database, so render it behind <Suspense>. Each card waits for its own slides behind its own boundary.
  */
 export async function HomePreviews() {
-  const [modules, t] = await Promise.all([getEnabledModules(), getTranslations("home")]);
-  // The featured app becomes a setting with T-038; until then it is the first in the user's order.
-  const { featured, others } = splitFeatured(modules, null);
+  const [modules, user, t] = await Promise.all([
+    getEnabledModules(),
+    getCurrentUser(),
+    getTranslations("home"),
+  ]);
+  const settings = await getProfileSettings(user.id);
+  const featuredId = pickFeaturedId(
+    settings,
+    modules.map(({ id }) => id),
+  );
+  const { featured, others } = splitFeatured(modules, featuredId);
   if (!featured) {
     return <NoApps />;
   }
