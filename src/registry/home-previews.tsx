@@ -7,9 +7,10 @@ import { loadSlides } from "@/core/home/load-slides";
 import { HomeGrid } from "@/core/home/ui/home-grid";
 import { NoApps } from "@/core/home/ui/no-apps";
 import { PreviewCard, PreviewMessage, PreviewSlidesSkeleton } from "@/core/home/ui/preview-card";
-import { PreviewSlides } from "@/core/home/ui/preview-slides";
+import { PreviewCarousel } from "@/core/home/ui/preview-carousel";
 import { defaultLocale, isLocale } from "@/core/i18n/locale";
 import type { ModuleDefinition } from "@/core/modules/types";
+import { getProfileSettings } from "@/core/settings/profile";
 
 import { getEnabledModules } from "./enabled-modules";
 import type { InstalledModule } from "./modules";
@@ -70,13 +71,17 @@ async function ModuleSlides({ definition }: { definition: ModuleDefinition }) {
     getLocale(),
     getTranslations("home"),
   ]);
-  const result = await loadSlides(definition.id, definition.preview, {
-    userId: user.id,
-    locale: isLocale(locale) ? locale : defaultLocale,
-  });
+  const [result, { previewIntervalS }] = await Promise.all([
+    loadSlides(definition.id, definition.preview, {
+      userId: user.id,
+      locale: isLocale(locale) ? locale : defaultLocale,
+    }),
+    // Cached per request: one profile read for every card.
+    getProfileSettings(user.id),
+  ]);
   switch (result.status) {
     case "ready":
-      return <PreviewSlides slides={result.slides} />;
+      return <PreviewCarousel slides={result.slides} intervalS={previewIntervalS} />;
     case "empty":
       return <PreviewMessage>{t("empty")}</PreviewMessage>;
     case "error":

@@ -272,6 +272,14 @@
       "title": "No tienes ninguna app activada",
       "description": "Actívalas en Ajustes para ver aquí un resumen de cada una.",
       "action": "Elegir apps"
+    },
+    "carousel": {
+      "carousel": "carrusel",
+      "slide": "diapositiva",
+      "slideLabel": "{n} de {total}: {label}",
+      "goTo": "Ir a la diapositiva {n}: {label}",
+      "pause": "Pausar las diapositivas",
+      "play": "Reanudar las diapositivas"
     }
   }
 }

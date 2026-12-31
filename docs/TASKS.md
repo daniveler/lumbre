@@ -30,8 +30,6 @@ _All phase 2 tasks are done — see History (T-025 moved to the backlog)._
 
 Spec: `docs/specs/home-previews.md` (layout B with a featured app; mobile: featured + sideways row).
 
-- [ ] T-036 · `PreviewCarousel`: interval from the profile, pause on hover/focus, dots, sideways slide
-      animation, reduced motion
 - [ ] T-038 · Featured app setting: "Destacar la última app que has abierto" (on by default) + "App
       destacada" select; last opened app saved in the profile
 
@@ -79,6 +77,8 @@ Spec: `docs/specs/home-previews.md` (layout B with a featured app; mobile: featu
 
 ## History
 
+- [x] T-036 · `PreviewCarousel`: interval from the profile, pause on hover/focus and with a button, dots,
+      sideways slide animation, reduced motion · 2026-12-31 · #22
 - [x] T-037 · Empty state when no apps are enabled (link to Settings → Apps) · 2026-12-30 · #20
 - [x] T-035 · Home grid: featured app large + the others (desktop bento grid, sideways row on phones),
       server-side `getSlides` per card behind its own Suspense, "nothing to show" and error states per card ·
