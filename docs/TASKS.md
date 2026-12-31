@@ -34,7 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider (tests first)
 - [ ] T-043 · Add book: search by title/author/ISBN, manual entry, cover copied to Storage
 - [ ] T-044 · Library: list/grid with filters (status, author, genre, year)
 - [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
@@ -78,6 +77,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider, ISBN parsing, search
+      cache (tests first) · 2026-12-31 · #26
 - [x] T-041 · `reading` schema: books (per user), readings, quotes, search_cache, settings; ownership enforced
       by composite foreign keys; database invariants tested in E2E · 2026-12-31 · #25
 - [x] T-040 · Spec `docs/specs/reading.md` (decisions 1–7; mockups next) · 2026-12-31 · #24

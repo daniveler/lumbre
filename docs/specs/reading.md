@@ -115,6 +115,23 @@ same layout on desktop and mobile, adapted to the width:
 Providers (T-042, `BookProvider` port): Google Books first, Open Library if it fails or finds nothing; a
 `FakeBookProvider` for tests, E2E and the demo. Server-only. Results cached in `search_cache`.
 
+Built in T-042 (`src/modules/reading/integrations/`):
+
+- `parseBookQuery` reads the search box: an ISBN-10 or ISBN-13 (hyphens and spaces allowed, check digit
+  verified; ISBN-10 converted) or 2–200 characters of text.
+- `getBookProvider()` picks the chain: `READING_BOOK_PROVIDER=fake` → the fixed fake catalogue; otherwise Google
+  Books (only when `GOOGLE_BOOKS_API_KEY` is set) then Open Library, each behind the cache. Whether the demo uses
+  the fake or the real providers is decided with `DEMO_MODE` (T-061).
+- The fallback moves on when a provider fails or finds nothing; failures are logged without the query text. If
+  every provider fails the search fails, so the UI can say "try again" instead of "no results".
+- The cache keeps every answer for 7 days, empty ones included (repeated searches cost no quota), never a
+  failure; a cache that cannot be read or written never breaks a search. Keys are a hash of provider, query
+  (ignoring case and spacing) and language.
+- Provider data is validated (Zod) and cleaned: HTML removed from synopses, 0 pages read as unknown, HTTPS
+  covers, editions in the user's language first, repeated ISBNs dropped. Open Library lists every edition's
+  ISBN, so it picks one from the user's language market (84 for Spain; 0 and 1 for English). It sometimes
+  gives the original title or the author's name in its own script; step 2 lets the user correct them.
+
 ## Library (T-044)
 
 - Filters: status, author, genre, year read (from `ended_on`), acquisition. Text search on title and author.
