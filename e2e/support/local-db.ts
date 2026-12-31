@@ -3,7 +3,7 @@ import postgres from "postgres";
 import { localSupabase } from "./local-supabase";
 
 /** Runs queries against the local database only (`localSupabase` refuses anything else). */
-async function withLocalDb<T>(run: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+export async function withLocalDb<T>(run: (sql: postgres.Sql) => Promise<T>): Promise<T> {
   const sql = postgres(localSupabase.dbUrl, { max: 1 });
   try {
     return await run(sql);
