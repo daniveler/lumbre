@@ -10,6 +10,7 @@ import { BookLabel } from "../library/book-label";
 import { RatingStars } from "../library/rating-stars";
 import { useDayFormat } from "../library/use-day-format";
 import { BookMenu } from "./book-menu";
+import { ReadingActions } from "./reading-actions";
 
 const longDay = { day: "numeric", month: "long", year: "numeric" } as const;
 
@@ -58,6 +59,14 @@ export function BookHeader({ book, overview }: { book: BookPageData; overview: L
             </p>
           )}
           {overview.rating && <RatingStars rating={overview.rating} className="[&_svg]:size-4" />}
+          <div className="mt-2 flex flex-wrap gap-2">
+            <ReadingActions
+              bookId={book.id}
+              bookTitle={book.title}
+              hasOpenReading={book.readings.some((reading) => reading.endedOn === null)}
+              hasReadings={book.readings.length > 0}
+            />
+          </div>
         </div>
       </div>
     </header>

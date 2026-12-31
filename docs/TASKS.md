@@ -34,8 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted); change or
-      remove the cover from "Editar datos" (added on 2026-12-31)
 - [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
       the home shows real books early)
 - [ ] T-047 · "Abandonar" and "Sigo leyéndolo" actions on the book page (the derived "abandoned" status and its
@@ -75,6 +73,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-046 · Readings and re-reads: start, finish, read again, add an earlier reading, edit and delete readings,
+      stars and review (encrypted); change or remove the cover from "Editar datos" · 2026-12-31 · #30
 - [x] T-045 · Book page (F2): header with status and rating, section links, synopsis hidden by default, readings
       timeline, Markdown notes and quotes (encrypted), "Editar datos", delete the book · 2026-12-31 · #29
 - [x] T-044 · Library (B2): "Leyendo ahora", list/grid toggle, status facets, filters (search, acquisition,

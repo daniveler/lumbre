@@ -105,7 +105,29 @@
       "abandoned": "abandoned",
       "since": "Since {date}",
       "on": "On {date}",
-      "empty": "You have not started it yet."
+      "empty": "You have not started it yet.",
+      "start": "Start reading",
+      "finish": "Finish",
+      "reread": "Read again",
+      "addPast": "Add an earlier reading",
+      "edit": "Edit the reading",
+      "delete": "Delete the reading",
+      "deleteTitle": "Delete this reading?",
+      "deleteDescription": "Its dates, rating and review will be lost. This cannot be undone.",
+      "titles": {
+        "start": "Start reading",
+        "reread": "Read again",
+        "finish": "Finish the reading",
+        "past": "Add an earlier reading",
+        "editOpen": "Edit the reading",
+        "editEnded": "Edit the reading"
+      },
+      "startedOn": "Started on",
+      "endedOn": "Finished on",
+      "startedOnHint": "Leave it empty if you do not remember.",
+      "review": "Review",
+      "reviewHint": "Optional. Markdown works.",
+      "alreadyOpen": "This book already has a reading in progress. Reload the page."
     },
     "notes": {
       "title": "Notes",
@@ -163,7 +185,9 @@
       "invalid": "Check this value.",
       "tooLong": "It is too long.",
       "future": "The date cannot be in the future.",
-      "beforeStart": "It cannot be before the start date."
+      "beforeStart": "It cannot be before the start date.",
+      "coverType": "The cover must be a JPEG, PNG or WebP image.",
+      "coverSize": "The cover cannot be larger than 2 MB."
     }
   },
   "library": {

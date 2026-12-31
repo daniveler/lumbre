@@ -83,7 +83,8 @@ export function ReviewStep({
       <div className="flex flex-col gap-6 sm:flex-row">
         <div className="sm:w-44 sm:shrink-0">
           <CoverPicker
-            providerCover={candidate?.coverUrl ?? null}
+            initialCover={candidate?.coverUrl ?? null}
+            submitsUrl
             title={title}
             error={error("cover")}
           />

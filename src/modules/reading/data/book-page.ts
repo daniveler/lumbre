@@ -22,6 +22,8 @@ export type BookReading = {
   endedOn: string | null;
   outcome: ReadingOutcome | null;
   rating: number | null;
+  /** Decrypted Markdown, or null. */
+  review: string | null;
 };
 
 export type BookQuote = { id: string; text: string; page: number | null };
@@ -60,6 +62,7 @@ export async function getBookPageData(
         endedOn: readings.endedOn,
         outcome: readings.outcome,
         rating: readings.rating,
+        reviewEnc: readings.reviewEnc,
       })
       .from(readings)
       .where(and(eq(readings.userId, userId), eq(readings.bookId, bookId)))
@@ -96,7 +99,10 @@ export async function getBookPageData(
     language: book.language,
     lastActivityAt: book.lastActivityAt,
     notes: book.notesEnc === null ? null : decrypt(book.notesEnc),
-    readings: readingRows,
+    readings: readingRows.map(({ reviewEnc, ...reading }) => ({
+      ...reading,
+      review: reviewEnc === null ? null : decrypt(reviewEnc),
+    })),
     quotes: quoteRows.map(({ id, textEnc, page }) => ({ id, text: decrypt(textEnc), page })),
     abandonedAfterMonths,
   };
@@ -105,19 +111,37 @@ export async function getBookPageData(
 const ownBook = (userId: string, bookId: string) =>
   and(eq(books.userId, userId), eq(books.id, bookId));
 
-/** Saves "Editar datos". Any change to a book counts as activity (spec: `last_activity_at`). */
+export type CoverChange = { kind: "keep" } | { kind: "set"; path: string } | { kind: "remove" };
+
+/**
+ * Saves "Editar datos" and the cover change. Any change to a book counts as activity (spec: `last_activity_at`).
+ * Returns the cover it had before, to remove from Storage, or `null` if the book is not the user's.
+ */
 export async function updateBookDetails(
   userId: string,
   bookId: string,
   details: BookDetails,
-): Promise<boolean> {
-  if (!isUuid(bookId)) return false;
-  const updated = await getDb()
-    .update(books)
-    .set({ ...details, seriesConfirmed: details.seriesName !== null, lastActivityAt: sql`now()` })
-    .where(ownBook(userId, bookId))
-    .returning({ id: books.id });
-  return updated.length > 0;
+  cover: CoverChange = { kind: "keep" },
+): Promise<{ previousCover: string | null } | null> {
+  if (!isUuid(bookId)) return null;
+  return getDb().transaction(async (tx) => {
+    const [current] = await tx
+      .select({ coverPath: books.coverPath })
+      .from(books)
+      .where(ownBook(userId, bookId))
+      .for("update");
+    if (!current) return null;
+    await tx
+      .update(books)
+      .set({
+        ...details,
+        ...(cover.kind === "keep" ? {} : { coverPath: cover.kind === "set" ? cover.path : null }),
+        seriesConfirmed: details.seriesName !== null,
+        lastActivityAt: sql`now()`,
+      })
+      .where(ownBook(userId, bookId));
+    return { previousCover: current.coverPath };
+  });
 }
 
 /** Saves the notes, encrypted (null removes them). */

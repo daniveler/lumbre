@@ -7,16 +7,19 @@ import { COVER_MAX_BYTES, coverTypes } from "../../domain/covers";
 import { BookCover } from "../book-cover";
 
 /**
- * The cover of step 2: the provider's (submitted as `coverUrl`, copied on save), a file the user picks
- * (submitted as `cover`) or none (`removeCover`). Type and size are checked here for quick feedback and
- * again on the server, which also reads the type from the bytes.
+ * A book's cover in a form: the current one (in "Añadir libro", the provider's, submitted as `coverUrl` to be
+ * copied on save), a file the user picks (submitted as `cover`) or none (`removeCover`). Type and size are
+ * checked here for quick feedback and again on the server, which also reads the type from the bytes.
  */
 export function CoverPicker({
-  providerCover,
+  initialCover,
+  submitsUrl = false,
   title,
   error,
 }: {
-  providerCover: string | null;
+  initialCover: string | null;
+  /** Send `initialCover` as `coverUrl` (a provider's cover the server copies). */
+  submitsUrl?: boolean;
   title: string;
   error?: string;
 }) {
@@ -46,7 +49,7 @@ export function CoverPicker({
     setPreview(latestPreview.current);
   };
 
-  const shown = preview ?? (removed ? null : providerCover);
+  const shown = preview ?? (removed ? null : initialCover);
   const message = localError ?? error;
 
   const pick = (picked: File | undefined) => {
@@ -114,7 +117,7 @@ export function CoverPicker({
             {t("removeCover")}
           </button>
         )}
-        {providerCover && <input type="hidden" name="coverUrl" value={providerCover} />}
+        {submitsUrl && initialCover && <input type="hidden" name="coverUrl" value={initialCover} />}
         {removed && !preview && <input type="hidden" name="removeCover" value="1" />}
         {message ? (
           <p id={ids.error} className="text-sm text-destructive sm:text-center">

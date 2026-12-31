@@ -16,8 +16,8 @@ import { FormField } from "@/core/ui/form-field";
 
 import type { BookDetails, BookDetailsField } from "../../actions/book-forms";
 import { SYNOPSIS_MAX, TITLE_MAX } from "../../actions/form-fields";
-import { saveBookDetails } from "../../actions/book";
-import type { BookFormResult } from "../../actions/state";
+import { type BookDetailsResult, saveBookDetails } from "../../actions/book";
+import { CoverPicker } from "../add-book/cover-picker";
 import { acquisitions, priorities } from "../../db/constants";
 import { SelectField } from "../select-field";
 import { TextareaField } from "./textarea-field";
@@ -26,10 +26,13 @@ import { TextareaField } from "./textarea-field";
 export function DetailsSection({
   id,
   bookId,
+  cover,
   details,
 }: {
   id: string;
   bookId: string;
+  /** The cover's URL, if it has one. */
+  cover: string | null;
   details: BookDetails;
 }) {
   const t = useTranslations("reading.book.details");
@@ -77,13 +80,18 @@ export function DetailsSection({
         <SheetContent
           side="right"
           closeLabel={t("close")}
-          className="w-full overflow-y-auto sm:max-w-lg"
+          className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-lg"
         >
           <SheetHeader>
             <SheetTitle>{t("editTitle")}</SheetTitle>
             <SheetDescription className="sr-only">{details.title}</SheetDescription>
           </SheetHeader>
-          <DetailsForm bookId={bookId} details={details} onDone={() => setOpen(false)} />
+          <DetailsForm
+            bookId={bookId}
+            cover={cover}
+            details={details}
+            onDone={() => setOpen(false)}
+          />
         </SheetContent>
       </Sheet>
     </aside>
@@ -92,19 +100,21 @@ export function DetailsSection({
 
 function DetailsForm({
   bookId,
+  cover,
   details,
   onDone,
 }: {
   bookId: string;
+  cover: string | null;
   details: BookDetails;
   onDone: () => void;
 }) {
   const t = useTranslations("reading.book");
   const tForm = useTranslations("reading.add.form");
   const tReading = useTranslations("reading");
-  const [result, setResult] = useState<BookFormResult<BookDetailsField> | null>(null);
+  const [result, setResult] = useState<BookDetailsResult | null>(null);
   const [pending, startTransition] = useTransition();
-  const error = (field: BookDetailsField) => {
+  const error = (field: BookDetailsField | "cover") => {
     const code = result && !result.ok && "errors" in result ? result.errors[field] : undefined;
     return code ? t(`errors.${code}`) : undefined;
   };
@@ -124,6 +134,9 @@ function DetailsForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 px-4 pb-6">
+      <div className="sm:w-44">
+        <CoverPicker initialCover={cover} title={details.title} error={error("cover")} />
+      </div>
       <FormField
         name="title"
         label={tForm("title")}

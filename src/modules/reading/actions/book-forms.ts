@@ -3,8 +3,10 @@ import { acquisitions, priorities } from "../db/constants";
 import { toIsbn13 } from "../integrations/query";
 import {
   authorsOf,
+  collector,
   FieldError,
   type FieldErrorCode,
+  type Parsed,
   GENRES_MAX,
   longText,
   oneOf,
@@ -17,26 +19,6 @@ import {
   uniqueList,
   wholeNumber,
 } from "./form-fields";
-
-type Parsed<Value, Field extends string> =
-  { ok: true; value: Value } | { ok: false; errors: Partial<Record<Field, FieldErrorCode>> };
-
-/** Runs field readers, collecting each field's first error. */
-function collector<Field extends string>() {
-  const errors: Partial<Record<Field, FieldErrorCode>> = {};
-  const field = <T>(name: Field, read: () => T): T | undefined => {
-    try {
-      return read();
-    } catch (error) {
-      if (error instanceof FieldError) {
-        errors[name] ??= error.code;
-        return undefined;
-      }
-      throw error;
-    }
-  };
-  return { errors, field, failed: () => Object.keys(errors).length > 0 };
-}
 
 export type BookDetails = {
   title: string;

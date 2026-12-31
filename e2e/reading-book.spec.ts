@@ -192,3 +192,105 @@ test("another user's book, or a made-up id, is not found", async ({ page }) => {
     await deleteTestUser(other);
   }
 });
+
+test("starts, finishes and reads a book again", async ({ page }) => {
+  const [newBook] = await seedBooks(user.id, [{ title: "Pedro Páramo", authors: ["Juan Rulfo"] }]);
+  await page.goto(`/apps/reading/books/${newBook}`);
+  const today = new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+  }).format(new Date());
+
+  await page.getByRole("button", { name: "Empezar a leer" }).click();
+  await page
+    .getByRole("dialog", { name: "Empezar a leer" })
+    .getByRole("button", { name: "Guardar" })
+    .click();
+  await expect(page.getByText(`Leyendo · desde el ${today}`)).toBeVisible();
+
+  await page.getByRole("button", { name: "Terminar", exact: true }).click();
+  const finish = page.getByRole("dialog", { name: "Terminar la lectura" });
+  await finish.locator("label", { hasText: "5 estrellas" }).click();
+  await finish.getByLabel("Reseña").fill("Breve y **enorme**.");
+  await finish.getByRole("button", { name: "Guardar" }).click();
+  await expect(finish).toBeHidden();
+  await expect(page.getByText(`Terminado el ${today}`)).toBeVisible();
+  const readings = section(page, "Lecturas").getByRole("listitem");
+  await expect(readings).toHaveText([/Primera lectura · 1 día.*Breve y enorme\./]);
+  await expect(readings.locator("strong", { hasText: "enorme" })).toBeVisible();
+  const [stored] = await withLocalDb(
+    (sql) =>
+      sql<
+        { review_enc: string }[]
+      >`select review_enc from reading.readings where book_id = ${newBook!}`,
+  );
+  expect(stored!.review_enc).not.toContain("enorme");
+
+  await page.getByRole("button", { name: "Volver a leer" }).click();
+  await page
+    .getByRole("dialog", { name: "Volver a leer" })
+    .getByRole("button", { name: "Guardar" })
+    .click();
+  await expect(readings.first()).toHaveText(/Segunda lectura · en curso/);
+  await expect(page.getByRole("button", { name: "Terminar", exact: true })).toBeVisible();
+});
+
+test("adds an earlier reading, edits one and deletes one", async ({ page }) => {
+  await openBook(page);
+  await page.getByRole("button", { name: "Añadir una lectura anterior" }).click();
+  const past = page.getByRole("dialog", { name: "Añadir una lectura anterior" });
+  await past.getByLabel("Empezado el").fill("2010-05-20");
+  await past.getByLabel("Terminado el").fill("2010-05-01");
+  await past.getByRole("button", { name: "Guardar" }).click();
+  await expect(past.getByText("No puede ser anterior a la fecha de inicio.")).toBeVisible();
+  await past.getByLabel("Terminado el").fill("2010-05-30");
+  await past.getByRole("button", { name: "Guardar" }).click();
+  await expect(past).toBeHidden();
+
+  const readings = section(page, "Lecturas").getByRole("listitem");
+  await expect(readings).toHaveText([
+    /Tercera lectura · en curso/,
+    /Segunda lectura · 6 días/,
+    /Primera lectura · 11 días/,
+  ]);
+
+  await readings.nth(1).getByRole("button", { name: "Editar la lectura" }).click();
+  const edit = page.getByRole("dialog", { name: "Editar la lectura" });
+  await edit.locator("label", { hasText: "2 estrellas" }).click();
+  await edit.getByRole("button", { name: "Guardar" }).click();
+  await expect(readings.nth(1).getByRole("img", { name: "2 de 5 estrellas" })).toBeVisible();
+
+  await readings.nth(2).getByRole("button", { name: "Borrar la lectura" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar" }).click();
+  await expect(readings).toHaveCount(2);
+});
+
+test("changes and removes the cover from the details panel", async ({ page }) => {
+  const PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  await openBook(page);
+  const cover = page.getByRole("main").locator("header img");
+  await expect(cover).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Editar datos" }).click();
+  const panel = page.getByRole("dialog", { name: "Editar datos del libro" });
+  await panel
+    .getByLabel("Añadir portada")
+    .setInputFiles({ name: "c.png", mimeType: "image/png", buffer: PNG });
+  await panel.getByRole("button", { name: "Guardar" }).click();
+  await expect(panel).toBeHidden();
+  await expect(cover).toHaveJSProperty("naturalWidth", 1);
+  const firstUrl = await cover.getAttribute("src");
+
+  await page.getByRole("button", { name: "Editar datos" }).click();
+  await panel.getByRole("button", { name: "Quitar portada" }).click();
+  await panel.getByRole("button", { name: "Guardar" }).click();
+  await expect(panel).toBeHidden();
+  await expect(cover).toHaveCount(0);
+  // The old file is gone from Storage too.
+  expect((await page.request.get(firstUrl!)).status()).toBe(404);
+});

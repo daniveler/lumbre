@@ -22,8 +22,8 @@ export type AddBookState = {
 export const initialAddBookState: AddBookState = { errors: {}, similar: null, failed: false };
 
 /** What the book page's forms (T-045) get back: saved, or the code to show under each field. */
-export type BookFormResult<Field extends string> =
+export type BookFormResult<Field extends string, Code extends string = FieldErrorCode> =
   | { ok: true }
-  | { ok: false; errors: Partial<Record<Field, FieldErrorCode>> }
+  | { ok: false; errors: Partial<Record<Field, Code>> }
   /** The book (or quote) is gone, e.g. deleted in another tab, or saving failed: reload and try again. */
   | { ok: false; failed: true };
