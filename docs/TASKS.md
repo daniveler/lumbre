@@ -34,8 +34,8 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-043 · Add book: search by title/author/ISBN, manual entry, cover copied to Storage
-- [ ] T-044 · Library: list/grid with filters (status, author, genre, year)
+- [ ] T-044 · Library: list/grid with filters (status, author, genre, year); "Añadir libro" also as a dialog
+      over the library (intercepted `/apps/reading/add`)
 - [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
 - [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted)
 - [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
@@ -77,6 +77,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-043 · Add book (A2): search by title/author/ISBN, manual entry, first reading, duplicates, cover copied
+      to Storage · 2026-12-31 · #27
 - [x] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider, ISBN parsing, search
       cache (tests first) · 2026-12-31 · #26
 - [x] T-041 · `reading` schema: books (per user), readings, quotes, search_cache, settings; ownership enforced

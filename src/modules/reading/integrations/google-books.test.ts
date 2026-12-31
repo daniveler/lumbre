@@ -79,7 +79,7 @@ describe("GoogleBooksProvider", () => {
         genres: ["Fiction", "Science Fiction"],
         synopsis: "La humanidad sabe que una flota…\n\nLlegará.\nPronto.",
         coverUrl:
-          "https://books.google.com/books/content?id=vol-1&printsec=frontcover&img=1&zoom=1",
+          "https://books.google.com/books/content?id=vol-1&printsec=frontcover&img=1&zoom=1&fife=w300-h450",
       },
     ]);
   });
