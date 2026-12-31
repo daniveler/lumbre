@@ -34,7 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
 - [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted)
 - [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
       the home shows real books early)
@@ -75,6 +74,8 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-045 · Book page (F2): header with status and rating, section links, synopsis hidden by default, readings
+      timeline, Markdown notes and quotes (encrypted), "Editar datos", delete the book · 2026-12-31 · #29
 - [x] T-044 · Library (B2): "Leyendo ahora", list/grid toggle, status facets, filters (search, acquisition,
       genre, author, year read) and sort in the URL, derived status (tests first), "Añadir libro" as a dialog
       over the library · 2026-12-31 · #28

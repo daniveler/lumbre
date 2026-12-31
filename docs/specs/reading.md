@@ -197,6 +197,34 @@ Built in T-044:
 - **Citas**: list with page; add, edit, delete.
 - Delete the book (with confirmation; removes its readings, quotes and cover).
 
+Built in T-045:
+
+- `/apps/reading/books/<id>`: another user's book, or an id that is not a UUID, is a 404.
+- Header card: back link, cover, status badge ("Leyendo · desde el 2 de diciembre de 2026", "Terminado el …",
+  "Abandonado", or the pending book's priority / "Lo quiero"), title, subtitle, authors · year · pages · first
+  genre, series, stars of the last finished reading; "Más acciones" (⋯) → "Eliminar libro".
+- Section links (Lecturas · Notas · Citas · N · Datos), sticky under the top bar. "Datos" is a side column on
+  wide screens and the last section on narrow ones.
+- Synopsis in a closed `<details>`; not shown at all when the book has none.
+- Lecturas: read-only timeline, newest first ("Segunda lectura · en curso", "Primera lectura · 6 días", stars,
+  "3–8 de marzo de 2019"). Days count both ends. An open reading past the abandoned threshold says "sin
+  actividad desde el …". The buttons and the review come with T-046/T-047.
+- Notas: one Markdown text per book, "Escribir / Vista previa" while editing. Rendered with `react-markdown` +
+  GFM (task lists, tables): raw HTML is never rendered, `javascript:` links are dropped, links open in a new
+  tab with `noopener`, and images load only from the app's own paths (a third-party image would tell its
+  server who reads the notes and when). Headings in the notes start at h3.
+- Citas: text (line breaks kept, up to 5,000 characters) and optional page; sorted by page, then as added. Add,
+  edit in place, delete with confirmation.
+- Datos: acquisition, priority, series, pages, year, publisher, genres, ISBN. "Editar datos" opens a side panel
+  with those and the title, subtitle, authors and synopsis; the same validation as "Añadir libro". Naming a
+  series there confirms it (`series_confirmed`).
+- Notes and quote texts are encrypted with `core/crypto` before they are stored; the page decrypts only when
+  there is something to decrypt.
+- Every change (details, notes, quotes) moves `last_activity_at` to now.
+- Deleting the book removes its readings and quotes (foreign keys cascade) and its cover from Storage, then
+  goes back to the library.
+- Cover changes are not in this slice.
+
 ## Series (T-048)
 
 `detectSeries(title)` suggests a series name and number from the title: "Blackwater II. El Dique", "La Lluvia.

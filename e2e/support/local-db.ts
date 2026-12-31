@@ -64,6 +64,7 @@ export type SeedBook = {
   title: string;
   authors: string[];
   genres?: string[];
+  synopsis?: string;
   acquisition?: "bought" | "borrowed" | "library" | "wanted";
   priority?: "high" | "medium" | "low";
   seriesName?: string;
@@ -83,9 +84,9 @@ export async function seedBooks(userId: string, books: SeedBook[]): Promise<stri
     const ids: string[] = [];
     for (const book of books) {
       const [row] = await sql<{ id: string }[]>`
-        insert into reading.books (user_id, title, authors, genres, source, acquisition, priority,
+        insert into reading.books (user_id, title, authors, genres, synopsis, source, acquisition, priority,
                                    series_name, series_number, series_confirmed, last_activity_at)
-        values (${userId}, ${book.title}, ${book.authors}, ${book.genres ?? []}, 'manual',
+        values (${userId}, ${book.title}, ${book.authors}, ${book.genres ?? []}, ${book.synopsis ?? null}, 'manual',
                 ${book.acquisition ?? "bought"}, ${book.priority ?? "medium"}, ${book.seriesName ?? null},
                 ${book.seriesNumber ?? null}, ${book.seriesName !== undefined},
                 ${book.lastActivityAt ?? new Date().toISOString()})

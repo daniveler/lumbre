@@ -83,18 +83,3 @@ export function isUniqueViolation(error: unknown): boolean {
   }
   return false;
 }
-
-export type BookSummary = BookRef & { coverPath: string | null; publishedYear: number | null };
-
-/** The user's book, or `null` if it does not exist or is someone else's. */
-export async function getBookSummary(userId: string, bookId: string): Promise<BookSummary | null> {
-  if (!/^[0-9a-f-]{36}$/i.test(bookId)) {
-    return null;
-  }
-  const [row] = await getDb()
-    .select({ ...ref, coverPath: books.coverPath, publishedYear: books.publishedYear })
-    .from(books)
-    .where(and(eq(books.userId, userId), eq(books.id, bookId)))
-    .limit(1);
-  return row ?? null;
-}

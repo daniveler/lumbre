@@ -82,10 +82,89 @@
   "book": {
     "added": "Libro añadido a tu biblioteca.",
     "duplicate": "Este libro ya estaba en tu biblioteca.",
-    "by": "de {authors}",
-    "comingSoon": "La ficha completa del libro llegará pronto.",
-    "backToLibrary": "Volver a la biblioteca",
-    "addAnother": "Añadir otro libro"
+    "backToLibrary": "Biblioteca",
+    "series": "{name} · {number}",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "status": {
+      "reading": "Leyendo",
+      "readingSince": "Leyendo · desde el {date}",
+      "finished": "Terminado",
+      "finishedOn": "Terminado el {date}",
+      "abandoned": "Abandonado"
+    },
+    "moreActions": "Más acciones",
+    "sections": "Secciones de la ficha",
+    "synopsis": "Sinopsis",
+    "synopsisHidden": "· oculta para evitar destripes",
+    "readings": {
+      "title": "Lecturas",
+      "ordinal": "{n, select, 1 {Primera lectura} 2 {Segunda lectura} 3 {Tercera lectura} 4 {Cuarta lectura} 5 {Quinta lectura} other {Lectura {n}}}",
+      "ongoing": "en curso",
+      "stale": "sin actividad desde el {date}",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "abandoned": "abandonada",
+      "since": "Desde el {date}",
+      "on": "El {date}",
+      "empty": "Aún no lo has empezado."
+    },
+    "notes": {
+      "title": "Notas",
+      "edit": "Editar",
+      "add": "Añadir notas",
+      "write": "Escribir",
+      "preview": "Vista previa",
+      "label": "Notas en Markdown",
+      "hint": "Markdown: # títulos, **negrita**, - listas, > citas.",
+      "previewEmpty": "Nada que mostrar todavía.",
+      "empty": "Aún no hay notas.",
+      "image": "Imagen: {alt}",
+      "mode": "Modo de edición"
+    },
+    "quotes": {
+      "title": "Citas",
+      "nav": "{count, plural, =0 {Citas} other {Citas · #}}",
+      "add": "Añadir cita",
+      "text": "Cita",
+      "page": "Página",
+      "pageOf": "Página {page}",
+      "edit": "Editar la cita",
+      "delete": "Borrar la cita",
+      "deleteTitle": "¿Borrar esta cita?",
+      "deleteDescription": "No se puede deshacer.",
+      "empty": "Aún no has guardado ninguna cita."
+    },
+    "details": {
+      "title": "Datos",
+      "edit": "Editar datos",
+      "editTitle": "Editar datos del libro",
+      "close": "Cerrar",
+      "subtitle": "Subtítulo",
+      "publisher": "Editorial",
+      "isbn": "ISBN",
+      "genres": "Géneros",
+      "genresHint": "Separados por comas.",
+      "synopsis": "Sinopsis",
+      "none": "—",
+      "noSeries": "Ninguna"
+    },
+    "delete": {
+      "action": "Eliminar libro",
+      "title": "¿Eliminar «{title}»?",
+      "description": "Se borrarán también sus lecturas, notas, citas y portada. No se puede deshacer.",
+      "confirm": "Eliminar",
+      "deleting": "Eliminando…"
+    },
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "failed": "No se ha podido guardar. Recarga la página e inténtalo de nuevo.",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "invalid": "Revisa este valor.",
+      "tooLong": "Es demasiado largo.",
+      "future": "La fecha no puede ser futura.",
+      "beforeStart": "No puede ser anterior a la fecha de inicio."
+    }
   },
   "library": {
     "title": "Lecturas",

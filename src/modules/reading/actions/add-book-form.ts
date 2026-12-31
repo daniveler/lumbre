@@ -8,8 +8,24 @@ import {
   RATING_MAX,
   RATING_MIN,
 } from "../db/constants";
-import { isIsoDate } from "../domain/dates";
 import { toIsbn13 } from "../integrations/query";
+import {
+  authorsOf,
+  date,
+  FieldError,
+  type FieldErrorCode,
+  GENRES_MAX,
+  oneOf,
+  PAGES_MAX,
+  seriesNumberOf,
+  SYNOPSIS_MAX,
+  text,
+  TEXT_MAX,
+  TITLE_MAX,
+  uniqueList,
+  longText,
+  wholeNumber,
+} from "./form-fields";
 
 /** What the user chose in "Estado" (step 2 of "Añadir libro"). */
 export const addBookStatuses = ["pending", "reading", "read"] as const;
@@ -69,123 +85,11 @@ export type AddBookField =
   /** Hidden fields that only a tampered form gets wrong. */
   | "form";
 
-export type AddBookError =
-  "required" | "invalid" | "tooLong" | "future" | "beforeStart" | "coverType" | "coverSize";
+export type AddBookError = FieldErrorCode | "coverType" | "coverSize";
 
 export type AddBookErrors = Partial<Record<AddBookField, AddBookError>>;
 
-export const TITLE_MAX = 300;
-const TEXT_MAX = 200;
-const SYNOPSIS_MAX = 20_000;
-const GENRES_MAX = 20;
-const PAGES_MAX = 50_000;
-
-class FieldError extends Error {
-  constructor(readonly code: AddBookError) {
-    super(code);
-  }
-}
-
-/** Trimmed text with spaces collapsed, or `null` when empty. */
-function text(data: FormData, name: string, max = TEXT_MAX): string | null {
-  const value = data.get(name);
-  if (typeof value !== "string") {
-    return null;
-  }
-  const tidy = value.replace(/\s+/g, " ").trim();
-  if (tidy.length > max) {
-    throw new FieldError("tooLong");
-  }
-  return tidy || null;
-}
-
-/** Like `text` but keeps line breaks (synopsis). */
-function longText(data: FormData, name: string, max: number): string | null {
-  const value = data.get(name);
-  if (typeof value !== "string" || !value.trim()) {
-    return null;
-  }
-  if (value.length > max) {
-    throw new FieldError("tooLong");
-  }
-  return value.trim();
-}
-
-function wholeNumber(data: FormData, name: string, min: number, max: number): number | null {
-  const value = text(data, name);
-  if (value === null) {
-    return null;
-  }
-  const number = Number(value);
-  if (!/^\d+$/.test(value) || number < min || number > max) {
-    throw new FieldError("invalid");
-  }
-  return number;
-}
-
-function oneOf<T extends string>(
-  data: FormData,
-  name: string,
-  values: readonly T[],
-  fallback: T,
-): T {
-  const value = text(data, name) ?? fallback;
-  if (!values.includes(value as T)) {
-    throw new FieldError("invalid");
-  }
-  return value as T;
-}
-
-function date(data: FormData, name: string, today: string): string | null {
-  const value = text(data, name);
-  if (value === null) {
-    return null;
-  }
-  if (!isIsoDate(value)) {
-    throw new FieldError("invalid");
-  }
-  if (value > today) {
-    throw new FieldError("future");
-  }
-  return value;
-}
-
-function uniqueList(values: (string | null)[]): string[] {
-  const seen = new Set<string>();
-  return values.filter((value): value is string => {
-    const key = value?.toLowerCase();
-    if (!key || seen.has(key)) {
-      return false;
-    }
-    seen.add(key);
-    return true;
-  });
-}
-
-function authorsOf(data: FormData): string[] {
-  const raw = data.get("authors");
-  const parts = typeof raw === "string" ? raw.split(",") : [];
-  const authors = uniqueList(parts.map((part) => part.replace(/\s+/g, " ").trim() || null));
-  if (authors.some((author) => author.length > TEXT_MAX)) {
-    throw new FieldError("tooLong");
-  }
-  if (authors.length === 0) {
-    throw new FieldError("required");
-  }
-  return authors;
-}
-
-/** "2", "2.5" or "2,5" → "2.5"; at most one decimal, like `numeric(5,1)`. */
-function seriesNumberOf(data: FormData): string | null {
-  const value = text(data, "seriesNumber")?.replace(",", ".");
-  if (!value) {
-    return null;
-  }
-  if (!/^\d{1,4}(\.\d)?$/.test(value) || Number(value) <= 0) {
-    throw new FieldError("invalid");
-  }
-  return String(Number(value));
-}
+export { TITLE_MAX } from "./form-fields";
 
 function coverUrlOf(data: FormData): string | null {
   const value = text(data, "coverUrl", 2000);
