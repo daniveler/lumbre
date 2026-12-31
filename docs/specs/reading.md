@@ -1,7 +1,7 @@
 # Spec: Reading app (phase 4)
 
-Status: agreed with Daniel on 2026-12-31 (T-040). The visual design of the Library, Book page and Add book
-screens is chosen from mockups (desktop and mobile) before T-043 and recorded here. Tasks T-041 to T-054.
+Status: agreed with Daniel on 2026-12-31 (T-040), including the visual design of the Library, Book page and Add
+book screens, chosen from mockups (desktop and mobile; see "Visual design"). Tasks T-041 to T-054.
 
 ## Goal
 
@@ -84,6 +84,24 @@ users: it holds public catalogue data only, never user data.
 - "Sigo leyéndolo" (shown on an automatically abandoned book) only updates `last_activity_at`.
 - Pure functions in `domain/status.ts`, tests first (T-047).
 
+## Visual design (chosen 2026-12-31)
+
+From the mockups in the design canvas "Lumbre — Lecturas: pantallas" (Claude artifact, private to Daniel). The
+same layout on desktop and mobile, adapted to the width:
+
+- **Library: B2, with a list / grid toggle.** "Leyendo ahora" cards on top; filters in a side column on desktop
+  (status with counts, search, acquisition, genre, author, year read) and a status select plus a "Filtros" sheet
+  on mobile; the books below as a **list** (cover thumbnail, title, author and series, status or priority,
+  rating, date finished) or as a **grid** of covers (title, author, rating or status). The toggle sits next to
+  the sort select and is remembered on the device.
+- **Book page: F2.** A full-width header band with the cover, status, title, author, year, pages and the reading
+  actions ("Terminar", "Abandonar", more); section links (Lecturas, Notas, Citas, Datos); the synopsis collapsed
+  ("oculta para evitar destripes"); readings as a timeline; notes; quotes as cards; a "Datos" panel beside the
+  sections on desktop and below them on mobile.
+- **Add book: A2, two steps.** A dialog over the library on desktop and a full screen on mobile. Step 1: search
+  and pick from cover results, or "Añadir a mano". Step 2: review and complete (cover, title, author, series,
+  acquisition, priority, "Lo estoy leyendo" / "Ya lo he leído"), then "Añadir a mi biblioteca".
+
 ## Add a book (T-043)
 
 1. One search box (title, author or ISBN; an ISBN is detected and searched as such). Results show cover, title,
@@ -101,7 +119,7 @@ Providers (T-042, `BookProvider` port): Google Books first, Open Library if it f
 
 - Filters: status, author, genre, year read (from `ended_on`), acquisition. Text search on title and author.
 - Sort: recent activity (default), title, author, rating, date finished.
-- Grid of covers or list; the choice is remembered on the device.
+- List or grid of covers (toggle), remembered on the device.
 - Empty state with a link to "Añadir libro".
 - Notes, quotes and reviews are encrypted, so the text search does not look inside them.
 
@@ -191,4 +209,5 @@ production environments need `APP_ENCRYPTION_KEY` (different keys); Daniel sets 
 4. Priority: high, medium, low.
 5. Notes in Markdown with a preview; no images in v0.
 6. Rating: 1–5 whole stars.
-7. Mockups for Library, Book page and Add book, on desktop and mobile, before building them.
+7. Mockups for Library, Book page and Add book, on desktop and mobile, before building them. Chosen: Library
+   B2 with a list / grid toggle, Book page F2, Add book A2.
