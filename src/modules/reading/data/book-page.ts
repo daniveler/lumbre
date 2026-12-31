@@ -32,6 +32,7 @@ export type BookPageData = BookDetails & {
   id: string;
   coverPath: string | null;
   language: string | null;
+  createdAt: Date;
   lastActivityAt: Date;
   /** Decrypted Markdown, or null. */
   notes: string | null;
@@ -97,6 +98,7 @@ export async function getBookPageData(
     synopsis: book.synopsis,
     coverPath: book.coverPath,
     language: book.language,
+    createdAt: book.createdAt,
     lastActivityAt: book.lastActivityAt,
     notes: book.notesEnc === null ? null : decrypt(book.notesEnc),
     readings: readingRows.map(({ reviewEnc, ...reading }) => ({

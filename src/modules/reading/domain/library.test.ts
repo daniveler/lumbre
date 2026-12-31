@@ -28,6 +28,7 @@ function book(fields: Partial<LibraryBook> & Pick<LibraryBook, "id" | "title">):
     finishedOn: null,
     startedOn: null,
     yearsRead: [],
+    addedAt: "2026-01-01T00:00:00.000Z",
     lastActivityAt: "2026-01-01T00:00:00.000Z",
     ...fields,
   };
@@ -101,6 +102,7 @@ describe("toLibraryBook", () => {
     acquisition: "bought" as const,
     priority: "low" as const,
     genres: ["Terror"],
+    createdAt: new Date("2025-06-01T09:30:00Z"),
     lastActivityAt: new Date("2026-12-01T00:00:00Z"),
   };
   const now = new Date("2026-12-31T00:00:00Z");
@@ -116,6 +118,7 @@ describe("toLibraryBook", () => {
       { now, abandonedAfterMonths: 6 },
     );
     expect(result).toMatchObject({
+      addedAt: "2025-06-01T09:30:00.000Z",
       status: "abandoned",
       rating: 3,
       finishedOn: "2025-08-14",
