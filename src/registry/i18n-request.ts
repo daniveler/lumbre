@@ -1,4 +1,5 @@
 import { cookies, headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import { getRequestConfig } from "next-intl/server";
 
 import { getSessionUser } from "@/core/auth/current-user";
@@ -40,6 +41,8 @@ async function profileLocale(): Promise<Locale | null> {
     const user = await getSessionUser();
     return user ? (await getProfileSettings(user.id)).locale : null;
   } catch (cause) {
+    // Next.js interrupts prerenders by rejecting request-time work (`io()`): let its signals through.
+    unstable_rethrow(cause);
     console.error("Could not read the profile language; using the cookie", cause);
     return null;
   }
