@@ -27,9 +27,9 @@ test.afterEach(async () => {
   await deleteTestUser(user);
 });
 
+/** Opened by its URL it is a page; from the library it is a dialog (reading-library.spec.ts). */
 async function openAddBook(page: Page) {
-  await page.goto("/apps/reading");
-  await page.getByRole("link", { name: "Añadir libro" }).click();
+  await page.goto("/apps/reading/add");
   await expect(page.getByRole("heading", { level: 1, name: "Añadir libro" })).toBeVisible();
 }
 

@@ -82,7 +82,8 @@ users: it holds public catalogue data only, never user data.
 - "Abandonar" ends the open reading by hand with outcome `abandoned`; it counts as abandoned, not as read, in
   the statistics.
 - "Sigo leyéndolo" (shown on an automatically abandoned book) only updates `last_activity_at`.
-- Pure functions in `domain/status.ts`, tests first (T-047).
+- Pure functions in `domain/status.ts`, tests first (built in T-044, which needs the status; T-047 adds the
+  "Abandonar" and "Sigo leyéndolo" actions).
 
 ## Visual design (chosen 2026-12-31)
 
@@ -161,6 +162,28 @@ Built in T-043:
 - Sort: recent activity (default), title, author, rating, date finished.
 - List or grid of covers (toggle), remembered on the device.
 - Empty state with a link to "Añadir libro".
+
+Built in T-044:
+
+- The whole library is loaded at once (with each book's readings and the abandoned threshold) and filtered and
+  sorted in the browser: instant, and a personal library is a few hundred books at most. Pure functions in
+  `domain/library.ts`; the status rules in `domain/status.ts` (the threshold is read from `reading.settings`,
+  default 6 months, until T-054 lets the user change it).
+- "Leyendo ahora": a card per book being read (start date), newest activity first; a sideways row on mobile.
+  Under **Todos** the list leaves those books out (they are above); the **Leyendo** facet lists them.
+- Status facets count with the other filters applied. Search matches every word in the title or authors,
+  ignoring case and accents. "Año leído" matches any finished reading's year. "Quitar filtros" keeps the sort.
+- Filters and sort live in the URL (`?status=finished&acq=library&sort=rating`), replaced as they change, so a
+  filtered view can be bookmarked and survives a reload. The list/grid choice is a cookie
+  (`lumbre-reading-view`), so the server renders the right view with no flash.
+- List: cover thumbnail, title, authors and series, status (pending books show their priority, or "Lo quiero"),
+  rating and date of the last finished reading; on mobile the rating and date go under the author. Grid: covers
+  with title, author and rating or status.
+- "Añadir libro" from the library opens as a dialog over it (intercepted `/apps/reading/add` in the `@modal`
+  slot); opened by URL or reloaded it is a page. Escape, the close button or a click beside it go back. Saving
+  refreshes the library.
+- The header has the title and "Añadir libro"; the section tabs and the settings gear join it with their pages
+  (T-049, T-051, T-054).
 - Notes, quotes and reviews are encrypted, so the text search does not look inside them.
 
 ## Book page (T-045, T-046)

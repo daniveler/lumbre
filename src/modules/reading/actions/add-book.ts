@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 
 import { getLocale } from "next-intl/server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/core/auth/current-user";
@@ -23,6 +24,7 @@ import { type AddBookErrors, parseAddBookForm } from "./add-book-form";
 import type { AddBookState, SearchBooksResult } from "./state";
 
 const MAX_RESULTS = 12;
+const LIBRARY_PATH = "/apps/reading";
 
 const bookPath = (id: string, notice: "added" | "duplicate") =>
   `/apps/reading/books/${id}?notice=${notice}`;
@@ -131,5 +133,7 @@ export async function addBook(_previous: AddBookState, data: FormData): Promise<
     }
     redirect(bookPath(winner.id, "duplicate"));
   }
+  // The library (possibly open behind the dialog) shows the new book on the way back.
+  revalidatePath(LIBRARY_PATH);
   redirect(bookPath(id, "added"));
 }

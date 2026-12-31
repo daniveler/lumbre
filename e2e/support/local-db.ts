@@ -59,3 +59,47 @@ export async function featuredAppSettings(userId: string) {
   );
   return row;
 }
+
+export type SeedBook = {
+  title: string;
+  authors: string[];
+  genres?: string[];
+  acquisition?: "bought" | "borrowed" | "library" | "wanted";
+  priority?: "high" | "medium" | "low";
+  seriesName?: string;
+  seriesNumber?: number;
+  lastActivityAt?: string;
+  readings?: {
+    startedOn?: string;
+    endedOn?: string;
+    outcome?: "finished" | "abandoned";
+    rating?: number;
+  }[];
+};
+
+/** Puts books (and their readings) straight into the user's library, as "Añadir libro" would. */
+export async function seedBooks(userId: string, books: SeedBook[]): Promise<string[]> {
+  return withLocalDb(async (sql) => {
+    const ids: string[] = [];
+    for (const book of books) {
+      const [row] = await sql<{ id: string }[]>`
+        insert into reading.books (user_id, title, authors, genres, source, acquisition, priority,
+                                   series_name, series_number, series_confirmed, last_activity_at)
+        values (${userId}, ${book.title}, ${book.authors}, ${book.genres ?? []}, 'manual',
+                ${book.acquisition ?? "bought"}, ${book.priority ?? "medium"}, ${book.seriesName ?? null},
+                ${book.seriesNumber ?? null}, ${book.seriesName !== undefined},
+                ${book.lastActivityAt ?? new Date().toISOString()})
+        returning id
+      `;
+      for (const reading of book.readings ?? []) {
+        await sql`
+          insert into reading.readings (user_id, book_id, started_on, ended_on, outcome, rating)
+          values (${userId}, ${row!.id}, ${reading.startedOn ?? null}, ${reading.endedOn ?? null},
+                  ${reading.outcome ?? null}, ${reading.rating ?? null})
+        `;
+      }
+      ids.push(row!.id);
+    }
+    return ids;
+  });
+}

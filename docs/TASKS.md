@@ -34,14 +34,12 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-044 · Library: list/grid with filters (status, author, genre, year); "Añadir libro" also as a dialog
-      over the library (intercepted `/apps/reading/add`)
 - [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
 - [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted)
 - [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
       the home shows real books early)
-- [ ] T-047 · Derived "abandoned" status (threshold from the settings, default 6 months) + "Abandonar" and
-      "Still reading" buttons (tests first)
+- [ ] T-047 · "Abandonar" and "Sigo leyéndolo" actions on the book page (the derived "abandoned" status and its
+      threshold were built in T-044)
 - [ ] T-054 · Per-app settings: `settingsPath` in the module contract, gear in the app header, link from
       Settings → Apps; Reading settings page with the abandoned threshold (1–24 months)
 - [ ] T-048 · Series detection from title + confirm/correct UI (tests first, real Notion titles)
@@ -77,6 +75,9 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-044 · Library (B2): "Leyendo ahora", list/grid toggle, status facets, filters (search, acquisition,
+      genre, author, year read) and sort in the URL, derived status (tests first), "Añadir libro" as a dialog
+      over the library · 2026-12-31 · #28
 - [x] T-043 · Add book (A2): search by title/author/ISBN, manual entry, first reading, duplicates, cover copied
       to Storage · 2026-12-31 · #27
 - [x] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider, ISBN parsing, search

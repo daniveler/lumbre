@@ -1,10 +1,5 @@
 {
   "name": "Lecturas",
-  "home": {
-    "description": "Tu biblioteca: lo que lees, lo que has leído y lo siguiente.",
-    "comingSoon": "La biblioteca llegará pronto. Mientras tanto, ya puedes ir añadiendo libros.",
-    "addBook": "Añadir libro"
-  },
   "acquisition": {
     "bought": "Comprado",
     "borrowed": "Prestado",
@@ -91,5 +86,65 @@
     "comingSoon": "La ficha completa del libro llegará pronto.",
     "backToLibrary": "Volver a la biblioteca",
     "addAnother": "Añadir otro libro"
+  },
+  "library": {
+    "title": "Lecturas",
+    "addBook": "Añadir libro",
+    "readingNow": "Leyendo ahora",
+    "since": "Desde el {date}",
+    "yourLibrary": "Tu biblioteca",
+    "count": "{count, plural, one {# libro} other {# libros}}",
+    "readingAbove": "Los libros que estás leyendo están arriba.",
+    "search": "Buscar",
+    "searchPlaceholder": "Título o autor",
+    "status": "Estado",
+    "statusOption": "{label} · {count}",
+    "facets": {
+      "all": "Todos",
+      "reading": "Leyendo",
+      "pending": "Pendientes",
+      "finished": "Terminados",
+      "abandoned": "Abandonados"
+    },
+    "acquisition": "Procedencia",
+    "genre": "Género",
+    "author": "Autor",
+    "year": "Año leído",
+    "any": "Todos",
+    "filters": "Filtros",
+    "filtersActive": "Filtros ({count})",
+    "showResults": "Ver {count, plural, one {# libro} other {# libros}}",
+    "clearFilters": "Quitar filtros",
+    "sort": "Ordenar",
+    "sorts": {
+      "activity": "Actividad reciente",
+      "title": "Título",
+      "author": "Autor",
+      "rating": "Valoración",
+      "finished": "Fecha de lectura"
+    },
+    "view": "Vista",
+    "list": "Lista",
+    "grid": "Cuadrícula",
+    "series": "{name} {number}",
+    "label": {
+      "reading": "Leyendo",
+      "finished": "Terminado",
+      "abandoned": "Abandonado",
+      "wanted": "Lo quiero",
+      "priority": {
+        "high": "Prioridad alta",
+        "medium": "Prioridad media",
+        "low": "Prioridad baja"
+      }
+    },
+    "rating": "{rating} de 5 estrellas",
+    "noMatches": "Ningún libro coincide con estos filtros.",
+    "empty": {
+      "title": "Tu biblioteca está vacía",
+      "description": "Busca un libro por título, autor o ISBN, o añádelo a mano.",
+      "action": "Añadir tu primer libro"
+    },
+    "closeFilters": "Cerrar los filtros"
   }
 }
