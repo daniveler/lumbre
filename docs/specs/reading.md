@@ -1,0 +1,194 @@
+# Spec: Reading app (phase 4)
+
+Status: agreed with Daniel on 2026-12-31 (T-040). The visual design of the Library, Book page and Add book
+screens is chosen from mockups (desktop and mobile) before T-043 and recorded here. Tasks T-041 to T-054.
+
+## Goal
+
+Lecturas replaces Daniel's Notion reading database: the books he owns or wants to read, what he is reading, what
+he thought of each read, his notes and quotes, statistics, and what to read next. It must import the Notion export
+(31 books, phase 5) without losing anything.
+
+## Screens and routes
+
+All under `/apps/reading`, behind `requireEnabledModule("reading")`. A module header shows the tabs
+**Biblioteca · Estadísticas · Recomendaciones**, an **"Añadir libro"** button and a settings link (gear). The
+layout of each screen, on desktop and on mobile, comes from the chosen mockups.
+
+| Route                           | Screen                    | Task         |
+| ------------------------------- | ------------------------- | ------------ |
+| `/apps/reading`                 | Library                   | T-044        |
+| `/apps/reading/add`             | Add book (search, manual) | T-043        |
+| `/apps/reading/books/[bookId]`  | Book page                 | T-045, T-046 |
+| `/apps/reading/stats`           | Statistics                | T-049        |
+| `/apps/reading/recommendations` | Recommendations           | T-051        |
+| `/apps/reading/settings`        | Reading settings          | T-054        |
+
+## Data model (`reading` schema, T-041)
+
+Every row carries `user_id`; repositories take it from the session only (ADR 0001, 0004). RLS on, no policies.
+
+### `books` — one row per book in a user's library
+
+Each user has their own copy of a book (decided 2026-12-31): they can correct anything without affecting other
+users, and books added by hand stay private. Only `search_cache` is shared.
+
+| Column                                                          | Notes                                                                     |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `id`, `user_id`                                                 |                                                                           |
+| `title`, `subtitle`                                             | Editable by the user                                                      |
+| `authors text[]`                                                | At least one                                                              |
+| `isbn13`, `google_books_id`, `open_library_id`                  | Optional; used to detect duplicates                                       |
+| `page_count`, `published_year`, `language`, `publisher`         | Optional, editable                                                        |
+| `genres text[]`                                                 | From the provider, editable                                               |
+| `synopsis`                                                      | Plain text, not encrypted (public data)                                   |
+| `cover_path`                                                    | Path in the `reading-covers` bucket, or null                              |
+| `source`                                                        | `google_books` / `open_library` / `manual`                                |
+| `acquisition`                                                   | `bought` / `borrowed` / `library` / `wanted` ("Lo quiero": not owned yet) |
+| `priority`                                                      | `high` / `medium` / `low`, default `medium`                               |
+| `notes_enc`                                                     | Markdown, encrypted. No images in v0                                      |
+| `series_name`, `series_number numeric(5,1)`, `series_confirmed` | T-048; an omnibus ("Vol. 1-3") keeps its first number                     |
+| `last_activity_at`                                              | Any change to the book, its readings, notes or quotes; "Sigo leyéndolo"   |
+| `created_at`, `updated_at`                                      |                                                                           |
+
+Unique per user: `google_books_id`, `isbn13` (when present). Adding a book that is already there opens it instead,
+with a notice. A manual book with the same title and first author asks for confirmation.
+
+### `readings` — each time the user reads a book (re-reads are new rows)
+
+`id`, `user_id`, `book_id`, `started_on` (date), `ended_on` (date, null while reading), `outcome`
+(`finished` / `abandoned`, null while reading), `rating` (1–5 whole stars, only when finished), `review_enc`
+(Markdown, encrypted). At most one open reading per book.
+
+### `quotes`
+
+`id`, `user_id`, `book_id`, `text_enc` (encrypted), `page` (optional), `created_at`.
+
+### `search_cache` — provider responses (T-042)
+
+`key` (hash of provider + normalised query), `provider`, `payload jsonb`, `expires_at` (7 days). Shared between
+users: it holds public catalogue data only, never user data.
+
+## Status (derived, never stored)
+
+| Status         | Rule                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| **Pendiente**  | No readings                                                                                            |
+| **Leyendo**    | An open reading, with activity within the threshold                                                    |
+| **Abandonado** | Last reading ended with "Abandonar", or an open reading with no activity for longer than the threshold |
+| **Terminado**  | Last reading ended as `finished` (a re-read in progress shows **Leyendo**)                             |
+
+- The threshold is a Reading setting (T-054): 1 to 24 months, default **6**.
+- "Abandonar" ends the open reading by hand with outcome `abandoned`; it counts as abandoned, not as read, in
+  the statistics.
+- "Sigo leyéndolo" (shown on an automatically abandoned book) only updates `last_activity_at`.
+- Pure functions in `domain/status.ts`, tests first (T-047).
+
+## Add a book (T-043)
+
+1. One search box (title, author or ISBN; an ISBN is detected and searched as such). Results show cover, title,
+   authors, year and pages. The search prefers editions in the user's language.
+2. Choosing a result opens a short confirmation form, pre-filled and editable: acquisition, priority, and
+   optionally "Lo estoy leyendo" (opens a reading today) or "Ya lo he leído" (dates and rating).
+3. "Añadirlo a mano" opens the same form empty: title and author required; cover upload optional (JPEG, PNG or
+   WebP, up to 2 MB).
+4. The cover is copied to Storage when saving, so the library never depends on the provider.
+
+Providers (T-042, `BookProvider` port): Google Books first, Open Library if it fails or finds nothing; a
+`FakeBookProvider` for tests, E2E and the demo. Server-only. Results cached in `search_cache`.
+
+## Library (T-044)
+
+- Filters: status, author, genre, year read (from `ended_on`), acquisition. Text search on title and author.
+- Sort: recent activity (default), title, author, rating, date finished.
+- Grid of covers or list; the choice is remembered on the device.
+- Empty state with a link to "Añadir libro".
+- Notes, quotes and reviews are encrypted, so the text search does not look inside them.
+
+## Book page (T-045, T-046)
+
+- Header: cover, title, authors, series ("Blackwater · 2"), status, rating of the last finished reading.
+- Synopsis hidden by default ("Ver sinopsis"), to avoid spoilers.
+- Details (editable): acquisition, priority, pages, genres, year, publisher, ISBN.
+- **Lecturas**: list of readings with dates, days taken, outcome, rating and review; "Empezar a leer" /
+  "Terminar" / "Abandonar" / "Volver a leer".
+- **Notas**: Markdown, with "Editar / Vista previa". Rendered safely (no raw HTML).
+- **Citas**: list with page; add, edit, delete.
+- Delete the book (with confirmation; removes its readings, quotes and cover).
+
+## Series (T-048)
+
+`detectSeries(title)` suggests a series name and number from the title: "Blackwater II. El Dique", "La Lluvia.
+Blackwater VI", "El Archivo de las Tormentas (II)", "Watchmen. Parte 1", "Arena Blanca Vol. 1-3". Roman and
+Arabic numerals. The user confirms or corrects it on the book page; confirmed series are never overwritten.
+Tested with every title from the Notion export.
+
+## Statistics (T-049)
+
+Per year (selectable) and all time:
+
+- books and pages finished per year and per month;
+- top genres and authors;
+- average and per-book days to finish (`ended_on − started_on + 1`);
+- rating distribution.
+
+A re-read counts as one more book read; pages count once per finished reading. Pure functions, tests first.
+Charts follow the dataviz rules (theme tokens, no hard-coded colours).
+
+## Recommendations (T-050, T-051)
+
+`RecommendationEngine` port, rule-based engine first:
+
+- **Qué leer ahora** (`rankBacklog`): pending books ordered by priority, then the next book of a series already
+  started, then affinity with authors and genres the user rates well (average rating).
+- **Libros nuevos** (`suggestNew`): from the provider, the next book of a series, more by well-rated authors, and
+  similar genres. It leaves out books already in the library and uses `search_cache`.
+
+Each suggestion shows why it was suggested ("Siguiente de Blackwater", "Te gustan sus libros: 4,5 ★").
+
+## Home preview (T-052, right after T-046)
+
+Slides, each only when it has content:
+
+1. **Leyendo ahora**: cover and title of the open readings (up to 3).
+2. **Último terminado**: cover, title and rating.
+3. **Siguiente en la lista**: the first book from `rankBacklog` (until T-050: highest priority, oldest first).
+
+## Notion import (T-053 + phase 5)
+
+`dataPort.import` takes the versioned format; the Notion script (T-060) converts the export into it:
+
+- only rows with `Tipo = Libro`; authors split on " y ";
+- `Estado` "Terminado" → a finished reading, `Completado en` → `ended_on`, `Score` (★ count) → `rating`;
+- `started_on` from "Lo empecé el dd/mm/aaaa" in the page when present, otherwise the earliest of that and
+  `Created time`;
+- the page Markdown → notes; a "Quotes" section → quotes; `last_activity_at` from the latest known date, so old
+  "En progreso" books show as **Abandonado**;
+- enriched with the provider (cover, pages, genres) when there is a confident match; otherwise kept as manual.
+
+## App settings (T-054)
+
+Each app can have its own settings, inside the app (decided 2026-12-31):
+
+- The module contract gets an optional `settingsPath` (for example `/apps/reading/settings`). The app header
+  shows a gear linking to it, and Settings → Apps shows an "Ajustes" link next to each app that has one, so
+  they can be found from both places. ADR 0006 gets a note.
+- Each module stores its settings in its own schema (`reading.settings`: `user_id`, `abandoned_after_months`
+  default 6, 1–24), read with defaults when there is no row yet.
+- Reading settings in v0: **"Considerar abandonado un libro tras … meses sin actividad"**.
+
+## Encryption
+
+`notes_enc`, `review_enc` and `text_enc` go through `core/crypto` (ADR 0005). **Before T-045 ships**, the demo and
+production environments need `APP_ENCRYPTION_KEY` (different keys); Daniel sets them.
+
+## Decisions (2026-12-31)
+
+1. Each user has their own copy of each book (no shared catalogue).
+2. Status derived from readings; "Abandonar" by hand as well as the automatic rule. The threshold is an app
+   setting, which brings per-app settings (T-054).
+3. Acquisition: bought, borrowed, library and "Lo quiero".
+4. Priority: high, medium, low.
+5. Notes in Markdown with a preview; no images in v0.
+6. Rating: 1–5 whole stars.
+7. Mockups for Library, Book page and Add book, on desktop and mobile, before building them.

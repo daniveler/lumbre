@@ -34,19 +34,22 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-040 · Spec `docs/specs/reading.md`
-- [ ] T-041 · `reading` schema: books, user_books, readings, quotes, suggestion_cache
+- [ ] T-041 · `reading` schema: books (per user), readings, quotes, search_cache, settings
 - [ ] T-042 · `BookProvider` port: Google Books + Open Library fallback + fake provider (tests first)
 - [ ] T-043 · Add book: search by title/author/ISBN, manual entry, cover copied to Storage
 - [ ] T-044 · Library: list/grid with filters (status, author, genre, year)
 - [ ] T-045 · Book page: synopsis hidden by default, acquisition, priority, notes, quotes (encrypted)
 - [ ] T-046 · Readings and re-reads: start/end dates, rating 1–5 and review per reading (encrypted)
-- [ ] T-047 · Derived "abandoned" status (6 months without activity) + "Still reading" button (tests first)
+- [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list (moved up on 2026-12-31 so
+      the home shows real books early)
+- [ ] T-047 · Derived "abandoned" status (threshold from the settings, default 6 months) + "Abandonar" and
+      "Still reading" buttons (tests first)
+- [ ] T-054 · Per-app settings: `settingsPath` in the module contract, gear in the app header, link from
+      Settings → Apps; Reading settings page with the abandoned threshold (1–24 months)
 - [ ] T-048 · Series detection from title + confirm/correct UI (tests first, real Notion titles)
 - [ ] T-049 · Statistics: books/pages per year/month, top genres/authors, days per book (tests first)
 - [ ] T-050 · `RecommendationEngine` port + rule-based engine: rank backlog, suggest new books (tests first)
 - [ ] T-051 · Recommendations screen
-- [ ] T-052 · Reading preview slides: currently reading, last finished + rating, next in list
 - [ ] T-053 · Reading `dataPort.import` (used by the Notion import)
 
 ## Phase 5 — v0 wrap-up (days 9–10)
@@ -76,6 +79,7 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-040 · Spec `docs/specs/reading.md` (decisions 1–7; mockups next) · 2026-12-31 · #24
 - [x] T-038 · Featured app setting: "Destacar la última app que has abierto" (on by default) + "App
       destacada" select; last opened app saved in the profile · 2026-12-31 · #23
 - [x] T-036 · `PreviewCarousel`: interval from the profile, pause on hover/focus and with a button, dots,
