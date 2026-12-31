@@ -5,13 +5,16 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentUser } from "@/core/auth/current-user";
 import { getProfileSettings } from "@/core/settings/profile";
 import { LanguageSetting } from "@/core/settings/ui/language-setting";
 import { PreviewIntervalSetting } from "@/core/settings/ui/preview-interval-setting";
+import { ScrollToHash } from "@/core/settings/ui/scroll-to-hash";
 import { SettingsSection } from "@/core/settings/ui/settings-section";
 import { ThemeSetting } from "@/core/settings/ui/theme-setting";
+import { FeaturedAppSettingFromRegistry } from "@/registry/featured-app-setting";
 import { ModuleSettingsList } from "@/registry/module-settings";
 
 export default function SettingsPage() {
@@ -54,7 +57,11 @@ async function SettingsSections() {
         title={t("settings.home.title")}
         description={t("settings.home.description")}
       >
-        <PreviewIntervalSetting saved={settings.previewIntervalS} />
+        <div className="flex flex-col gap-6">
+          <FeaturedAppSettingFromRegistry />
+          <Separator />
+          <PreviewIntervalSetting saved={settings.previewIntervalS} />
+        </div>
       </SettingsSection>
       <SettingsSection
         id="apps"
@@ -77,6 +84,7 @@ async function SettingsSections() {
           </Link>
         </Button>
       </SettingsSection>
+      <ScrollToHash />
     </>
   );
 }

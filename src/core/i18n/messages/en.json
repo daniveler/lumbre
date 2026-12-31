@@ -145,7 +145,7 @@
     },
     "home": {
       "title": "Home",
-      "description": "Your apps' previews rotate on their own on the home page.",
+      "description": "Which app is shown large and how often its slides change.",
       "interval": "Seconds between slides",
       "intervalHint": "Between {min} and {max} seconds.",
       "save": "Save",
@@ -154,6 +154,14 @@
       "errors": {
         "outOfRange": "Enter a whole number between {min} and {max}.",
         "unexpected": "Could not save. Please try again."
+      },
+      "featured": {
+        "lastOpened": "Feature the last app you opened",
+        "lastOpenedHint": "The app you open is shown large when you come back home.",
+        "app": "Featured app",
+        "appHint": "This app is always shown large on the home page.",
+        "appHintFallback": "Used when the option above is off, or before you have opened any app.",
+        "noApps": "Enable an app in the Apps section to choose which one to feature."
       }
     },
     "apps": {
