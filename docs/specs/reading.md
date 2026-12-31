@@ -223,7 +223,22 @@ Built in T-045:
 - Every change (details, notes, quotes) moves `last_activity_at` to now.
 - Deleting the book removes its readings and quotes (foreign keys cascade) and its cover from Storage, then
   goes back to the library.
-- Cover changes are not in this slice.
+
+Built in T-046:
+
+- Header actions: **Empezar a leer** (no readings), **Terminar** (an open reading), **Volver a leer** (readings,
+  none open). Each opens a dialog: start date (today by default); or end date (today by default), 1–5 stars and
+  review. "Abandonar" joins them in T-047.
+- **Añadir una lectura anterior** (Lecturas section): a finished reading from the past, start date optional.
+- Every reading in the timeline can be edited (an open one: start and review; an ended one: dates, review, and
+  stars if it was finished; its outcome stays) or deleted, with confirmation. Reviews show under the dates,
+  rendered like the notes.
+- Validation (`actions/reading-forms.ts`, tests first): dates not in the future, end not before start, stars
+  1–5, review up to 20,000 characters. A book never has two open readings (unique index; a second start from
+  another tab is refused).
+- Reviews are encrypted like the notes. Every change to a reading moves the book's `last_activity_at`.
+- "Editar datos" also changes or removes the cover (same picker and checks as "Añadir libro"); the old file is
+  removed from Storage once the book points at the new one.
 
 ## Series (T-048)
 

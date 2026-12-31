@@ -105,7 +105,29 @@
       "abandoned": "abandonada",
       "since": "Desde el {date}",
       "on": "El {date}",
-      "empty": "Aún no lo has empezado."
+      "empty": "Aún no lo has empezado.",
+      "start": "Empezar a leer",
+      "finish": "Terminar",
+      "reread": "Volver a leer",
+      "addPast": "Añadir una lectura anterior",
+      "edit": "Editar la lectura",
+      "delete": "Borrar la lectura",
+      "deleteTitle": "¿Borrar esta lectura?",
+      "deleteDescription": "Se perderán sus fechas, su valoración y su reseña. No se puede deshacer.",
+      "titles": {
+        "start": "Empezar a leer",
+        "reread": "Volver a leer",
+        "finish": "Terminar la lectura",
+        "past": "Añadir una lectura anterior",
+        "editOpen": "Editar la lectura",
+        "editEnded": "Editar la lectura"
+      },
+      "startedOn": "Empezado el",
+      "endedOn": "Terminado el",
+      "startedOnHint": "Déjalo vacío si no lo recuerdas.",
+      "review": "Reseña",
+      "reviewHint": "Opcional. Admite Markdown.",
+      "alreadyOpen": "Ya hay una lectura en curso de este libro. Recarga la página."
     },
     "notes": {
       "title": "Notas",
@@ -163,7 +185,9 @@
       "invalid": "Revisa este valor.",
       "tooLong": "Es demasiado largo.",
       "future": "La fecha no puede ser futura.",
-      "beforeStart": "No puede ser anterior a la fecha de inicio."
+      "beforeStart": "No puede ser anterior a la fecha de inicio.",
+      "coverType": "La portada debe ser una imagen JPEG, PNG o WebP.",
+      "coverSize": "La portada no puede pasar de 2 MB."
     }
   },
   "library": {

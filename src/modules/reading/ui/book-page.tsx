@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/core/auth/current-user";
 
 import { getBookPageData } from "../data/book-page";
+import { coverSrc } from "../domain/covers";
 import { toLibraryBook } from "../domain/library";
 import { BookHeader } from "./book/book-header";
 import { DetailsSection } from "./book/details-section";
@@ -74,6 +75,8 @@ export async function BookPage({ bookId, notice }: { bookId: string; notice: str
           )}
           <ReadingsSection
             id={SECTIONS.readings}
+            bookId={book.id}
+            bookTitle={book.title}
             readings={book.readings}
             status={overview.status}
             lastActivityAt={book.lastActivityAt}
@@ -81,7 +84,12 @@ export async function BookPage({ bookId, notice }: { bookId: string; notice: str
           <NotesSection id={SECTIONS.notes} bookId={book.id} notes={book.notes} />
           <QuotesSection id={SECTIONS.quotes} bookId={book.id} quotes={book.quotes} />
         </div>
-        <DetailsSection id={SECTIONS.details} bookId={book.id} details={pickDetails(book)} />
+        <DetailsSection
+          id={SECTIONS.details}
+          bookId={book.id}
+          cover={book.coverPath && coverSrc(book.coverPath)}
+          details={pickDetails(book)}
+        />
       </div>
     </div>
   );

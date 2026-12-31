@@ -8,9 +8,15 @@ import { useState } from "react";
 import { RATING_MAX, RATING_MIN } from "../../db/constants";
 
 /** 1–5 whole stars as a radio group (keyboard: arrows), plus "Sin valorar". Submits `rating`. */
-export function RatingInput({ error }: { error?: string }) {
+export function RatingInput({
+  error,
+  defaultValue = null,
+}: {
+  error?: string;
+  defaultValue?: number | null;
+}) {
   const t = useTranslations("reading.add.form");
-  const [value, setValue] = useState<number | null>(null);
+  const [value, setValue] = useState<number | null>(defaultValue);
   const stars = Array.from({ length: RATING_MAX - RATING_MIN + 1 }, (_, i) => RATING_MIN + i);
 
   return (

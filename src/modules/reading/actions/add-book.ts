@@ -16,11 +16,12 @@ import {
   isUniqueViolation,
 } from "../data/books";
 import { removeCover, uploadCover } from "../data/covers";
-import { COVER_MAX_BYTES, type CoverType, coverPath, sniffCoverType } from "../domain/covers";
+import { coverPath } from "../domain/covers";
 import { todayIsoDate } from "../domain/dates";
 import { coverDownloadUrl, downloadCover } from "../integrations/cover-download";
 import { BookProviderError, getBookProvider, parseBookQuery } from "../integrations";
-import { type AddBookErrors, parseAddBookForm } from "./add-book-form";
+import { parseAddBookForm } from "./add-book-form";
+import { uploadedCover } from "./cover-upload";
 import type { AddBookState, SearchBooksResult } from "./state";
 
 const MAX_RESULTS = 12;
@@ -49,22 +50,6 @@ export async function searchBooks(input: string): Promise<SearchBooksResult> {
     }
     throw error;
   }
-}
-
-async function uploadedCover(data: FormData): Promise<{
-  cover: { bytes: Uint8Array; type: CoverType } | null;
-  error?: AddBookErrors["cover"];
-}> {
-  const file = data.get("cover");
-  if (!(file instanceof File) || file.size === 0) {
-    return { cover: null };
-  }
-  if (file.size > COVER_MAX_BYTES) {
-    return { cover: null, error: "coverSize" };
-  }
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const type = sniffCoverType(bytes);
-  return type ? { cover: { bytes, type } } : { cover: null, error: "coverType" };
 }
 
 /**

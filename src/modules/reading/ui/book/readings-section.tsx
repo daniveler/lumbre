@@ -6,21 +6,27 @@ import { daysTaken } from "../../domain/readings";
 import type { BookStatus } from "../../domain/status";
 import { RatingStars } from "../library/rating-stars";
 import { useDayFormat } from "../library/use-day-format";
+import { Markdown } from "./markdown";
+import { AddPastReading, ReadingItemActions } from "./reading-item-actions";
 
 const longDay = { day: "numeric", month: "long", year: "numeric" } as const;
 const noon = (day: string) => new Date(`${day}T12:00:00Z`);
 
 /**
- * "Lecturas": every reading of the book, newest first, as a timeline. Read-only here; starting, finishing and
- * re-reading come with T-046, abandoning with T-047.
+ * "Lecturas": every reading of the book, newest first, as a timeline, each with its stars, review, and edit /
+ * delete. Starting, finishing and re-reading are in the header (`ReadingActions`); abandoning comes in T-047.
  */
 export function ReadingsSection({
   id,
+  bookId,
+  bookTitle,
   readings,
   status,
   lastActivityAt,
 }: {
   id: string;
+  bookId: string;
+  bookTitle: string;
   /** Oldest first. */
   readings: BookReading[];
   status: BookStatus;
@@ -56,9 +62,12 @@ export function ReadingsSection({
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-28 flex-col gap-3">
-      <h2 id={`${id}-title`} className="text-xl font-semibold">
-        {t("title")}
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 id={`${id}-title`} className="text-xl font-semibold">
+          {t("title")}
+        </h2>
+        <AddPastReading bookId={bookId} bookTitle={bookTitle} />
+      </div>
       {readings.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
@@ -70,7 +79,7 @@ export function ReadingsSection({
               const text = summary(reading);
               const when = dates(reading);
               return (
-                <li key={reading.id} className="relative pb-4 pl-5 last:pb-1">
+                <li key={reading.id} className="relative flex gap-2 pb-5 pl-5 last:pb-1">
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -78,16 +87,24 @@ export function ReadingsSection({
                       reading.endedOn === null ? "bg-primary" : "bg-muted-foreground",
                     )}
                   />
-                  <p className="flex flex-wrap items-center gap-x-2 text-[15px]">
-                    <strong className="font-semibold">
-                      {t("ordinal", { n })}
-                      {text && ` · ${text}`}
-                    </strong>
-                    {reading.rating !== null && reading.outcome === "finished" && (
-                      <RatingStars rating={reading.rating} />
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <p className="flex flex-wrap items-center gap-x-2 text-[15px]">
+                      <strong className="font-semibold">
+                        {t("ordinal", { n })}
+                        {text && ` · ${text}`}
+                      </strong>
+                      {reading.rating !== null && reading.outcome === "finished" && (
+                        <RatingStars rating={reading.rating} />
+                      )}
+                    </p>
+                    {when && <p className="text-sm text-muted-foreground">{when}</p>}
+                    {reading.review && (
+                      <div className="mt-2 text-muted-foreground [&_.markdown]:text-sm">
+                        <Markdown>{reading.review}</Markdown>
+                      </div>
                     )}
-                  </p>
-                  {when && <p className="text-sm text-muted-foreground">{when}</p>}
+                  </div>
+                  <ReadingItemActions reading={reading} bookTitle={bookTitle} />
                 </li>
               );
             })}
