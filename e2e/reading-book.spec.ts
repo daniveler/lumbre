@@ -348,3 +348,58 @@ test('a book without activity shows as abandoned until "Sigo leyéndolo"', async
   await expect(page.getByRole("button", { name: "Sigo leyéndolo" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Terminar", exact: true })).toBeVisible();
 });
+
+test("asks about the series the title suggests, and keeps the answer", async ({ page }) => {
+  const [dique, radiantes, watchmen] = await seedBooks(user.id, [
+    { title: "Blackwater II. El Dique", authors: ["Michael McDowell"] },
+    {
+      title: "Palabras Radiantes. El Archivo de las Tormentas (II)",
+      authors: ["Brandon Sanderson"],
+    },
+    { title: "Watchmen. Parte 1", authors: ["Alan Moore"] },
+  ]);
+  const prompt = page.getByRole("group", { name: "Saga sugerida" });
+  const series = () =>
+    withLocalDb(
+      (sql) => sql<{ title: string; series_name: string | null; series_confirmed: boolean }[]>`
+        select title, series_name, series_confirmed from reading.books
+        where user_id = ${user.id} and id in ${sql([dique!, radiantes!, watchmen!])} order by title`,
+    );
+
+  await page.goto(`/apps/reading/books/${dique}`);
+  await expect(prompt).toHaveText(/¿Es el nº 2 de la saga «Blackwater»\?/);
+  await prompt.getByRole("button", { name: "Sí" }).click();
+  await expect(prompt).toHaveCount(0);
+  await expect(page.getByText("Blackwater · 2").first()).toBeVisible();
+
+  await page.goto(`/apps/reading/books/${radiantes}`);
+  await expect(prompt).toHaveText(/¿Es el nº 2 de la saga «El Archivo de las Tormentas»\?/);
+  await prompt.getByRole("button", { name: "Corregir" }).click();
+  const dialog = page.getByRole("dialog", { name: "Saga" });
+  await expect(dialog.getByLabel("Nº")).toHaveValue("2");
+  await dialog.getByLabel("Saga").fill("");
+  await dialog.getByRole("button", { name: "Guardar" }).click();
+  await expect(dialog.getByText("Este campo es obligatorio.")).toBeVisible();
+  await dialog.getByLabel("Saga").fill("The Stormlight Archive");
+  await dialog.getByRole("button", { name: "Guardar" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("The Stormlight Archive · 2").first()).toBeVisible();
+  await expect(prompt).toHaveCount(0);
+
+  await page.goto(`/apps/reading/books/${watchmen}`);
+  await prompt.getByRole("button", { name: "No es de una saga" }).click();
+  await expect(prompt).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Watchmen. Parte 1" })).toBeVisible();
+  await expect(prompt).toHaveCount(0);
+
+  expect(await series()).toEqual([
+    { title: "Blackwater II. El Dique", series_name: "Blackwater", series_confirmed: true },
+    {
+      title: "Palabras Radiantes. El Archivo de las Tormentas (II)",
+      series_name: "The Stormlight Archive",
+      series_confirmed: true,
+    },
+    { title: "Watchmen. Parte 1", series_name: null, series_confirmed: true },
+  ]);
+});

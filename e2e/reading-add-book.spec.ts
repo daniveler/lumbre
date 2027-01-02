@@ -200,3 +200,27 @@ test("adds a book by hand with its own cover, which only its owner can see", asy
     await deleteTestUser(other);
   }
 });
+
+test("suggests the series from the title until the user types in it", async ({ page }) => {
+  await openAddBook(page);
+  await page.getByRole("button", { name: "Añadir a mano" }).click();
+  await field(page, "Título").fill("Blackwater III. La Casa");
+  await expect(field(page, "Saga")).toHaveValue("Blackwater");
+  await expect(field(page, "Nº")).toHaveValue("3");
+  await expect(page.getByText("Sugerida a partir del título.", { exact: false })).toBeVisible();
+
+  // Once corrected, the title no longer changes it.
+  await field(page, "Nº").fill("33");
+  await field(page, "Título").fill("Blackwater IV. La Guerra");
+  await expect(field(page, "Nº")).toHaveValue("33");
+  await field(page, "Nº").fill("4");
+  await field(page, "Autor").fill("Michael McDowell");
+  await page.getByRole("button", { name: "Añadir a mi biblioteca" }).click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Blackwater IV. La Guerra" }),
+  ).toBeVisible();
+  await expect(page.getByText("Blackwater · 4").first()).toBeVisible();
+  // Reviewed while adding it: the book page does not ask.
+  await expect(page.getByRole("group", { name: "Saga sugerida" })).toHaveCount(0);
+});

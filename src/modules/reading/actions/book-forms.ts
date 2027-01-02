@@ -38,6 +38,26 @@ export type BookDetails = {
 
 export type BookDetailsField = keyof BookDetails;
 
+export type SeriesInput = Pick<BookDetails, "seriesName" | "seriesNumber">;
+
+/**
+ * The series of a book on its own (T-048: confirming or correcting a suggested series). Both blank means "not
+ * part of a series"; a number needs a name.
+ */
+export function parseSeriesForm(data: FormData): Parsed<SeriesInput, keyof SeriesInput> {
+  const { errors, field, failed } = collector<keyof SeriesInput>();
+  const seriesName = field("seriesName", () => text(data, "seriesName"));
+  const seriesNumber = field("seriesNumber", () => seriesNumberOf(data));
+  if (seriesNumber && !seriesName && !errors.seriesName) errors.seriesName = "required";
+  if (failed()) {
+    return { ok: false, errors };
+  }
+  return {
+    ok: true,
+    value: { seriesName: seriesName ?? null, seriesNumber: seriesNumber ?? null },
+  };
+}
+
 /** "Editar datos" on the book page (T-045). `today` bounds the year. */
 export function parseBookDetailsForm(
   data: FormData,

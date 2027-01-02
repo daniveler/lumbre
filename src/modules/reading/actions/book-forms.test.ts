@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseBookDetailsForm, parseNotes, parseQuoteForm } from "./book-forms";
+import { parseBookDetailsForm, parseNotes, parseQuoteForm, parseSeriesForm } from "./book-forms";
 
 const TODAY = "2026-12-31";
 
@@ -88,6 +88,30 @@ describe("parseBookDetailsForm", () => {
     ).toEqual({
       ok: false,
       errors: { genres: "invalid" },
+    });
+  });
+});
+
+describe("parseSeriesForm", () => {
+  it("reads the series and number; both blank means no series", () => {
+    expect(parseSeriesForm(form({ seriesName: " Blackwater ", seriesNumber: "2,5" }))).toEqual({
+      ok: true,
+      value: { seriesName: "Blackwater", seriesNumber: "2.5" },
+    });
+    expect(parseSeriesForm(form({ seriesName: "", seriesNumber: "" }))).toEqual({
+      ok: true,
+      value: { seriesName: null, seriesNumber: null },
+    });
+  });
+
+  it("needs a name for a number, and a valid number", () => {
+    expect(parseSeriesForm(form({ seriesName: "", seriesNumber: "2" }))).toEqual({
+      ok: false,
+      errors: { seriesName: "required" },
+    });
+    expect(parseSeriesForm(form({ seriesName: "Dune", seriesNumber: "dos" }))).toEqual({
+      ok: false,
+      errors: { seriesNumber: "invalid" },
     });
   });
 });

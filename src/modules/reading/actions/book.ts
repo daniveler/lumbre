@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/core/auth/current-user";
 
 import {
+  confirmBookSeries,
   type CoverChange,
   deleteBook,
   deleteQuote,
@@ -23,6 +24,8 @@ import {
   parseBookDetailsForm,
   parseNotes,
   parseQuoteForm,
+  parseSeriesForm,
+  type SeriesInput,
 } from "./book-forms";
 import { type CoverUploadError, uploadedCover } from "./cover-upload";
 import type { FieldErrorCode } from "./form-fields";
@@ -79,6 +82,22 @@ export async function saveBookDetails(bookId: string, data: FormData): Promise<B
   if (cover.kind !== "keep" && saved.previousCover) {
     await removeCover(saved.previousCover);
   }
+  refreshReading();
+  return { ok: true };
+}
+
+/**
+ * "¿Es el nº 2 de la saga Blackwater?" (T-048): "Sí" and "Corregir" send the series, "No es de una saga" sends
+ * it blank. Either way the answer is kept and the question is not asked again.
+ */
+export async function confirmSeries(
+  bookId: string,
+  data: FormData,
+): Promise<BookFormResult<keyof SeriesInput>> {
+  const user = await getCurrentUser();
+  const parsed = parseSeriesForm(data);
+  if (!parsed.ok) return parsed;
+  if (!(await confirmBookSeries(user.id, bookId, parsed.value))) return gone;
   refreshReading();
   return { ok: true };
 }
