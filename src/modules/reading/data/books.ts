@@ -66,7 +66,9 @@ export async function insertBook(
       id,
       userId,
       coverPath,
-      seriesConfirmed: book.seriesName !== null,
+      // "Añadir libro" shows the series fields (filled from the title when it names one): whatever the user
+      // leaves there is their answer, so the book page does not ask again (T-048).
+      seriesConfirmed: true,
     });
     if (reading) {
       await tx.insert(readings).values({ ...reading, userId, bookId: id });

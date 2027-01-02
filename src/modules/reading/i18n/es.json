@@ -46,6 +46,7 @@
       "authorsHint": "Si son varios, sepáralos con comas.",
       "series": "Saga",
       "seriesNumber": "Nº",
+      "seriesDetected": "Sugerida a partir del título. Corrígela si no es así.",
       "pageCount": "Páginas",
       "publishedYear": "Año",
       "acquisition": "Procedencia",
@@ -84,6 +85,16 @@
     "duplicate": "Este libro ya estaba en tu biblioteca.",
     "backToLibrary": "Biblioteca",
     "series": "{name} · {number}",
+    "seriesPrompt": {
+      "label": "Saga sugerida",
+      "question": "¿Es el nº {number} de la saga «{name}»?",
+      "questionNoNumber": "¿Es de la saga «{name}»?",
+      "yes": "Sí",
+      "correct": "Corregir",
+      "no": "No es de una saga",
+      "title": "Saga",
+      "hint": "Deja los dos campos vacíos si no es de ninguna saga."
+    },
     "pages": "{count, plural, one {# página} other {# páginas}}",
     "status": {
       "reading": "Leyendo",

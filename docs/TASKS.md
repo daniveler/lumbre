@@ -34,7 +34,6 @@ All phase 3 tasks are done (see History).
 
 ## Phase 4 — Reading app (days 5–9)
 
-- [ ] T-048 · Series detection from title + confirm/correct UI (tests first, real Notion titles)
 - [ ] T-049 · Statistics: books/pages per year/month, top genres/authors, days per book (tests first)
 - [ ] T-050 · `RecommendationEngine` port + rule-based engine: rank backlog, suggest new books (tests first)
 - [ ] T-051 · Recommendations screen
@@ -67,6 +66,7 @@ All phase 3 tasks are done (see History).
 
 ## History
 
+- [x] T-048 · Series detection from title + confirm/correct UI (tests first, real Notion titles) · 2027-01-02 · #34
 - [x] T-054 · Per-app settings: `settingsPath` in the module contract, gear in the app header, link from
       Settings → Apps; Reading settings page with the abandoned threshold (1–24 months) · 2027-01-02 · #33
 - [x] T-047 · "Abandonar" and "Sigo leyéndolo" actions on the book page (the derived "abandoned" status and its

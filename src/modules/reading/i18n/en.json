@@ -46,6 +46,7 @@
       "authorsHint": "Separate several authors with commas.",
       "series": "Series",
       "seriesNumber": "No.",
+      "seriesDetected": "Suggested from the title. Correct it if it is wrong.",
       "pageCount": "Pages",
       "publishedYear": "Year",
       "acquisition": "Acquisition",
@@ -84,6 +85,16 @@
     "duplicate": "This book was already in your library.",
     "backToLibrary": "Library",
     "series": "{name} · {number}",
+    "seriesPrompt": {
+      "label": "Suggested series",
+      "question": "Is it number {number} of the “{name}” series?",
+      "questionNoNumber": "Is it part of the “{name}” series?",
+      "yes": "Yes",
+      "correct": "Correct it",
+      "no": "Not part of a series",
+      "title": "Series",
+      "hint": "Leave both fields blank if it is not part of a series."
+    },
     "pages": "{count, plural, one {# page} other {# pages}}",
     "status": {
       "reading": "Reading",

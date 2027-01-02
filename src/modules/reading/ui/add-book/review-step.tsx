@@ -11,6 +11,7 @@ import { addBookStatuses, TITLE_MAX } from "../../actions/add-book-form";
 import { type AddBookState, initialAddBookState } from "../../actions/state";
 import { acquisitions, priorities } from "../../db/constants";
 import { todayIsoDate } from "../../domain/dates";
+import { detectSeries } from "../../domain/series";
 import type { BookCandidate } from "../../integrations/book-provider";
 import { SelectField } from "../select-field";
 import { CoverPicker } from "./cover-picker";
@@ -39,6 +40,11 @@ export function ReviewStep({
   const [pending, startTransition] = useTransition();
   const [status, setStatus] = useState<AddBookStatus>("pending");
   const [title, setTitle] = useState(candidate?.title ?? "");
+  // The series follows the title ("Blackwater II" → Blackwater, 2) until the user types in it (T-048).
+  const [series, setSeries] = useState<{ name: string; number: string } | null>(null);
+  const detected = series ? null : detectSeries(title);
+  const seriesName = series?.name ?? detected?.name ?? "";
+  const seriesNumber = series?.number ?? detected?.number ?? "";
   const today = todayIsoDate();
   const error = (field: AddBookField) => {
     const code = state.errors[field];
@@ -119,6 +125,9 @@ export function ReviewStep({
             <FormField
               name="seriesName"
               label={t("series")}
+              value={seriesName}
+              onChange={(event) => setSeries({ name: event.target.value, number: seriesNumber })}
+              hint={detected ? t("seriesDetected") : undefined}
               error={error("seriesName")}
               className="h-10"
             />
@@ -126,6 +135,8 @@ export function ReviewStep({
               name="seriesNumber"
               label={t("seriesNumber")}
               inputMode="decimal"
+              value={seriesNumber}
+              onChange={(event) => setSeries({ name: seriesName, number: event.target.value })}
               error={error("seriesNumber")}
               className="h-10"
             />

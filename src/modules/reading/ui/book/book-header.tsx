@@ -5,12 +5,14 @@ import { useTranslations } from "next-intl";
 import type { BookPageData } from "../../data/book-page";
 import { coverSrc } from "../../domain/covers";
 import type { LibraryBook } from "../../domain/library";
+import { seriesSuggestion } from "../../domain/series";
 import { BookCover } from "../book-cover";
 import { BookLabel } from "../library/book-label";
 import { RatingStars } from "../library/rating-stars";
 import { useDayFormat } from "../library/use-day-format";
 import { BookMenu } from "./book-menu";
 import { ReadingActions } from "./reading-actions";
+import { SeriesPrompt } from "./series-prompt";
 
 const longDay = { day: "numeric", month: "long", year: "numeric" } as const;
 
@@ -18,6 +20,7 @@ const longDay = { day: "numeric", month: "long", year: "numeric" } as const;
 export function BookHeader({ book, overview }: { book: BookPageData; overview: LibraryBook }) {
   const t = useTranslations("reading.book");
   const day = useDayFormat();
+  const suggestion = seriesSuggestion(book);
   const meta = [
     book.authors.join(", "),
     book.publishedYear,
@@ -70,6 +73,9 @@ export function BookHeader({ book, overview }: { book: BookPageData; overview: L
           </div>
         </div>
       </div>
+      {suggestion && (
+        <SeriesPrompt bookId={book.id} bookTitle={book.title} suggestion={suggestion} />
+      )}
     </header>
   );
 }

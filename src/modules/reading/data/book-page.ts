@@ -32,6 +32,8 @@ export type BookPageData = BookDetails & {
   id: string;
   coverPath: string | null;
   language: string | null;
+  /** The user confirmed or corrected the series (or that there is none), so it is not suggested again (T-048). */
+  seriesConfirmed: boolean;
   createdAt: Date;
   lastActivityAt: Date;
   /** Decrypted Markdown, or null. */
@@ -98,6 +100,7 @@ export async function getBookPageData(
     synopsis: book.synopsis,
     coverPath: book.coverPath,
     language: book.language,
+    seriesConfirmed: book.seriesConfirmed,
     createdAt: book.createdAt,
     lastActivityAt: book.lastActivityAt,
     notes: book.notesEnc === null ? null : decrypt(book.notesEnc),
@@ -138,12 +141,31 @@ export async function updateBookDetails(
       .set({
         ...details,
         ...(cover.kind === "keep" ? {} : { coverPath: cover.kind === "set" ? cover.path : null }),
-        seriesConfirmed: details.seriesName !== null,
+        // Naming a series confirms it; leaving it blank keeps what the user said before (even "no series").
+        ...(details.seriesName !== null && { seriesConfirmed: true }),
         lastActivityAt: sql`now()`,
       })
       .where(ownBook(userId, bookId));
     return { previousCover: current.coverPath };
   });
+}
+
+/**
+ * The series as the user confirmed or corrected it (T-048); both `null` means the book is not part of one. It is
+ * then never suggested again. `false` if the book is not the user's.
+ */
+export async function confirmBookSeries(
+  userId: string,
+  bookId: string,
+  series: { seriesName: string | null; seriesNumber: string | null },
+): Promise<boolean> {
+  if (!isUuid(bookId)) return false;
+  const updated = await getDb()
+    .update(books)
+    .set({ ...series, seriesConfirmed: true, lastActivityAt: sql`now()` })
+    .where(ownBook(userId, bookId))
+    .returning({ id: books.id });
+  return updated.length > 0;
 }
 
 /** Saves the notes, encrypted (null removes them). */

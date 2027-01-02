@@ -257,6 +257,29 @@ Blackwater VI", "El Archivo de las Tormentas (II)", "Watchmen. Parte 1", "Arena 
 Arabic numerals. The user confirms or corrects it on the book page; confirmed series are never overwritten.
 Tested with every title from the Notion export.
 
+Built in T-048:
+
+- `detectSeries` (`domain/series.ts`, tests first with the 31 Notion titles and others):
+  - A series name followed by a number in one part of the title: "Blackwater II", "La Lluvia. Blackwater VI"
+    (parts are split at ". ", ": " and " - ").
+  - A number word on its own takes the name of the part before: "Watchmen. Parte 1", "Dune: Libro 2".
+  - Trailing brackets: "(II)" names the part before; "(Saga, #2)" and "(Saga 2)" name the series inside.
+  - Number words: Vol., Volumen, Tomo, Libro, Book, Parte, Part, Episodio, Nº, #. An omnibus ("Vol. 1-3") keeps
+    the first number.
+  - A number with no word before it is kept small: up to 99, or Roman up to XX but never a lone "X". That way
+    "Fahrenheit 451", "Malcolm X" and "V de Vendetta" are not series.
+- "Añadir libro": the series fields follow the title until the user types in them ("Sugerida a partir del
+  título."). A book added there has its series confirmed, whatever the fields hold: the user saw them.
+- Book page: while the series is unconfirmed and there is something to suggest (a series stored unconfirmed,
+  e.g. by the import, or else the title's), the header asks "¿Es el nº 2 de la saga «Blackwater»?":
+  - **Sí** saves the suggestion.
+  - **Corregir** opens a small form with the name and number.
+  - **No es de una saga** saves that there is none.
+
+  Every answer confirms the series, so the question is not asked again.
+
+- "Editar datos" confirms the series when it names one; leaving it blank keeps the earlier answer.
+
 ## Statistics (T-049)
 
 Per year (selectable) and all time:
