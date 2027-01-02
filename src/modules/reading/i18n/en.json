@@ -262,5 +262,17 @@
     "started": "{days, plural, =0 {Started today} =1 {Started yesterday} other {Started # days ago}}",
     "finishedOn": "Finished on {date}",
     "priority": "{priority, select, high {High priority} medium {Medium priority} other {Low priority}}"
+  },
+  "settings": {
+    "title": "Reading settings",
+    "abandoned": {
+      "title": "Abandoned books",
+      "description": "When a book you are reading counts as abandoned if you leave it untouched.",
+      "label": "Consider a book abandoned after",
+      "option": "{count, plural, one {# month without activity} other {# months without activity}}",
+      "hint": "Any change to the book counts as activity: a note, a quote, a date or “Still reading it”.",
+      "saved": "Saved.",
+      "failed": "Could not save. Please try again."
+    }
   }
 }

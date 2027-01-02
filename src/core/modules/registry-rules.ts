@@ -21,6 +21,14 @@ export function assertValidModules<T extends ModuleDefinition>(
     if (definition.basePath !== `/apps/${definition.id}`) {
       throw new Error(`Module "${definition.id}" must live at /apps/${definition.id}.`);
     }
+    if (
+      definition.settingsPath !== undefined &&
+      !definition.settingsPath.startsWith(`${definition.basePath}/`)
+    ) {
+      throw new Error(
+        `Module "${definition.id}" must keep its settings under ${definition.basePath}.`,
+      );
+    }
   }
   return modules;
 }

@@ -17,6 +17,11 @@ export type ModuleDefinition = {
   /** Sidebar icon. The name comes from the `name` key of the module's catalog (`t("<id>.name")`). */
   icon: LucideIcon;
   basePath: `/apps/${string}`;
+  /**
+   * The app's own settings page, if it has one (under `basePath`). The app header links to it with a gear, and
+   * Settings → Apps links to it next to the app (T-054).
+   */
+  settingsPath?: `/apps/${string}/${string}`;
   /** Finance apps: signing in needs a second factor while the user has one of these enabled (T-102). */
   requiresMfa: boolean;
   /** Message catalogs (`src/modules/<id>/i18n/<locale>.json`), merged under the module id. */

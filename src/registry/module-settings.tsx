@@ -11,12 +11,16 @@ export async function ModuleSettingsList() {
   return (
     <ModuleSettings
       save={saveModuleSettings}
-      items={choices.map(({ definition: { id, icon: Icon }, enabled }) => ({
-        moduleId: id,
-        enabled,
-        label: t(`${id}.name`),
-        icon: <Icon />,
-      }))}
+      items={choices.map(({ definition, enabled }) => {
+        const { id, icon: Icon } = definition;
+        return {
+          moduleId: id,
+          enabled,
+          label: t(`${id}.name`),
+          icon: <Icon />,
+          settingsPath: "settingsPath" in definition ? definition.settingsPath : undefined,
+        };
+      })}
     />
   );
 }

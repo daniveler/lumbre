@@ -262,5 +262,17 @@
     "started": "{days, plural, =0 {Empezado hoy} =1 {Empezado ayer} other {Empezado hace # días}}",
     "finishedOn": "Terminado el {date}",
     "priority": "{priority, select, high {Prioridad alta} medium {Prioridad media} other {Prioridad baja}}"
+  },
+  "settings": {
+    "title": "Ajustes de Lecturas",
+    "abandoned": {
+      "title": "Libros abandonados",
+      "description": "Cuándo un libro que estás leyendo pasa a contar como abandonado si no lo tocas.",
+      "label": "Considerar abandonado un libro tras",
+      "option": "{count, plural, one {# mes sin actividad} other {# meses sin actividad}}",
+      "hint": "Cualquier cambio en el libro cuenta como actividad: una nota, una cita, una fecha o «Sigo leyéndolo».",
+      "saved": "Guardado.",
+      "failed": "No se ha podido guardar. Inténtalo de nuevo."
+    }
   }
 }

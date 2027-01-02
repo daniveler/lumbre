@@ -7,6 +7,7 @@ export const readingModule = {
   id: "reading",
   icon: BookOpenIcon,
   basePath: "/apps/reading",
+  settingsPath: "/apps/reading/settings",
   requiresMfa: false,
   messages: {
     es: () => import("./i18n/es.json"),
