@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, SettingsIcon } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
 
@@ -15,11 +16,14 @@ export type ModuleSettingsItem = ModuleChoice & {
   /** Translated module name. */
   label: string;
   icon: ReactNode;
+  /** The app's own settings page, if it has one. */
+  settingsPath?: string;
 };
 
 /**
  * Settings → Apps: enable or disable each app and change their order. Every change is saved at once (the list
- * is sent whole, so the server can check it) and rolled back if saving fails.
+ * is sent whole, so the server can check it) and rolled back if saving fails. An enabled app with its own settings
+ * links to them.
  */
 export function ModuleSettings({
   items: initialItems,
@@ -67,6 +71,19 @@ export function ModuleSettings({
               <Label htmlFor={switchId} className="flex-1 font-normal">
                 {item.label}
               </Label>
+              {item.settingsPath && item.enabled && (
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("settingsOf", { name: item.label })}
+                  title={t("settingsOf", { name: item.label })}
+                >
+                  <Link href={item.settingsPath}>
+                    <SettingsIcon />
+                  </Link>
+                </Button>
+              )}
               <Switch
                 id={switchId}
                 checked={item.enabled}

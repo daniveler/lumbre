@@ -66,6 +66,14 @@ The contract in `src/core/modules/types.ts` refines the sketch above:
   container, and modules adapt with container queries (`@md:` …). The contract stays `{ key, label, content }`.
 - Layout, featured app and states: `docs/specs/home-previews.md`.
 
+### Implementation notes (T-054)
+
+- An app's settings live inside the app, not in the shell's Settings page: the contract has an optional
+  `settingsPath`, which `assertValidModules` keeps under the app's `basePath`. The app's own header links to it
+  with a gear, and Settings → Apps shows a gear next to each enabled app that has one, so both places lead there.
+- Each module stores its settings in its own schema (Reading: `reading.settings`), read with defaults while the
+  user has no row, so a new setting needs no data migration.
+
 ## Alternatives considered
 
 - **Home page knows each app's data** — couples the shell to every module.

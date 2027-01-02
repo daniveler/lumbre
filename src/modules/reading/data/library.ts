@@ -4,19 +4,9 @@ import { asc, eq } from "drizzle-orm";
 
 import { getDb } from "@/core/db/client";
 
-import { DEFAULT_ABANDONED_AFTER_MONTHS } from "../db/constants";
-import { books, readings, settings } from "../db/schema";
+import { books, readings } from "../db/schema";
 import { type LibraryBook, toLibraryBook } from "../domain/library";
-
-/** Months without activity before an open reading shows as abandoned (Reading settings, T-054). */
-export async function getAbandonedAfterMonths(userId: string): Promise<number> {
-  const [row] = await getDb()
-    .select({ months: settings.abandonedAfterMonths })
-    .from(settings)
-    .where(eq(settings.userId, userId))
-    .limit(1);
-  return row?.months ?? DEFAULT_ABANDONED_AFTER_MONTHS;
-}
+import { getAbandonedAfterMonths } from "./settings";
 
 /**
  * Every book in the user's library with its derived status. The whole library at once: a personal library is a

@@ -43,6 +43,15 @@ describe("assertValidModules", () => {
       /\/apps\/reading/,
     );
   });
+
+  it("keeps an app's settings page inside the app", () => {
+    expect(
+      assertValidModules([definition("reading", { settingsPath: "/apps/reading/settings" })]),
+    ).toHaveLength(1);
+    expect(() =>
+      assertValidModules([definition("reading", { settingsPath: "/apps/expenses/settings" })]),
+    ).toThrow(/settings under \/apps\/reading/);
+  });
 });
 
 describe("resolveUserModules", () => {

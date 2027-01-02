@@ -321,6 +321,15 @@ Each app can have its own settings, inside the app (decided 2026-12-31):
   default 6, 1–24), read with defaults when there is no row yet.
 - Reading settings in v0: **"Considerar abandonado un libro tras … meses sin actividad"**.
 
+Built in T-054:
+
+- `/apps/reading/settings` ("Ajustes de Lecturas"): a "Libros abandonados" card with a select of 1–24 months
+  ("6 meses sin actividad" by default). Saved as soon as it changes ("Guardado."), put back if saving fails.
+- Validated on the server (`parseAbandonedAfterMonths`, tests first) and by the table's check; saved with an
+  upsert into `reading.settings`. Saving refreshes the Reading pages and the home, where the status shows.
+- The gear sits next to "Añadir libro" in the Reading header; Settings → Apps shows one next to Lecturas while
+  it is enabled.
+
 ## Encryption
 
 `notes_enc`, `review_enc` and `text_enc` go through `core/crypto` (ADR 0005). **Before T-045 ships**, the demo and

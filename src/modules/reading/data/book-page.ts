@@ -8,7 +8,7 @@ import { getDb } from "@/core/db/client";
 import type { BookDetails, QuoteInput } from "../actions/book-forms";
 import { books, quotes, readings } from "../db/schema";
 import type { ReadingOutcome } from "../db/constants";
-import { getAbandonedAfterMonths } from "./library";
+import { getAbandonedAfterMonths } from "./settings";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

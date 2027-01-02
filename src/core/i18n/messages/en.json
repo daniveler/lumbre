@@ -169,6 +169,7 @@
       "description": "Choose which apps you use and their order in the sidebar and on the home page.",
       "moveUp": "Move {name} up",
       "moveDown": "Move {name} down",
+      "settingsOf": "{name} settings",
       "errors": {
         "unexpected": "Could not save your changes. Please try again."
       }

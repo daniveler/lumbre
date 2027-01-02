@@ -169,6 +169,7 @@
       "description": "Elige qué apps usas y en qué orden aparecen en la barra lateral y en el inicio.",
       "moveUp": "Subir {name}",
       "moveDown": "Bajar {name}",
+      "settingsOf": "Ajustes de {name}",
       "errors": {
         "unexpected": "No se han podido guardar los cambios. Inténtalo de nuevo."
       }
