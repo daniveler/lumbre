@@ -5,11 +5,13 @@ import { getCurrentUser } from "@/core/auth/current-user";
 import {
   deleteReading,
   findOpenReading,
+  endReading,
   findReading,
-  finishReading,
   insertReading,
+  markStillReading,
   updateReading,
 } from "../data/readings";
+import type { ReadingOutcome } from "../db/constants";
 import { todayIsoDate } from "../domain/dates";
 import { parseReadingForm, type ReadingField } from "./reading-forms";
 import { refreshReading } from "./refresh";
@@ -31,12 +33,34 @@ export async function startReading(bookId: string, data: FormData): Promise<Read
 
 /** "Terminar": ends the book's open reading as finished, with optional stars and review. */
 export async function finishOpenReading(bookId: string, data: FormData): Promise<ReadingResult> {
+  return endOpenReading(bookId, data, "finished");
+}
+
+/** "Abandonar": ends the book's open reading as abandoned (no stars), with an optional review. */
+export async function abandonOpenReading(bookId: string, data: FormData): Promise<ReadingResult> {
+  return endOpenReading(bookId, data, "abandoned");
+}
+
+async function endOpenReading(
+  bookId: string,
+  data: FormData,
+  outcome: ReadingOutcome,
+): Promise<ReadingResult> {
   const user = await getCurrentUser();
   const open = await findOpenReading(user.id, bookId);
   if (!open) return gone;
-  const parsed = parseReadingForm(data, todayIsoDate(), "finish", open);
+  const kind = outcome === "finished" ? "finish" : "abandon";
+  const parsed = parseReadingForm(data, todayIsoDate(), kind, open);
   if (!parsed.ok) return parsed;
-  if (!(await finishReading(user.id, open.id, parsed.value))) return gone;
+  if (!(await endReading(user.id, open.id, outcome, parsed.value))) return gone;
+  refreshReading();
+  return { ok: true };
+}
+
+/** "Sigo leyéndolo": a book shown as abandoned for lack of activity goes back to being read. */
+export async function keepReading(bookId: string): Promise<BookFormResult<never>> {
+  const user = await getCurrentUser();
+  if (!(await markStillReading(user.id, bookId))) return gone;
   refreshReading();
   return { ok: true };
 }

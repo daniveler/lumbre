@@ -63,7 +63,8 @@ export function BookHeader({ book, overview }: { book: BookPageData; overview: L
             <ReadingActions
               bookId={book.id}
               bookTitle={book.title}
-              hasOpenReading={book.readings.some((reading) => reading.endedOn === null)}
+              status={overview.status}
+              openReading={book.readings.find((reading) => reading.endedOn === null) ?? null}
               hasReadings={book.readings.length > 0}
             />
           </div>

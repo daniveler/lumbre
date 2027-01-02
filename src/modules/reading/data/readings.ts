@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, exists, isNull, sql } from "drizzle-orm";
 
 import { getCipher } from "@/core/crypto";
 import { getDb } from "@/core/db/client";
@@ -99,10 +99,14 @@ export async function insertReading(
   }
 }
 
-/** "Terminar": ends the open reading as finished. `false` if it is no longer open. */
-export async function finishReading(
+/**
+ * "Terminar" / "Abandonar": ends the open reading with that outcome. Only a finished reading keeps stars.
+ * `false` if it is no longer open.
+ */
+export async function endReading(
   userId: string,
   readingId: string,
+  outcome: ReadingOutcome,
   input: ReadingInput,
 ): Promise<boolean> {
   return getDb().transaction(async (tx) => {
@@ -110,8 +114,8 @@ export async function finishReading(
       .update(readings)
       .set({
         endedOn: input.endedOn,
-        outcome: "finished",
-        rating: input.rating,
+        outcome,
+        rating: outcome === "finished" ? input.rating : null,
         reviewEnc: encryptReview(input.review),
       })
       .where(and(eq(readings.userId, userId), eq(readings.id, readingId), isNull(readings.endedOn)))
@@ -120,6 +124,31 @@ export async function finishReading(
     await touchBook(tx, userId, row.bookId);
     return true;
   });
+}
+
+/**
+ * "Sigo leyéndolo": only marks activity on a book with an open reading, so it shows as being read again.
+ * `false` if the book is not the user's or nothing is open any more.
+ */
+export async function markStillReading(userId: string, bookId: string): Promise<boolean> {
+  if (!isUuid(bookId)) return false;
+  const touched = await getDb()
+    .update(books)
+    .set({ lastActivityAt: sql`now()` })
+    .where(
+      and(
+        eq(books.userId, userId),
+        eq(books.id, bookId),
+        exists(
+          getDb()
+            .select({ id: readings.id })
+            .from(readings)
+            .where(and(eq(readings.bookId, books.id), isNull(readings.endedOn))),
+        ),
+      ),
+    )
+    .returning({ id: books.id });
+  return touched.length > 0;
 }
 
 /** Edits a reading's dates, stars and review (its outcome stays). `false` if there is no such reading. */
