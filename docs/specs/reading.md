@@ -240,6 +240,16 @@ Built in T-046:
 - "Editar datos" also changes or removes the cover (same picker and checks as "Añadir libro"); the old file is
   removed from Storage once the book points at the new one.
 
+Built in T-047:
+
+- **Abandonar** (header, while a reading is open): a dialog with the end date ("Abandonado el", today by
+  default, not before the start) and the review; no stars. The reading ends with outcome `abandoned` and the
+  book shows **Abandonado**; "Volver a leer" starts it again.
+- **Sigo leyéndolo** (header, only while an open reading shows as abandoned for lack of activity): no form; it
+  moves `last_activity_at` to now and the book is **Leyendo** again. "Terminar" and "Abandonar" stay next to it.
+- "Terminar" and "Abandonar" start from the open reading's review, so a review written while reading is kept.
+- Editing an abandoned reading labels its end "Abandonado el".
+
 ## Series (T-048)
 
 `detectSeries(title)` suggests a series name and number from the title: "Blackwater II. El Dique", "La Lluvia.

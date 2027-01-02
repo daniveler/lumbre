@@ -294,3 +294,57 @@ test("changes and removes the cover from the details panel", async ({ page }) =>
   // The old file is gone from Storage too.
   expect((await page.request.get(firstUrl!)).status()).toBe(404);
 });
+
+test("abandons a book, keeping the review written while reading it", async ({ page }) => {
+  const [newBook] = await seedBooks(user.id, [
+    { title: "Ulises", authors: ["James Joyce"], readings: [{ startedOn: "2026-10-01" }] },
+  ]);
+  await page.goto(`/apps/reading/books/${newBook}`);
+  const readings = section(page, "Lecturas").getByRole("listitem");
+  await readings.first().getByRole("button", { name: "Editar la lectura" }).click();
+  const edit = page.getByRole("dialog", { name: "Editar la lectura" });
+  await edit.getByLabel("Reseña").fill("Va muy lento.");
+  await edit.getByRole("button", { name: "Guardar" }).click();
+  await expect(edit).toBeHidden();
+
+  await page.getByRole("button", { name: "Abandonar" }).click();
+  const abandon = page.getByRole("dialog", { name: "Abandonar la lectura" });
+  // An abandoned reading has no stars; ending it keeps the review it had.
+  await expect(abandon.getByText("5 estrellas")).toHaveCount(0);
+  await expect(abandon.getByLabel("Reseña")).toHaveValue("Va muy lento.");
+  await abandon.getByLabel("Abandonado el").fill("2026-09-30");
+  await abandon.getByRole("button", { name: "Guardar" }).click();
+  await expect(abandon.getByText("No puede ser anterior a la fecha de inicio.")).toBeVisible();
+  await abandon.getByLabel("Abandonado el").fill("2026-12-20");
+  await abandon.getByRole("button", { name: "Guardar" }).click();
+  await expect(abandon).toBeHidden();
+
+  await expect(page.getByText("Abandonado", { exact: true })).toBeVisible();
+  await expect(readings).toHaveText([/Primera lectura · abandonada.*Va muy lento\./]);
+  await expect(page.getByRole("button", { name: "Volver a leer" })).toBeVisible();
+  const [stored] = await withLocalDb(
+    (sql) =>
+      sql<{ outcome: string; ended_on: string; rating: number | null }[]>`
+        select outcome, ended_on::text, rating from reading.readings where book_id = ${newBook!}`,
+  );
+  expect(stored).toEqual({ outcome: "abandoned", ended_on: "2026-12-20", rating: null });
+});
+
+test('a book without activity shows as abandoned until "Sigo leyéndolo"', async ({ page }) => {
+  const [staleBook] = await seedBooks(user.id, [
+    {
+      title: "La montaña mágica",
+      authors: ["Thomas Mann"],
+      lastActivityAt: daysAgo(250),
+      readings: [{ startedOn: "2026-03-01" }],
+    },
+  ]);
+  await page.goto(`/apps/reading/books/${staleBook}`);
+  await expect(page.getByText("Abandonado", { exact: true })).toBeVisible();
+  await expect(section(page, "Lecturas").getByText(/sin actividad desde el/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Sigo leyéndolo" }).click();
+  await expect(page.getByText("Leyendo · desde el 1 de marzo de 2026")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sigo leyéndolo" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Terminar", exact: true })).toBeVisible();
+});

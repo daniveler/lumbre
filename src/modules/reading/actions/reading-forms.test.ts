@@ -50,6 +50,34 @@ describe("parseReadingForm", () => {
     ).toEqual({ ok: false, errors: { endedOn: "beforeStart", rating: "invalid" } });
   });
 
+  it("abandons the open reading: end date and review, never stars", () => {
+    const open = { startedOn: "2026-10-01", outcome: null };
+    expect(
+      parseReadingForm(
+        form({ endedOn: "2026-12-20", rating: "2", review: "No me enganchó." }),
+        TODAY,
+        "abandon",
+        open,
+      ),
+    ).toEqual({
+      ok: true,
+      value: {
+        startedOn: "2026-10-01",
+        endedOn: "2026-12-20",
+        rating: null,
+        review: "No me enganchó.",
+      },
+    });
+    expect(parseReadingForm(form({ endedOn: "" }), TODAY, "abandon", open)).toEqual({
+      ok: false,
+      errors: { endedOn: "required" },
+    });
+    expect(parseReadingForm(form({ endedOn: "2026-09-30" }), TODAY, "abandon", open)).toEqual({
+      ok: false,
+      errors: { endedOn: "beforeStart" },
+    });
+  });
+
   it("adds a past reading: the start may be unknown, the end may not", () => {
     expect(parseReadingForm(form({ endedOn: "2019-03-08" }), TODAY, "past")).toEqual({
       ok: true,

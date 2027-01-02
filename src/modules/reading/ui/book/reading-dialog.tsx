@@ -55,8 +55,9 @@ export function ReadingDialog({
   const [result, setResult] = useState<ReadingResult | null>(null);
   const [pending, startTransition] = useTransition();
   const today = todayIsoDate();
-  const showStart = kind !== "finish";
-  const showEnd = kind === "finish" || kind === "past" || kind === "editEnded";
+  const showStart = kind !== "finish" && kind !== "abandon";
+  const showEnd = !showStart || kind === "past" || kind === "editEnded";
+  const abandoned = kind === "abandon" || (kind === "editEnded" && outcome === "abandoned");
   const showStars =
     kind === "finish" || kind === "past" || (kind === "editEnded" && outcome === "finished");
   const showReview = kind !== "start";
@@ -117,7 +118,7 @@ export function ReadingDialog({
               <FormField
                 name="endedOn"
                 type="date"
-                label={t("readings.endedOn")}
+                label={abandoned ? t("readings.abandonedOn") : t("readings.endedOn")}
                 max={today}
                 defaultValue={reading?.endedOn ?? today}
                 required
@@ -126,6 +127,9 @@ export function ReadingDialog({
               />
             )}
           </div>
+          {kind === "abandon" && (
+            <p className="-mt-2 text-sm text-muted-foreground">{t("readings.abandonHint")}</p>
+          )}
           {showStars && (
             <RatingInput defaultValue={reading?.rating ?? null} error={error("rating")} />
           )}
